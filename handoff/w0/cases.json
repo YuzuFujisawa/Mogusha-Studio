@@ -1,0 +1,2170 @@
+[
+ {
+  "id": 100,
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 11269,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 174354,
+    "vol": 347081.3238485187,
+    "sha256": "aa92c0338a1f9caff475ddfe27ffe505b5e0acde03202f6a82b9b6a9221768f7",
+    "low": 62,
+    "accepted": 7723,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0,
+   "frontCount": 6701,
+   "changed": 0,
+   "rawMax": 0,
+   "liveMax": 0
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": 101,
+  "done": true,
+  "eye": 1,
+  "face": [
+   100,
+   100,
+   100,
+   100
+  ],
+  "ms": 11171,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 169048,
+    "vol": 368317.6809073377,
+    "sha256": "e86af3009978167074e70d4c6e853b9ab8a36590247902829d1c64aa728da5df",
+    "low": 60,
+    "accepted": 7723,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 10.988424607252947,
+   "frontCount": 5746,
+   "changed": 43517,
+   "rawMax": 12.712799636742444,
+   "liveMax": 12.712799636742444
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": 106,
+  "done": true,
+  "eye": 6,
+  "face": [
+   -100,
+   -100,
+   -100,
+   -100
+  ],
+  "ms": 15692,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 182380,
+    "vol": 334832.5096168912,
+    "sha256": "9a17a218180ce2bffca4a5f1242a14786613a14ecd320bf4a37d2becddc5e570",
+    "low": 73,
+    "accepted": 7723,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 10.988424607252947,
+   "frontCount": 7442,
+   "changed": 43517,
+   "rawMax": 12.712799636742444,
+   "liveMax": 12.712799636742444
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": 104,
+  "done": true,
+  "eye": 5,
+  "face": [
+   16,
+   32,
+   -46,
+   -92
+  ],
+  "ms": 33535,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 179808,
+    "vol": 347221.4872447056,
+    "sha256": "7936b274a2ae270627dc67c5144ac4f06f7e2831787752d3ae28ea49500af6ce",
+    "low": 59,
+    "accepted": 7694,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 96250,
+    "vol": 6760.222808825526,
+    "sha256": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78",
+    "low": 2123,
+    "accepted": 7201,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 2.2018659528730304,
+   "frontCount": 6701,
+   "changed": 43499,
+   "rawMax": 6.14926485116503,
+   "liveMax": 6.14926485116503
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": true,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "mix",
+  "done": true,
+  "eye": 2,
+  "face": [
+   -48,
+   84,
+   -24,
+   78
+  ],
+  "ms": 12488,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 188080,
+    "vol": 350544.25509465835,
+    "sha256": "3795be69032c2336569e64cbaaede36f6bc88821dde71ee244dcb19dda1e3602",
+    "low": 60,
+    "accepted": 7714,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 59136,
+    "vol": 2661.358443288615,
+    "sha256": "b5f82721442a8f854e9da27780cc1143a7fe5893669e27f32481511264ed41ec",
+    "low": 3092,
+    "accepted": 6891,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 4.475414331051441,
+   "frontCount": 6990,
+   "changed": 43507,
+   "rawMax": 5.981037090481822,
+   "liveMax": 5.981037090481822
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "custom",
+  "done": true,
+  "eye": 1,
+  "face": [
+   16,
+   32,
+   -46,
+   -92
+  ],
+  "ms": 13705,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 174604,
+    "vol": 346601.2091514084,
+    "sha256": "1df6fe26c7e11796b3582fe1d850b6287c93fdbbaa3fa807e8b810894902296c",
+    "low": 57,
+    "accepted": 7703,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 2.2018659528730304,
+   "frontCount": 6701,
+   "changed": 43499,
+   "rawMax": 6.14926485116503,
+   "liveMax": 6.14926485116503
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "wide",
+  "done": true,
+  "eye": 1,
+  "face": [
+   100,
+   0,
+   0,
+   0
+  ],
+  "ms": 83424,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 172144,
+    "vol": 355883.16711807513,
+    "sha256": "6e43ee820a68324c80e6065d089c38d6b34594ec31b4a727107ad343da65eaae",
+    "low": 54,
+    "accepted": 7739,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 9.722999572753906,
+   "frontCount": 6161,
+   "changed": 43434,
+   "rawMax": 9.793998718261719,
+   "liveMax": 9.646873474121094
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "narrow",
+  "done": true,
+  "eye": 1,
+  "face": [
+   -100,
+   0,
+   0,
+   0
+  ],
+  "ms": 16805,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 177324,
+    "vol": 341459.1286135615,
+    "sha256": "c8dfc9127234b6062a5c34fe7673a984a330637d9cba6d19986463c67871d761",
+    "low": 62,
+    "accepted": 7726,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 9.722999572753906,
+   "frontCount": 7213,
+   "changed": 43434,
+   "rawMax": 9.793998718261719,
+   "liveMax": 9.646873474121094
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "cheek",
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   100,
+   0,
+   0
+  ],
+  "ms": 11383,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 172880,
+    "vol": 351910.1265826242,
+    "sha256": "a2bde1aa158d38a6b509e74b8fba06562a86fd29b5d3c0b8efe2eb93a428e348",
+    "low": 58,
+    "accepted": 7740,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 3.220648381204045,
+   "frontCount": 6569,
+   "changed": 15347,
+   "rawMax": 8.216017953446347,
+   "liveMax": 8.216017953446347
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "long",
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   100,
+   0
+  ],
+  "ms": 11550,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 172282,
+    "vol": 353197.28667388594,
+    "sha256": "0fa17ad18f60e6d68ae81d5d343c5b06a5208d6c78c7bae3c6a1586ef3ad2d09",
+    "low": 77,
+    "accepted": 7728,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 3.595428466796875,
+   "frontCount": 6478,
+   "changed": 12787,
+   "rawMax": 10.973007202148438,
+   "liveMax": 10.973007202148438
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "short",
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   -100,
+   0
+  ],
+  "ms": 34568,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 177588,
+    "vol": 341405.95203832194,
+    "sha256": "0be59f0a1d68cba6a12cfa9f40d664a36edbf59f487a2b9d36db5b1d0bb52880",
+    "low": 51,
+    "accepted": 7721,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 3.595428466796875,
+   "frontCount": 7002,
+   "changed": 12787,
+   "rawMax": 10.973007202148438,
+   "liveMax": 10.973007202148438
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "chin",
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   100
+  ],
+  "ms": 11535,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 174390,
+    "vol": 347709.00759447354,
+    "sha256": "82c80d59da5003ed9e2ad31136c809c90428f98899eca345230dc72c97c9d79b",
+    "low": 63,
+    "accepted": 7727,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0.55157470703125,
+   "frontCount": 6701,
+   "changed": 4036,
+   "rawMax": 4.826000213623047,
+   "liveMax": 4.826000213623047
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": 103,
+  "done": true,
+  "eye": 4,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 13632,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 184430,
+    "vol": 350537.6171308009,
+    "sha256": "818301fe035b0e7a120cf5288ffac799cc7afc4848cfb39b30c6d1638532d262",
+    "low": 63,
+    "accepted": 7688,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 96120,
+    "vol": 6849.494755792138,
+    "sha256": "ce972d17f02c64d406e202f46290c9ebfa548acac855f1da6cea5033274ba81f",
+    "low": 1923,
+    "accepted": 7113,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0,
+   "frontCount": 6701,
+   "changed": 0,
+   "rawMax": 0,
+   "liveMax": 0
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": 105,
+  "done": true,
+  "eye": 2,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 13103,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 186838,
+    "vol": 350769.8278729517,
+    "sha256": "db286fcaa996e44865880d92ce6af3288e578a604906f08b9f1d669066915e36",
+    "low": 50,
+    "accepted": 7708,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 59136,
+    "vol": 2661.356393655505,
+    "sha256": "00eb66f8965fa5a36ddcefc3b36b284e15ab1dedef24eb697b1a659edbff91a1",
+    "low": 3004,
+    "accepted": 6910,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0,
+   "frontCount": 6701,
+   "changed": 0,
+   "rawMax": 0,
+   "liveMax": 0
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": 108,
+  "done": true,
+  "eye": 3,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 17791,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 185472,
+    "vol": 350418.90597817465,
+    "sha256": "1a4819350301f0b7ce95a67cde2ad18a4c5f544f87c4f66ef03bd81383ba906d",
+    "low": 56,
+    "accepted": 7701,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 96238,
+    "vol": 6892.4566141322675,
+    "sha256": "ebb9e249e9e27dbde516995c3d8224d04ee944336032b18b94fe8635fb77d0b6",
+    "low": 1989,
+    "accepted": 7243,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0,
+   "frontCount": 6701,
+   "changed": 0,
+   "rawMax": 0,
+   "liveMax": 0
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "slim",
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   -100,
+   0,
+   0
+  ],
+  "ms": 12035,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 175408,
+    "vol": 343519.3177202579,
+    "sha256": "a48ba255bab90dc8ae1afc6da712e9dc5392c97b20a01ca3449080086da6168e",
+    "low": 54,
+    "accepted": 7720,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 3.220648381204045,
+   "frontCount": 6703,
+   "changed": 15347,
+   "rawMax": 8.216017953446347,
+   "liveMax": 8.216017953446347
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "point",
+  "done": true,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   -100
+  ],
+  "ms": 13013,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 173998,
+    "vol": 346538.00961956644,
+    "sha256": "5d6d893cace9a5d2e7dfd0088c781d4b692a0fac674665b7e5aa909f154ec97c",
+    "low": 63,
+    "accepted": 7741,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0.55157470703125,
+   "frontCount": 6701,
+   "changed": 4036,
+   "rawMax": 4.826000213623047,
+   "liveMax": 4.826000213623047
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "tongue",
+  "done": true,
+  "eye": 3,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 22144,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 187424,
+    "vol": 351047.2956527052,
+    "sha256": "567df73783941b1c1c36ee4477dce949454dffd215f0c4c93867e856b1d94a02",
+    "low": 62,
+    "accepted": 7710,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 69888,
+    "vol": 5223.015833376477,
+    "sha256": "cb6f1617102192a437fb15bb08df4abc7df2aa42c8798145955237f941145fd3",
+    "low": 2468,
+    "accepted": 7188,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 0,
+   "frontCount": 6701,
+   "changed": 0,
+   "rawMax": 0,
+   "liveMax": 0
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "opposite",
+  "done": true,
+  "eye": 4,
+  "face": [
+   100,
+   -100,
+   100,
+   -100
+  ],
+  "ms": 12450,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 174064,
+    "vol": 359871.1084676099,
+    "sha256": "53a8ca95c0d499d9874955cfbc54330c32ffb953283eaf7720a4c40bc24d8073",
+    "low": 62,
+    "accepted": 7749,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 9.444005591633644,
+   "frontCount": 6052,
+   "changed": 43515,
+   "rawMax": 10.981873616179199,
+   "liveMax": 10.981873616179199
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "reverse",
+  "done": true,
+  "eye": 6,
+  "face": [
+   -100,
+   100,
+   -100,
+   100
+  ],
+  "ms": 21676,
+  "mode": "Ashe-3018-W0-S1-R12",
+  "parts": {
+   "front": {
+    "tri": 181580,
+    "vol": 342822.7360320514,
+    "sha256": "6d7ca34c7bb4dff13f1989e4f0444e1f3c75fa85ea67f7e6850ee8821a24c0b8",
+    "low": 62,
+    "accepted": 7712,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135754,
+    "vol": 411282.0184628234,
+    "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+    "low": 33,
+    "accepted": 7633,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "front": 0,
+   "central": 0,
+   "ear": 0,
+   "seam": 0,
+   "seat": 0,
+   "side": 9.444005591633644,
+   "frontCount": 7572,
+   "changed": 43515,
+   "rawMax": 10.981873616179199,
+   "liveMax": 10.981873616179199
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "b493e90b384946afa175e22aec605ee6006ab88a6c19f6c9fbda3683f1312477",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "2f3824e04badd135d854427da882d4adf3ddb6adc37467d3ea6c7e5a0147e8d5",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 10,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ }
+]

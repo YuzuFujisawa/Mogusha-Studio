@@ -1,7 +1,7 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-src=Path(__file__).resolve().parents[1]/'DJ054.html'
+src=Path(__file__).resolve().parents[1]/'Mogusha.html'
 class Studio(BaseHTTPRequestHandler):
  def do_HEAD(self):self.do_GET(True)
  def do_GET(self,head=False):

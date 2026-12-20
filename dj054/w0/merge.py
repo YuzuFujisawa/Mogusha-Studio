@@ -35,7 +35,11 @@ def integrate(s,w):
    info.push('眼片与眼线为外观预览，STL 不含图片或彩色信息。','M3×10 仅杆部；外叠厚 1 / 2 / 3 mm 的模拟杆距：'+fit.stacks.map(t=>t.possibleContact?'疑接触':t.minimum.toFixed(2)+' mm').join(' / ')+'。未计螺母，需实测。');}
   info.push('艾希式 · 原宽深底""")
     one('11.1-Ashe-3018-W0-r1','W0-Studio-3018-S1',2)
-    one('下载整套 STL（ZIP）','下载整套 STL（ZIP）',2)
+    one('    let mode, yaw, pitch, zoom, expanded = 140, width = 0, height = 0;', (d/'hardware-view.js').read_text()+'\n    let mode, yaw, pitch, zoom, expanded = 140, width = 0, height = 0;')
+    one('      slider.disabled = mode >= 2;', '      fitting(mode);\n      slider.disabled = mode >= 2;')
+    one('<label class="printQA-surface"><input type="checkbox" id="rim3018" checked>后颈内缘修边 1.2 mm</label>', '<input id="rim3018" type="checkbox" checked hidden><p>后颈内缘固定修边 1.2 mm，统一使用同一原宽后壳。四项脸型在耳根与接缝附近逐渐减弱。</p>')
+    one("rimLab:$('rim3018').checked", 'rimLab:true')
+    one('，请关闭修边后重试','，未生成完整后壳，请保留草稿并检查造型',s.count('，请关闭修边后重试'))
     one('前脸连耳 · 后壳 58 孔 · 两侧锁扣 · 三组磁铁槽','前脸连耳 · 58 孔固定后壳 · 3018 搭扣')
     one('>表面、后颈与内壁</summary>', '>高级出件设置</summary>')
     one('<div id="printQA-exports" hidden aria-label="分件 STL 下载"></div>', '''<details id="singleParts" hidden><summary>单独下载零件</summary><div id="printQA-exports" hidden aria-label="分件 STL 下载"></div></details>''')

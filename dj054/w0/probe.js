@@ -19,6 +19,11 @@
    case 'short':s.face[2]=-100;break;
    case 'chin':s.face[3]=100;break;
    case 'min':s.face.fill(-100);break;
+   case 'slim':s.face[1]=-100;break;
+   case 'point':s.face[3]=-100;break;
+   case 'tongue':s.index=2;s.oral=1;s.mouth=[24,62,20,0,33,16,30];s.dent=[0,0,0,0,52,-20];break;
+   case 'opposite':s.index=3;s.face=[100,-100,100,-100];break;
+   case 'reverse':s.index=5;s.face=[-100,100,-100,100];break;
    case 'custom':s.face=shape;break;
    case 'mix':s.index=1;s.face=[-48,84,-24,78];s.port=[62,22,26,6.5,9];s.mouth=[-13,27,13,0,-8,12,30];s.styles[1].v=[12,-6,5,7,-9];break;
    default:throw Error('Unknown W0 case '+id);
@@ -105,7 +110,7 @@
      const p=val.result;
      parts[k]={tri:p.triangles,vol:p.signedVolume,sha256:hash(binary(out[k])),low:p.wall.belowTarget,accepted:p.wall.accepted,self:p.selfIntersection.potentialPairs,complete:p.selfIntersection.complete,edges:p.edges.boundary+p.edges.nonManifold,zero:p.faces.zeroArea,components:p.components.count};
     }
-    send({done:true,id,eye:state.index+1,face:state.face,ms:Date.now()-start,mode:out.ashe.rearW0?.id||'paired',parts,delta,...measure(out),blocked:r.blocked,warning:r.warning,assembly:r.assembly.pairs,fit:r.fit.worst?.distance,support:out.ashe.supportedSmile,coupons:!!out.coupons,couponError:out.couponError});
+    send({done:true,id,eye:state.index+1,face:state.face,ms:Date.now()-start,mode:out.ashe.rearW0?.id||'paired',parts,delta,...measure(out),blocked:r.blocked,warning:r.warning,assembly:r.assembly.pairs,fit:r.fit.worst?.distance,rods:r.hardwareFit?.stacks.map(x=>x.minimum),couponCount:out.coupons?Object.keys(fflate.unzipSync(out.coupons)).filter(n=>n.endsWith('.stl')).length:0,support:out.ashe.supportedSmile,coupons:!!out.coupons,couponError:out.couponError});
    };
    await job105({data:{s:state,options:opt,wasm,fit:{width:null,length:null,dy:0,lining:null}}});
   }catch(e){send({error:e.message||String(e)})}
@@ -117,7 +122,8 @@
  }
  async function run(ids=[100,101,106,104,'mix'],opts={}){
   if(run.busy)throw Error('W0 核查尚未结束');
-  const get=id=>document.getElementById(id).textContent,url=URL.createObjectURL(new Blob([source(get)],{type:'application/javascript'}));
+  const doc=opts.doc||document;
+  const get=id=>doc.getElementById(id).textContent,url=URL.createObjectURL(new Blob([source(get)],{type:'application/javascript'}));
   const data=run.rows=[];run.busy=true;
   try{
    for(const id of ids){

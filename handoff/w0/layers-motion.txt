@@ -1,0 +1,52 @@
+case 1 16.587773467841433
+front aa92c0338a1f9caff475ddfe27ffe505b5e0acde03202f6a82b9b6a9221768f7
+wall {'opposing': 0, 'oblique': 62, 'paired': 0, 'reverseLow': 36, 'unresolved': 0, 'shared': 14}
+halfedge genus 8.0
+1front layers 5394 contours 8273 bad 0 empty 0 maxArea 2177.7 layer 1521 volume 347080.96
+1front vs self: 0
+back c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463
+wall {'opposing': 0, 'oblique': 33, 'paired': 0, 'reverseLow': 22, 'unresolved': 0, 'shared': 0}
+halfedge genus 62.0
+1back layers 5063 contours 18453 bad 0 empty 0 maxArea 3161.1 layer 4227 volume 411283.04
+1back vs self: 0
+back dy 0 1front vs moving: 0
+back dy 0.5 1front vs moving: 0
+back dy 2 1front vs moving: 0
+back dy 5 1front vs moving: 0
+back dy 10 1front vs moving: 0
+back dy 25 1front vs moving: 0
+back dy 50 1front vs moving: 0
+back dy 100 1front vs moving: 0
+case 2 16.587773467841433
+front 7936b274a2ae270627dc67c5144ac4f06f7e2831787752d3ae28ea49500af6ce
+wall {'opposing': 0, 'oblique': 59, 'paired': 0, 'reverseLow': 32, 'unresolved': 3, 'shared': 7}
+halfedge genus 9.0
+2front layers 5293 contours 8519 bad 0 empty 0 maxArea 2202.1 layer 1411 volume 347221.86
+2front vs self: 0
+back c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463
+wall {'opposing': 0, 'oblique': 33, 'paired': 0, 'reverseLow': 22, 'unresolved': 0, 'shared': 0}
+halfedge genus 62.0
+2back layers 5063 contours 18453 bad 0 empty 0 maxArea 3161.1 layer 4227 volume 411283.04
+2back vs self: 0
+insert e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78
+wall mouth
+halfedge genus 0.0
+2insert layers 652 contours 727 bad 0 empty 0 maxArea 367.6 layer 517 volume 6760.32
+2insert vs self: 0
+back dy 0 2front vs moving: 0
+back dy 0.5 2front vs moving: 0
+back dy 2 2front vs moving: 0
+back dy 5 2front vs moving: 0
+back dy 10 2front vs moving: 0
+back dy 25 2front vs moving: 0
+back dy 50 2front vs moving: 0
+back dy 100 2front vs moving: 0
+insert dy 0 2front vs moving: 0
+insert dy 0.5 2front vs moving: 0
+insert dy 2 2front vs moving: 0
+insert dy 5 2front vs moving: 0
+insert dy 10 2front vs moving: 0
+insert dy 25 2front vs moving: 0
+insert dy 50 2front vs moving: 0
+insert dy 100 2front vs moving: 0
+done

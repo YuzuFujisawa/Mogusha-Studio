@@ -61,17 +61,17 @@ async function paperLoad(key,format,src,action){
   if(action==='import'){
    paperMessage='';if(key!=='demo')paperRemember(key,src);
    paper={...paperInit(key,format),line:paper.line};
-  }else if(action==='format')paper.format=format;
+  }else if(action==='format'){paper.format=format;paperMessage=''}
   else if(paper.id!==key||paper.format!==format)return;
   paperImage=decoded;paperReady=key+':'+format;paperFrame='';lastInk='';paperRecent='';
-  if(action){state.show=true;filled=true;commit()}else refresh();
+  if(action){state.show=true;filled=true;commit();collectPaper()}else refresh();
  }catch(e){if(ticket===paperTicket){paperRecent='';paperMessage=e.message;syncPaper();if(action)flash(e.message)}}
 }
 // Preview-only planar prints. Sample the deformed skin, fit a plane behind each
 // aperture, and run UVs in orthonormal mm, never scaling image axes separately.
 const paperLayer=new T.Group();scene.add(paperLayer);
 let paperMeshes=[],paperSurfaceSig='',paperSurface=null,paperSource=null;
-function paperActive(s){return !!(paperImage&&paperReady===paper.id+':'+paper.format&&s.show&&filled&&!compare)}
+function paperActive(s){return !!(paperImage&&paperReady===paper.id+':'+paper.format&&s.show&&filled&&!(compare&&group===0&&eyeMode===3))}
 function clearPaperMeshes(){
  for(const p of paperMeshes){paperLayer.remove(p.rim,p.print);p.rim.geometry.dispose();p.print.geometry.dispose();p.rim.material.dispose();p.print.material.mapForRelease.dispose();p.print.material.dispose()}
  paperMeshes=[];paperFrame='';paperSource=null;
@@ -83,7 +83,7 @@ function printTexture(src){
 function paperRebuild(s,pts,box){
  clearPaperMeshes();
  const sig=s.face.join('/');
- if(!paperSurface||paperSurfaceSig!==sig){paperSurface=portSurface(pos,body,[[1,1],[108,103]]);paperSurfaceSig=sig}
+ if(!paperSurface||paperSurfaceSig!==sig){paperSurface=localEyeSurface(pos,body);paperSurfaceSig=sig}
  const p0=box.x+box.w*.5,t0=box.y+box.h*.5;
  // Sample the actual front triangles along the loop. A limited fit does not change the face.
  const depths=pts.map(([x,t])=>{try{return paperSurface(x,t)}catch{return null}});
@@ -131,7 +131,10 @@ function paperUpdate(s){
  paperLayer.visible=paperActive(s)&&!sampleView;
  if(!paperLayer.visible){if(!paper.id&&paperMeshes.length)clearPaperMeshes();return}
  const token=JSON.stringify([s.index,s.styles[s.index],s.face]);
+ const sliders=paper.size+'/'+paper.spacing+'/'+paper.level;
  if(paperFrame!==token||paperSource!==paperImage){const o=shape(s);paperRebuild(s,o.pts,o.box);paperFrame=token}
+ else if(paperRecent===sliders)return;
+ paperRecent=sliders;
  for(const p of paperMeshes){
   const {print,side,ax,ay,p0,t0,planeY,src,box}=p;const x=p0-1.2+paper.spacing/2,t=t0-.06*box.h+paper.level;
   const centerPt=new T.Vector3(side*x,planeY(x,t),-t);
@@ -194,7 +197,7 @@ function syncPaper(){
  if(!active)return;
  $('paperPick').querySelector('span').textContent=has?'换眼片':'＋ 导入眼片';
  $('paperRemove').hidden=$('paperFormat').hidden=$('paperMini').hidden=!has;
- $('paperDemo').hidden=!PAPER_SAMPLE||!!paper.id;
+ $('paperDemo').hidden=!PAPER_SAMPLE||has;
  $('paperFormat').textContent=paperImage?.pair?'双眼图 ⇄':'单眼图 ⇄';
  if(has&&lastPaperMini!==paperImage){const g=$('paperMini').getContext('2d');g.clearRect(0,0,124,62);for(let i=0;i<2;i++){let a=paperImage.images[paperImage.pair?i:0],z=Math.min(56/a.width,56/a.height);g.save();g.translate(31+62*i,31);if(!paperImage.pair&&i===1)g.scale(-1,1);g.drawImage(a,-a.width*z/2,-a.height*z/2,a.width*z,a.height*z);g.restore()}lastPaperMini=paperImage}
  $('paperHint').textContent=paperMessage||(!has?'单眼或左右成对，建议透明底 PNG。只在本机处理。':!filled||!state.show?'已隐藏试戴，点上方「显示」或切回实色。':(paperImage.pair?'双眼保留原高光':'单眼左右镜像')+' · 间距正值向外，上下正值向下');

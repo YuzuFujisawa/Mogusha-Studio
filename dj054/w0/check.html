@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>W0 离线开发验证</title><button id="start">测试 20 组 · 请保持前台</button><pre id="status"></pre><pre id="results"></pre><script src="probe.js"></script>
+<script>
+const ids=[100,101,106,104,'mix','custom','wide','narrow','cheek','long','short','chin',103,105,108,'slim','point','tongue','opposite','reverse'];
+function verify(row){
+ return row.done&&!row.blocked&&row.warning&&row.coupons&&row.couponCount===10&&row.mode==='Ashe-3018-W0-S1-R12'&&row.rods?.length===3&&row.rods.every(x=>x>0&&x<20)&&row.sameDefault&&Object.values(row.sameDefault).every(Boolean)&&row.seamN>0&&row.cornerCount===48&&row.cornerMax<.00003&&Math.abs(row.ringMin-3.52)<.0001&&Math.abs(row.ringMax-3.52)<.0001&&row.pitches.every((v,i)=>Math.abs(v-(i%4<2?21:19.5))<.0001)&&row.assembly.every(x=>x.ok&&x.empty&&x.volume===0)&&Object.values(row.parts).every(x=>x.components===1&&x.complete&&!x.zero&&!x.self&&!x.edges)
+}
+async function suite(batch=ids,url='../../Mogusha.html',log=()=>{}){
+ const page=await (await fetch(url,{cache:'no-store'})).text(),doc=new DOMParser().parseFromString(page,'text/html');
+ return testRearW0(batch,{doc,log:r=>{r.matches=!!verify(r);log(r);document.getElementById('results').textContent+=JSON.stringify(r)+'\n'}});
+}
+document.getElementById('start').onclick=async function(){this.disabled=true;const view=document.getElementById('status');let id=setInterval(()=>view.textContent=JSON.stringify(testRearW0.phase),500);try{let a=await suite();view.textContent=`${a.filter(verify).length} / ${a.length} 与 W0 共壳判据相符。未验证实物。`}catch(e){view.textContent=String(e)}finally{clearInterval(id);this.disabled=false}};
+</script>

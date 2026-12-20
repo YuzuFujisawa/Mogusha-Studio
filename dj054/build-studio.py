@@ -8,7 +8,8 @@ art='';dest=root/'Mogusha.html'
 if len(sys.argv)>1:
  from PIL import Image
  from io import BytesIO
- dest=Path(sys.argv[2]).resolve();assert root not in dest.parents and dest.suffix=='.html'
+ dest=Path(sys.argv[2]).resolve()
+ if dest==root or root in dest.parents or dest.suffix!='.html':raise ValueError('Private preview must be a separate .html outside the Git checkout')
  img=Image.open(sys.argv[1]).convert('RGBA');img.thumbnail((1536,1536),Image.Resampling.LANCZOS);buf=BytesIO();img.save(buf,format='PNG');art='data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()
 def read(f):return (w/f).read_text()
 def change(a,b,n=1):
@@ -28,7 +29,7 @@ change('眼型、眼眶与视窗工具','眼型、眼眶、眉窗和眼片')
 change('<button>视窗</button></div>', '''<button>眉窗</button><button id="paperTab"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>眼片</button></div>'''+read('paper-w0.html'))
 change('const ivory=0xffe5cd','const ivory=0xffe3d8')
 change('rear=piece(new Uint32Array(0),0x93c4c7)','rear=piece(new Uint32Array(0),ivory)')
-change('const ink=document.createElement',read('paper-w0.js').replace('@@PRIVATE_EYES@@',art)+'\nconst ink=document.createElement')
+change('const ink=document.createElement',read('w0/paper-surface.js')+'\n'+read('paper-w0.js').replace('@@PRIVATE_EYES@@',art)+'\nconst ink=document.createElement')
 change('sh.uniforms.eyeField={value:mapEye};','sh.uniforms.paperOn=paperUniform;sh.uniforms.eyeField={value:mapEye};')
 change('uniform sampler2D eyeField;', 'uniform float paperOn; uniform sampler2D eyeField;')
 change(' outgoingLight=mix(outgoingLight, dye.rgb', ' if(paperOn>.5 && dye.b<.11 && dye.g>dye.r+.025 && dye.g>dye.b+.025){ if(dye.g>.47 && dye.a>.48)discard; dye.rgb=vec3(.039,.018,.014); }\n outgoingLight=mix(outgoingLight, dye.rgb')
@@ -45,12 +46,14 @@ change('const old=JSON.parse(raw);state=clean(old);', 'const old=JSON.parse(raw)
 change('let historyList=[J(state)]','let historyList=[J(paperSnapshot())]')
 change('function persist(){try{localStorage.setItem(autosave,J(state))}catch{}}', "function persist(){try{localStorage.setItem(autosave,J(paperSnapshot()))}catch{flash('自动存档不可用，请导出 JSON')}}")
 change('function commit(){let str=J(state);','function commit(){let str=J(paperSnapshot());')
-change('state=JSON.parse(historyList[cursor+=step]);fit=null;','const snap=JSON.parse(historyList[cursor+=step]);state=clean(snap);restorePaper(snap.paper);fit=null;')
+change('state=JSON.parse(historyList[cursor+=step]);fit=null;','const snap=JSON.parse(historyList[cursor+=step]);restorePaper(snap.paper);delete snap.paper;state=snap;fit=null;')
 change('function refresh(){let o=shape(state),b=o.box;', '''function refresh(){let o=shape(state),b=o.box;syncPaper();
  $('compare').textContent=group<2&&eyeMode===3?'按住看素眼':'按住对比';''')
 change("if(ports){syncPorts();", "if(eyeMode===3){request();return}if(ports){syncPorts();")
 change('if(i===2){if(!state.show){state.show=true;commit()}view(3)}', '''if(i===2||i===3){if(i===3)filled=true;if(!state.show){state.show=true;commit()}view(3)}''')
-change('function view(i){sampleView=0;', 'function view(i){sampleView=0;')
+change('const ceramic=new T.MeshStandardMaterial({color:0xffe5cd','const ceramic=new T.MeshStandardMaterial({color:ivory')
+change("if(i===3)filled=true;if(!state.show)","if(i===3){filled=true;refresh()}if(!state.show)")
+change('function request(){if(!pending){pending=true;requestAnimationFrame(', 'function request(){if(!pending){pending=true;(document.hidden?cb=>setTimeout(cb,16):requestAnimationFrame)(')
 change('center=i===3?(group===3?-106:-53):0;request()', 'center=i===3?(group===3?-106:-53):0;if(i===3&&group<2&&eyeMode===3){zoom=1.66;center=-50}request()')
 cut('function loadData(data){','function library()', 'function loadData(data){return importRole(data)}\n')
 cut("$('keep').onclick=()", "$('save').onclick=()", "$('keep').onclick=savePaperRole;$('roleW0').onclick=paperArchive;\n")
