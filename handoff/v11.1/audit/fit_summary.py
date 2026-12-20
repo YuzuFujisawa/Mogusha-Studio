@@ -21,4 +21,4 @@ for item in json.loads((here.parent/'samples.json').read_text(encoding='utf8')):
             below20=sum(x['below20'] for x in rows))
     print(case,raw['summary'])
     report[case]=raw
-(here/'fit.json').write_text(json.dumps(report,ensure_ascii=False,indent=1)+'\n',encoding='utf8')
+(here/'fit.json').write_text(json.dumps(report,ensure_ascii=False,indent=1)+'\n',encoding='utf8',newline='\n')

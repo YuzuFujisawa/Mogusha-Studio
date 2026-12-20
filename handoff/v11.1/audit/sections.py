@@ -53,4 +53,4 @@ for d in [.1,.25,.5,1,2,3,4]:
 svg.append('''<circle cx="661" cy="510" r="5" fill="#dc5928"/><text x="642" y="539">刃口</text>
 <text x="635" y="588">沿切面向内距离 →　橙线为垂直切面的材料高度。</text>
 <text x="635" y="621">切边呈楔形；该高度不等于整壳法向壁厚。</text></svg>''')
-(here/'sections.svg').write_text('\n'.join(svg)+'\n',encoding='utf8')
+(here/'sections.svg').write_text('\n'.join(svg)+'\n',encoding='utf8',newline='\n')

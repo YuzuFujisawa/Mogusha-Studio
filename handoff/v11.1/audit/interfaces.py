@@ -143,4 +143,4 @@ def run(p):
 
 if __name__=='__main__':
     data={case:run(Path(sys.argv[1])/case) for case in ('0','100','114')}
-    (here/'interfaces.json').write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf8')
+    (here/'interfaces.json').write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n',encoding='utf8',newline='\n')
