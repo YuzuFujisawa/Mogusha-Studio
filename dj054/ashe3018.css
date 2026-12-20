@@ -1,0 +1,26 @@
+header button.primary#fullBuild {color:#112e2f;min-width:56px}
+#viewport #views[hidden],#whole [hidden],#whole #get4[hidden],#whole #run4[hidden],#whole #msg4:empty{display:none!important}
+#whole {width:min(536px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:94dvh;box-sizing:border-box;padding:0 16px 16px;overscroll-behavior:contain;scroll-padding-top:78px;scrollbar-width:thin}
+#whole .exportHead{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#182631;position:sticky;top:0;z-index:2;padding:12px 0 9px;border-bottom:1px solid #37505c}
+#whole #exportTitle{margin:0;font-size:19px;display:flex;align-items:center;gap:8px;letter-spacing:.04em}
+#whole #exportTitle span{font-size:12px;border:1px solid #517c76;color:#a1efdb;padding:2px 6px;border-radius:6px;letter-spacing:0}
+#whole #overview{padding:3px 0 0;background:none;border:0;color:#b6c9d4;font-size:13px;font-weight:500;margin:0}
+#whole #exit4{color:#ade8dd;background:#233844;font-size:14px;min-width:56px}
+#whole .shellLine{font-size:13px;color:#bfd5de;line-height:1.6;margin:10px 0}
+#whole #msg4{min-height:auto;font-size:13px;margin:8px 0;color:#b5eddf}
+#whole #asheResult{padding:0;margin:8px 0;scroll-margin-block:4px}
+#whole details:not(.s105){border:1px solid #395260;border-radius:12px;margin:9px 0;padding:0 12px;background:#14232e;min-width:0}
+#whole details[open]:not(.s105){padding-bottom:8px}
+#whole details>summary,#whole #fit103>summary{cursor:pointer;min-height:46px;font-size:14px;font-weight:600;color:#acdcd4;line-height:1.55;padding:12px 0}
+#whole #shellSettings label{font-size:14px;min-height:44px}
+#whole #rim3018{width:20px;height:20px;accent-color:var(--a)}
+#whole .spec3018 p,#whole #quickQA p{font-size:13px;line-height:1.6;color:#c1d4df;margin:6px 0;font-variant-numeric:tabular-nums}
+#whole #quickQA p.attention{color:#ffd194}
+#whole #printQA{border-color:#3c5664;border-radius:14px;background:#12202b;padding:12px;margin:10px 0}
+#whole #printQA h3{font-size:16px;margin:0 0 4px}
+#whole #printQA-ack-row{font-size:13px;line-height:1.6;cursor:pointer}
+#whole #printQA-ack{flex:none;margin:0}
+#whole #printQA-exports{gap:6px}
+#whole #printQA-exports button,#whole #printQA-report{font-size:14px;min-height:44px;width:100%}
+#whole #get4,#whole #run4{font-size:16px;min-height:48px}
+@media(max-width:420px){#whole{padding:0 10px 12px}#whole #printQA{padding:9px}#whole #qaMore{border:0;padding:0}#whole .shellLine{font-size:12px}}

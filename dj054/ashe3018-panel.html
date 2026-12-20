@@ -1,0 +1,29 @@
+<dialog id="whole" aria-labelledby="exportTitle">
+ <div class="exportHead">
+  <div><h3 id="exportTitle">艾希式拆件<span>原宽</span></h3><div id="overview"></div></div>
+  <button id="exit4" type="button">返回</button>
+ </div>
+ <p class="shellLine">前脸连耳 · 后壳 58 孔 · 两侧锁扣 · 三组磁铁槽</p>
+ <p id="msg4" role="status"></p><button id="stop105" type="button" hidden>取消本次运算</button>
+ <div id="asheResult" hidden></div>
+ <section id="printQA" hidden aria-live="polite">
+  <h3>导出检查</h3><p id="printQA-summary"></p><div id="quickQA"></div>
+  <details id="qaMore"><summary>查看净空、壁厚与装配报告</summary><div id="printQA-list"></div>
+   <p class="printQA-note">壁厚为抽样读数。自交筛查排除共享顶点的面。仍需切片、装配与佩戴实测。</p>
+  </details>
+  <label id="printQA-ack-row" hidden><input id="printQA-ack" type="checkbox">我已了解净空和薄壁警告，仅下载试件</label>
+  <button id="get4" hidden class="primary">下载整套 STL（ZIP）</button>
+  <div id="printQA-exports" hidden aria-label="分件 STL 下载"></div>
+  <button type="button" id="printQA-report" hidden>保存质检报告 JSON</button>
+ </section>
+ <details id="hardware3018"><summary>五金尺寸与安装位置</summary>
+  <div class="spec3018">{{hardware}}</div>
+ </details>
+ {{fit}}
+ <details id="browSettings"><summary>眉部视窗与眼眶间距</summary>{{brow}}<button id="reset4">恢复视窗默认值</button></details>
+ <details id="shellSettings"><summary>表面、后颈与内壁</summary>
+  <label class="printQA-surface"><input type="checkbox" id="rim3018" checked>后颈内缘修边 1.2 mm</label>
+  {{surface}}
+ </details>
+ <button id="run4" class="primary">生成艾希式拆件</button>
+</dialog>
