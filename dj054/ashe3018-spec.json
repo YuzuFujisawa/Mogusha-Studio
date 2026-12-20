@@ -1,0 +1,13 @@
+{
+  "id": "Ashe-3018-W0-r1",
+  "units": "mm",
+  "source": "seller drawings, not measured parts",
+  "latch": {"model":"3018", "count":2, "size":[27.5,40.3,9.4], "bore":3.5, "pitch":[21,19.5], "rearRow":11.8, "frontRowLabel":7.6, "frontRowUsed":7.7, "endOffsets":[4,17]},
+  "screw": {"type":"M3", "count":8, "length":10, "diameter":3, "pitch":0.5, "headDiameter":5.2, "headHeight":1.7, "shellBore":3.52},
+  "magnets": [
+    {"position":"top", "count":2, "nominal":[60,10,5], "listed":[58,9,4.45], "plusMinus":0.4},
+    {"position":"sides", "count":4, "nominal":[30,10,3], "listed":[28,9,2.64], "plusMinus":0.4}
+  ],
+  "extraBeyondMax": {"perEdge":0.2,"depthTotal":0.2},
+  "physicalFit": "unverified"
+}
