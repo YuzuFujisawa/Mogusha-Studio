@@ -1,0 +1,11 @@
+<section id="paper" aria-label="平面眼片试戴" hidden>
+ <input hidden id="paperFile" type="file" accept="image/png,image/jpeg,image/webp">
+ <div class="paperTop">
+  <button id="paperPick" type="button"><canvas id="paperMini" width="124" height="62" aria-hidden="true"></canvas><span id="pickTxt">导入眼片</span></button>
+  <button id="paperFormat" type="button" title="切换单眼或双眼图片" hidden></button>
+  <button id="paperRemove" type="button" hidden>移除</button>
+ </div>
+ <p id="paperHint" role="status" aria-live="polite"></p>
+ <div id="paperRows"></div>
+ <div class="paperBase"><label><input id="paperLine" type="checkbox" role="switch" checked><span>棕黑眼线</span></label><button id="paperDemo" type="button" hidden>试用粉紫眼片</button><button id="paperZero" type="button">还原调整</button></div>
+</section>
