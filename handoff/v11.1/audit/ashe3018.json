@@ -1,0 +1,2300 @@
+{
+ "page": "9e4703a6013d5ae2a89802cfaf519d1ca4ab59b6680af5c043d60bb6387697bf",
+ "matrix": {
+  "100": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "998ba5d147190ddfaaeee312e4cbcfd47052193a69dd6569115aef1e63cf19b2",
+     "triangles": 174354,
+     "accepted": 7723,
+     "low": 62,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+     "triangles": 135754,
+     "accepted": 7633,
+     "low": 33,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 16.58777346784142,
+   "support": false,
+   "eye": 1,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1726,
+     "magnet-Xminus-front": 1462,
+     "magnet-Xminus-back": 1456,
+     "magnet-Xplus-front": 1198,
+     "magnet-Xplus-back": 1126,
+     "latch-Xminus-front": 1794,
+     "latch-Xminus-back": 1578,
+     "latch-Xplus-front": 1862,
+     "latch-Xplus-back": 1574
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "101": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "df321a356cf1648c5d2b83f136c7f4cc0d646ca223a1a7cb3ad051be5763e8d0",
+     "triangles": 170494,
+     "accepted": 7752,
+     "low": 61,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "8359251e8a02efd9f70f953ac1eaf3c07e4cfe02dc8912dd50d23e01e692d939",
+     "triangles": 136692,
+     "accepted": 7602,
+     "low": 30,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 22.280574791713164,
+   "support": false,
+   "eye": 1,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1748,
+     "magnet-Xminus-front": 1428,
+     "magnet-Xminus-back": 1454,
+     "magnet-Xplus-front": 1140,
+     "magnet-Xplus-back": 1138,
+     "latch-Xminus-front": 1890,
+     "latch-Xminus-back": 1678,
+     "latch-Xplus-front": 1958,
+     "latch-Xplus-back": 1680
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "103": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "8b553e00f286403dc7383a3e01231400e6834864c16a6b7909404612a378d1f4",
+     "triangles": 184430,
+     "accepted": 7688,
+     "low": 63,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+     "triangles": 135754,
+     "accepted": 7633,
+     "low": 33,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "sha256": "ce972d17f02c64d406e202f46290c9ebfa548acac855f1da6cea5033274ba81f",
+     "triangles": 96120,
+     "accepted": 7113,
+     "low": 1923,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 16.58777346784142,
+   "support": false,
+   "eye": 4,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1726,
+     "magnet-Xminus-front": 1462,
+     "magnet-Xminus-back": 1456,
+     "magnet-Xplus-front": 1198,
+     "magnet-Xplus-back": 1126,
+     "latch-Xminus-front": 1794,
+     "latch-Xminus-back": 1578,
+     "latch-Xplus-front": 1862,
+     "latch-Xplus-back": 1574
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "104": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "4973f54d7ed6e3ed529cee9d8c5a55f017953bae704a29775547d0260133f1fc",
+     "triangles": 180586,
+     "accepted": 7715,
+     "low": 64,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "281954f3bd086db39c71c7d5dbe097c03bc4e382dcf8d431d41c97e4f402b798",
+     "triangles": 135250,
+     "accepted": 7603,
+     "low": 30,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "sha256": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78",
+     "triangles": 96250,
+     "accepted": 7201,
+     "low": 2123,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 17.584115561187144,
+   "support": true,
+   "eye": 5,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1736,
+     "magnet-Xminus-front": 1460,
+     "magnet-Xminus-back": 1436,
+     "magnet-Xplus-front": 1172,
+     "magnet-Xplus-back": 1114,
+     "latch-Xminus-front": 1754,
+     "latch-Xminus-back": 1594,
+     "latch-Xplus-front": 1820,
+     "latch-Xplus-back": 1588
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "105": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "dbbeda7e0ffce928a539bca63c4cc5443199be2c98d2de9abe4a133ba8b92bd8",
+     "triangles": 186838,
+     "accepted": 7708,
+     "low": 50,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+     "triangles": 135754,
+     "accepted": 7633,
+     "low": 33,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "sha256": "00eb66f8965fa5a36ddcefc3b36b284e15ab1dedef24eb697b1a659edbff91a1",
+     "triangles": 59136,
+     "accepted": 6910,
+     "low": 3004,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 16.58777346784142,
+   "support": false,
+   "eye": 2,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1726,
+     "magnet-Xminus-front": 1462,
+     "magnet-Xminus-back": 1456,
+     "magnet-Xplus-front": 1198,
+     "magnet-Xplus-back": 1126,
+     "latch-Xminus-front": 1794,
+     "latch-Xminus-back": 1578,
+     "latch-Xplus-front": 1862,
+     "latch-Xplus-back": 1574
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "106": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "47d7a62ff19939a6a6db91b1626980818719011c137e20f1800985b0ad065fcd",
+     "triangles": 183032,
+     "accepted": 7701,
+     "low": 60,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "0250a78ef00dbc0d678a45745f2c39f8fe378519c7c884d0fc52a408bf4ab317",
+     "triangles": 134628,
+     "accepted": 7594,
+     "low": 32,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 10.377240381354055,
+   "support": false,
+   "eye": 6,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1724,
+     "magnet-top-back": 1728,
+     "magnet-Xminus-front": 1460,
+     "magnet-Xminus-back": 1466,
+     "magnet-Xplus-front": 1182,
+     "magnet-Xplus-back": 1128,
+     "latch-Xminus-front": 1774,
+     "latch-Xminus-back": 1590,
+     "latch-Xplus-front": 1848,
+     "latch-Xplus-back": 1580
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "108": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": true,
+    "side104": 0,
+    "rimLab": true
+   },
+   "parts": {
+    "front": {
+     "sha256": "5c5f65412e41ac444847f41ca73d27041976828db9fffe48dc8bbbc86dd1a359",
+     "triangles": 185472,
+     "accepted": 7701,
+     "low": 56,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+     "triangles": 135754,
+     "accepted": 7633,
+     "low": 33,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "sha256": "ebb9e249e9e27dbde516995c3d8224d04ee944336032b18b94fe8635fb77d0b6",
+     "triangles": 96238,
+     "accepted": 7243,
+     "low": 1989,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 16.58777346784142,
+   "support": false,
+   "eye": 3,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1726,
+     "magnet-Xminus-front": 1462,
+     "magnet-Xminus-back": 1456,
+     "magnet-Xplus-front": 1198,
+     "magnet-Xplus-back": 1126,
+     "latch-Xminus-front": 1794,
+     "latch-Xminus-back": 1578,
+     "latch-Xplus-front": 1862,
+     "latch-Xplus-back": 1574
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  },
+  "100-raw": {
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "side104": 0,
+    "rimLab": false
+   },
+   "parts": {
+    "front": {
+     "sha256": "998ba5d147190ddfaaeee312e4cbcfd47052193a69dd6569115aef1e63cf19b2",
+     "triangles": 174354,
+     "accepted": 7723,
+     "low": 62,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "sha256": "2174735fe86a82420fae0ec30836d96f581a0625199760be811710de65f6f5ad",
+     "triangles": 133696,
+     "accepted": 7609,
+     "low": 41,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "blocked": false,
+   "warning": true,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "fit": 16.58777346784142,
+   "support": false,
+   "eye": 1,
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1726,
+     "magnet-Xminus-front": 1462,
+     "magnet-Xminus-back": 1456,
+     "magnet-Xplus-front": 1198,
+     "magnet-Xplus-back": 1126,
+     "latch-Xminus-front": 1794,
+     "latch-Xminus-back": 1578,
+     "latch-Xplus-front": 1862,
+     "latch-Xplus-back": 1574
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   }
+  }
+ },
+ "browser": {
+  "default": {
+   "ui": {
+    "version": "159.0.4402.72",
+    "viewport": {
+     "width": 360,
+     "height": 844
+    },
+    "width": 342,
+    "summary": "58 cm 模拟 · 裸壳净空 16.59 mm / 目标 20 mm\n\n低于 3 mm 的读数：前脸 62，后壳 33。\n\n锁扣座中心深 8.24 mm。未计入螺母及螺杆占位，需实物试配。",
+    "files": {
+     "front": "Ashe-3018-W0-front.stl",
+     "back": "Ashe-3018-W0-back.stl",
+     "zip": "Ashe-3018-W0.zip",
+     "report": "Ashe-3018-W0-preflight.json",
+     "coupons": "Ashe-3018-W0-hardware-samples.zip"
+    },
+    "names": [
+     "合拢",
+     "拆开",
+     "正侧",
+     "后脑",
+     "锁扣座",
+     "顶槽",
+     "左槽",
+     "右槽",
+     "仰视",
+     "后壳内侧"
+    ],
+    "errors": []
+   },
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1726,
+     "magnet-Xminus-front": 1462,
+     "magnet-Xminus-back": 1456,
+     "magnet-Xplus-front": 1198,
+     "magnet-Xplus-back": 1126,
+     "latch-Xminus-front": 1794,
+     "latch-Xminus-back": 1578,
+     "latch-Xplus-front": 1862,
+     "latch-Xplus-back": 1574
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   },
+   "fit": [
+    {
+     "offsetY": -5,
+     "below20": 339,
+     "crossings": 0,
+     "misses": 525,
+     "sectors": [
+      16.23183017610577,
+      40.70025198230172,
+      16.23204274130656,
+      17.358235292200696
+     ],
+     "minimum": 16.23183017610577,
+     "afterLining": null,
+     "sector": 0
+    },
+    {
+     "offsetY": 0,
+     "below20": 192,
+     "crossings": 0,
+     "misses": 529,
+     "sectors": [
+      16.587773467841448,
+      35.813779342740084,
+      16.587985997040686,
+      22.26186122357858
+     ],
+     "minimum": 16.587773467841448,
+     "afterLining": null,
+     "sector": 0
+    },
+    {
+     "offsetY": 5,
+     "below20": 152,
+     "crossings": 0,
+     "misses": 539,
+     "sectors": [
+      17.11147839925797,
+      30.922248949912696,
+      17.111690278245273,
+      27.04957361357596
+     ],
+     "minimum": 17.11147839925797,
+     "afterLining": null,
+     "sector": 0
+    }
+   ],
+   "parts": {
+    "front": {
+     "sha256": "998ba5d147190ddfaaeee312e4cbcfd47052193a69dd6569115aef1e63cf19b2",
+     "bytes": 8717784,
+     "triangles": 174354,
+     "genus": 8,
+     "selfPairs": 0,
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-153.1445 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -153.1445,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "front": {
+        "verts": 87163,
+        "faces": 174354,
+        "tris": 174354,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 174354,
+       "unresolved": 1,
+       "opposing": 129450,
+       "minimumOpposing": 3.0479072166442873,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1420
+      }
+     },
+     "sections": {
+      "first": -153.11951599121093,
+      "last": 116.53048400885038,
+      "step": 0.05,
+      "levels": 5394,
+      "empty": 0,
+      "loops": 8273,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 5
+     },
+     "slots": [
+      {
+       "size": [
+        58.79999923706055,
+        9.799994570175963,
+        5.050007749940601
+       ],
+       "mouth": [
+        0.0,
+        -73.80519576871033,
+        107.07029365776259
+       ],
+       "floor": [
+        0.0,
+        -77.51712036132812,
+        103.64623260498047
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        7.74962
+       ]
+      },
+      {
+       "size": [
+        28.80000369479607,
+        9.79999708472353,
+        3.240002985461464
+       ],
+       "mouth": [
+        -104.28912734985352,
+        -19.930459439988933,
+        48.666257673650634
+       ],
+       "floor": [
+        -104.28912734985352,
+        -22.311969995498657,
+        46.469435691833496
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        4.96192
+       ]
+      },
+      {
+       "size": [
+        28.800000105297688,
+        9.799997595090657,
+        3.240000322443184
+       ],
+       "mouth": [
+        104.28923416137695,
+        -19.930311908947335,
+        48.66609565075692
+       ],
+       "floor": [
+        104.28923416137695,
+        -22.31182050704956,
+        46.46927547454834
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        4.96183
+       ]
+      }
+     ]
+    },
+    "back": {
+     "sha256": "c97312a2fbdc6890b95c313df95210bcdc20b64b311548b0d48f649b33e64463",
+     "bytes": 6787784,
+     "triangles": 135754,
+     "genus": 62,
+     "selfPairs": 0,
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -96.7357,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "back": {
+        "verts": 67755,
+        "faces": 135754,
+        "tris": 135754,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 135754,
+       "unresolved": 0,
+       "opposing": 115977,
+       "minimumOpposing": 3.1484724117279055,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1499
+      }
+     },
+     "sections": {
+      "first": -96.71073303222656,
+      "last": 156.38926696775906,
+      "step": 0.05,
+      "levels": 5063,
+      "empty": 0,
+      "loops": 18453,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 9
+     },
+     "rim": {
+      "central": {
+       "minimum": 74.76256258299868,
+       "at": [
+        8.087953329086304,
+        118.12020111083984,
+        -96.2634391784668
+       ],
+       "acuteEdges": 0,
+       "count": 1312
+      },
+      "fade": {
+       "minimum": 63.92640823854866,
+       "at": [
+        -74.61719512939453,
+        54.714988708496094,
+        -94.12642669677734
+       ],
+       "acuteEdges": 0,
+       "count": 318
+      },
+      "ear": {
+       "minimum": 70.81591055842867,
+       "at": [
+        -77.3660774230957,
+        51.039262771606445,
+        -91.85038757324219
+       ],
+       "acuteEdges": 0,
+       "count": 152
+      }
+     },
+     "slots": [
+      {
+       "size": [
+        58.79999923706055,
+        9.800000178037157,
+        5.0500051634581675
+       ],
+       "mouth": [
+        0.0,
+        -73.29068093121279,
+        107.5449081386769
+       ],
+       "floor": [
+        0.0,
+        -69.5787582397461,
+        110.96896743774414
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.23999,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        8.03854
+       ]
+      },
+      {
+       "size": [
+        28.799999675562308,
+        9.79999708472353,
+        3.2400007594843254
+       ],
+       "mouth": [
+        -104.28912734985352,
+        -19.4159382310944,
+        49.140877510252125
+       ],
+       "floor": [
+        -104.28912734985352,
+        -17.03442931175232,
+        51.337697982788086
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        5.21571
+       ]
+      },
+      {
+       "size": [
+        28.79999735470693,
+        9.799998390453032,
+        3.239999720170449
+       ],
+       "mouth": [
+        104.28923416137695,
+        -19.415788932389162,
+        49.14071704397953
+       ],
+       "floor": [
+        104.28923416137695,
+        -17.03428077697754,
+        51.33753681182861
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        5.21556
+       ]
+      }
+     ]
+    },
+    "mounts": {
+     "bores": [
+      {
+       "center": [
+        -106.47970247169827,
+        15.427312296416279,
+        -0.44855332098033524
+       ],
+       "diameter": [
+        3.5199999351626605,
+        3.520000168858421
+       ],
+       "stock": 3.248716413801578,
+       "part": "front",
+       "side": -1,
+       "rodGap": 0.2562311392203274
+      },
+      {
+       "center": [
+        -107.67058515859983,
+        1.2115773916409385,
+        14.962309447808986
+       ],
+       "diameter": [
+        3.5199998768878302,
+        3.519999899637037
+       ],
+       "stock": 3.2487178334657476,
+       "part": "front",
+       "side": -1,
+       "rodGap": 0.25623048779144925
+      },
+      {
+       "center": [
+        106.4794893307281,
+        15.427312241141577,
+        -0.4485530892441309
+       ],
+       "diameter": [
+        3.52000004488938,
+        3.5200000419269704
+       ],
+       "stock": 3.248711141775012,
+       "part": "front",
+       "side": 1,
+       "rodGap": 0.25623024415293755
+      },
+      {
+       "center": [
+        107.67037009008013,
+        1.2115775473926842,
+        14.962309503029006
+       ],
+       "diameter": [
+        3.519999891217586,
+        3.5199998003573443
+       ],
+       "stock": 3.2487164004032705,
+       "part": "front",
+       "side": 1,
+       "rodGap": 0.25623107344689716
+      },
+      {
+       "center": [
+        -108.40615462787574,
+        29.76431273651159,
+        12.627730706545638
+       ],
+       "diameter": [
+        3.519999877767148,
+        3.520000060173711
+       ],
+       "stock": 3.2487138503421575,
+       "part": "back",
+       "side": -1,
+       "rodGap": 0.25623087613127543
+      },
+      {
+       "center": [
+        -109.59703541979749,
+        15.54857799030047,
+        28.03859353808396
+       ],
+       "diameter": [
+        3.520000093099016,
+        3.5200002747711583
+       ],
+       "stock": 3.2487125634274925,
+       "part": "back",
+       "side": -1,
+       "rodGap": 0.25623058957387856
+      },
+      {
+       "center": [
+        108.40594101166795,
+        29.764312755446426,
+        12.627730882325153
+       ],
+       "diameter": [
+        3.519999834563978,
+        3.519999857436502
+       ],
+       "stock": 3.2487138750302456,
+       "part": "back",
+       "side": 1,
+       "rodGap": 0.25623066089040525
+      },
+      {
+       "center": [
+        109.59682179512504,
+        15.548578072426507,
+        28.038593708432124
+       ],
+       "diameter": [
+        3.519999966686923,
+        3.520000411827592
+       ],
+       "stock": 3.2487125618528263,
+       "part": "back",
+       "side": 1,
+       "rodGap": 0.25623090500722817
+      }
+     ],
+     "pitch": [
+      [
+       21.00000027941111,
+       21.000000110659325,
+       19.500000089688843,
+       19.500000061138735
+      ],
+      [
+       20.99999989771367,
+       21.00000006341687,
+       19.50000005977675,
+       19.500000226850396
+      ]
+     ],
+     "boxes": [
+      {
+       "part": "front",
+       "side": -1,
+       "volume": 0.0
+      },
+      {
+       "part": "front",
+       "side": 1,
+       "volume": 0.0
+      },
+      {
+       "part": "back",
+       "side": -1,
+       "volume": 0.0
+      },
+      {
+       "part": "back",
+       "side": 1,
+       "volume": 0.0
+      }
+     ],
+     "shaftFitByStack": {
+      "1": 12.75953,
+      "2": 13.75362,
+      "3": 14.74771
+     }
+    },
+    "magnets": {
+     "envelopes": [
+      {
+       "part": "front",
+       "index": 0,
+       "minGap": 0.09999971458522959,
+       "center": [
+        0.0,
+        -75.661160913252,
+        105.35826050402211
+       ],
+       "size": [
+        58.4,
+        9.4,
+        4.8500000000000005
+       ]
+      },
+      {
+       "part": "front",
+       "index": 1,
+       "minGap": 0.0999991046194945,
+       "center": [
+        -104.28912734985352,
+        -21.12121581495081,
+        47.56784567062457
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      },
+      {
+       "part": "front",
+       "index": 2,
+       "minGap": 0.09999928614222793,
+       "center": [
+        104.28923416137695,
+        -21.121066326501712,
+        47.567685453339415
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      },
+      {
+       "part": "back",
+       "index": 0,
+       "minGap": 0.09999780450289546,
+       "center": [
+        0.0,
+        -71.43471768782221,
+        109.2569395387025
+       ],
+       "size": [
+        58.4,
+        9.4,
+        4.8500000000000005
+       ]
+      },
+      {
+       "part": "back",
+       "index": 1,
+       "minGap": 0.09999956678340934,
+       "center": [
+        -104.28912734985352,
+        -18.225183492300168,
+        50.23928800399701
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      },
+      {
+       "part": "back",
+       "index": 2,
+       "minGap": 0.0999996534494063,
+       "center": [
+        104.28923416137695,
+        -18.225034957525388,
+        50.23912683303754
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      }
+     ],
+     "mouthGaps": [
+      0.6999888738392098,
+      0.699997188350008,
+      0.6999995430790287
+     ]
+    },
+    "backPath": {
+     "volume": 0.0,
+     "gap": 0.479979816797227,
+     "count": 20,
+     "last": 126,
+     "hit": false,
+     "minGapSample": 0.479979816797227,
+     "minStepReserve": 0.11999495419930672
+    }
+   },
+   "faceTriangles": 62676,
+   "faceIdentical": true
+  },
+  "smile": {
+   "ui": {
+    "version": "159.0.4402.72",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "width": 372,
+    "summary": "58 cm 模拟 · 裸壳净空 17.58 mm / 目标 20 mm\n\n低于 3 mm 的读数：前脸 64，后壳 30。平牙下巴已加强，仍需复核上唇。\n\n锁扣座中心深 8.24 mm。未计入螺母及螺杆占位，需实物试配。",
+    "files": {
+     "front": "Ashe-3018-W0-front.stl",
+     "back": "Ashe-3018-W0-back.stl",
+     "insert": "Ashe-3018-W0-insert.stl",
+     "zip": "Ashe-3018-W0.zip",
+     "report": "Ashe-3018-W0-preflight.json",
+     "coupons": "Ashe-3018-W0-hardware-samples.zip"
+    },
+    "names": [
+     "合拢",
+     "拆开",
+     "正侧",
+     "后脑",
+     "锁扣座",
+     "顶槽",
+     "左槽",
+     "右槽",
+     "仰视",
+     "后壳内侧",
+     "口腔"
+    ],
+    "errors": []
+   },
+   "cuts": {
+    "triangles": {
+     "magnet-top-front": 1716,
+     "magnet-top-back": 1736,
+     "magnet-Xminus-front": 1460,
+     "magnet-Xminus-back": 1436,
+     "magnet-Xplus-front": 1172,
+     "magnet-Xplus-back": 1114,
+     "latch-Xminus-front": 1754,
+     "latch-Xminus-back": 1594,
+     "latch-Xplus-front": 1820,
+     "latch-Xplus-back": 1588
+    },
+    "holes": 8,
+    "slots": 6,
+    "pairs": 5,
+    "selfPairs": 0
+   },
+   "fit": [
+    {
+     "offsetY": -5,
+     "below20": 229,
+     "crossings": 0,
+     "misses": 535,
+     "sectors": [
+      17.22747115456103,
+      40.700269642406504,
+      17.2277518129307,
+      17.359765158723494
+     ],
+     "minimum": 17.22747115456103,
+     "afterLining": null,
+     "sector": 0
+    },
+    {
+     "offsetY": 0,
+     "below20": 114,
+     "crossings": 0,
+     "misses": 541,
+     "sectors": [
+      17.584115561187172,
+      35.81379034893888,
+      17.584396409468365,
+      22.271795868014646
+     ],
+     "minimum": 17.584115561187172,
+     "afterLining": null,
+     "sector": 0
+    },
+    {
+     "offsetY": 5,
+     "below20": 94,
+     "crossings": 0,
+     "misses": 541,
+     "sectors": [
+      18.104939406753186,
+      30.922256032131486,
+      18.105219487489936,
+      27.122503135776444
+     ],
+     "minimum": 18.104939406753186,
+     "afterLining": null,
+     "sector": 0
+    }
+   ],
+   "parts": {
+    "front": {
+     "sha256": "4973f54d7ed6e3ed529cee9d8c5a55f017953bae704a29775547d0260133f1fc",
+     "bytes": 9029384,
+     "triangles": 180586,
+     "genus": 9,
+     "selfPairs": 0,
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-148.0969 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -148.0969,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "front": {
+        "verts": 90277,
+        "faces": 180586,
+        "tris": 180586,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 180586,
+       "unresolved": 3,
+       "opposing": 129796,
+       "minimumOpposing": 3.0197261405944826,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1610
+      }
+     },
+     "sections": {
+      "first": -148.07193908691406,
+      "last": 116.5280609131461,
+      "step": 0.05,
+      "levels": 5293,
+      "empty": 0,
+      "loops": 8526,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 5
+     },
+     "slots": [
+      {
+       "size": [
+        58.79999923706055,
+        9.80000535100101,
+        5.0499977816830794
+       ],
+       "mouth": [
+        0.0,
+        -73.83159698609386,
+        107.04747119463076
+       ],
+       "floor": [
+        0.0,
+        -77.54351425170898,
+        103.62341690063477
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        7.74564
+       ]
+      },
+      {
+       "size": [
+        28.79999762116806,
+        9.799997126955418,
+        3.240000486959489
+       ],
+       "mouth": [
+        -104.86250686645508,
+        -20.044823754727673,
+        48.738806753209815
+       ],
+       "floor": [
+        -104.86250686645508,
+        -22.426332473754883,
+        46.5419864654541
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        4.92782
+       ]
+      },
+      {
+       "size": [
+        28.799999426564273,
+        9.800003206436456,
+        3.2400026070739614
+       ],
+       "mouth": [
+        104.86267852783203,
+        -20.04454849184382,
+        48.7385096906518
+       ],
+       "floor": [
+        104.86267852783203,
+        -22.426058769226074,
+        46.541687965393066
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        4.92712
+       ]
+      }
+     ]
+    },
+    "back": {
+     "sha256": "281954f3bd086db39c71c7d5dbe097c03bc4e382dcf8d431d41c97e4f402b798",
+     "bytes": 6762584,
+     "triangles": 135250,
+     "genus": 62,
+     "selfPairs": 0,
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-95.1617 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -95.1617,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "back": {
+        "verts": 67503,
+        "faces": 135250,
+        "tris": 135250,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 135250,
+       "unresolved": 1,
+       "opposing": 115428,
+       "minimumOpposing": 3.148517711257935,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1495
+      }
+     },
+     "sections": {
+      "first": -95.13670501708984,
+      "last": 156.36329498289587,
+      "step": 0.05,
+      "levels": 5031,
+      "empty": 0,
+      "loops": 18411,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 9
+     },
+     "rim": {
+      "central": {
+       "minimum": 75.22020060312138,
+       "at": [
+        8.232100486755371,
+        120.1364860534668,
+        -94.68804931640625
+       ],
+       "acuteEdges": 0,
+       "count": 1355
+      },
+      "fade": {
+       "minimum": 64.22165857660464,
+       "at": [
+        -76.5046157836914,
+        54.792076110839844,
+        -92.63311004638672
+       ],
+       "acuteEdges": 0,
+       "count": 330
+      },
+      "ear": {
+       "minimum": 69.67574749137012,
+       "at": [
+        78.78729248046875,
+        51.583574295043945,
+        -90.77675247192383
+       ],
+       "acuteEdges": 0,
+       "count": 160
+      }
+     },
+     "slots": [
+      {
+       "size": [
+        58.79999923706055,
+        9.799999743142775,
+        5.050005976025657
+       ],
+       "mouth": [
+        0.0,
+        -73.31707541885793,
+        107.52209188338537
+       ],
+       "floor": [
+        0.0,
+        -69.60515213012695,
+        110.94615173339844
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        8.03626
+       ]
+      },
+      {
+       "size": [
+        28.80000163162062,
+        9.799997060788836,
+        3.2400001175130906
+       ],
+       "mouth": [
+        -104.86250686645508,
+        -19.530301310363903,
+        49.21342776547472
+       ],
+       "floor": [
+        -104.86250686645508,
+        -17.14879286289215,
+        51.410247802734375
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        5.15025
+       ]
+      },
+      {
+       "size": [
+        28.799999743031126,
+        9.800002367909492,
+        3.2399998578634435
+       ],
+       "mouth": [
+        104.86267852783203,
+        -19.530026222891024,
+        49.21313039513847
+       ],
+       "floor": [
+        104.86267852783203,
+        -17.148517966270447,
+        51.409950256347656
+       ],
+       "floorStock": [
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24,
+        3.24
+       ],
+       "edgeStock": [
+        3.25,
+        3.25,
+        3.2,
+        5.15
+       ]
+      }
+     ]
+    },
+    "insert": {
+     "sha256": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78",
+     "bytes": 4812584,
+     "triangles": 96250,
+     "genus": 0,
+     "selfPairs": 0,
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-131.56 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -131.56,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "insert": {
+        "verts": 48127,
+        "faces": 96250,
+        "tris": 96250,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 96250,
+       "unresolved": 0,
+       "opposing": 35683,
+       "minimumOpposing": 2.068782670593262,
+       "below3Opposing": 12581,
+       "below3AllAccepted": 16278,
+       "low": {
+        "bounds": [
+         [
+          -25.59433110555013,
+          -104.59773254394531,
+          -131.18841552734375
+         ],
+         [
+          25.59441884358724,
+          -85.49528503417969,
+          -99.30621846516927
+         ]
+        ],
+        "source": 36082,
+        "target": 36173,
+        "start": [
+         0.21011384328206287,
+         -104.59773254394531,
+         -100.59691619873047
+        ],
+        "end": [
+         0.16578167262962198,
+         -102.95496607708358,
+         -99.34024809133423
+        ],
+        "alignment": 0.9990893358855921,
+        "reverse": 2.0706664157867434,
+        "reverseBelow3": 12139,
+        "reverseMiss": 0
+       }
+      }
+     },
+     "sections": {
+      "first": -131.53499755859374,
+      "last": -98.98499755858634,
+      "step": 0.05,
+      "levels": 652,
+      "empty": 0,
+      "loops": 727,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 5
+     }
+    },
+    "mounts": {
+     "bores": [
+      {
+       "center": [
+        -107.47775713282914,
+        15.401681925592591,
+        -0.47219606303341943
+       ],
+       "diameter": [
+        3.5200000703561476,
+        3.5200001785037274
+       ],
+       "stock": 3.2487165716092234,
+       "part": "front",
+       "side": -1,
+       "rodGap": 0.2562308640524311
+      },
+      {
+       "center": [
+        -108.66863966909364,
+        1.1859470537336578,
+        14.938666622978019
+       ],
+       "diameter": [
+        3.5199999611030175,
+        3.519999987819099
+       ],
+       "stock": 3.248717681918235,
+       "part": "front",
+       "side": -1,
+       "rodGap": 0.25623096927844313
+      },
+      {
+       "center": [
+        107.47747548345058,
+        15.401681967565299,
+        -0.4721958574583523
+       ],
+       "diameter": [
+        3.5200000918404255,
+        3.520000099469365
+       ],
+       "stock": 3.2487114582521395,
+       "part": "front",
+       "side": 1,
+       "rodGap": 0.2562308970665119
+      },
+      {
+       "center": [
+        108.66835594436033,
+        1.1859471623818238,
+        14.93866702050384
+       ],
+       "diameter": [
+        3.5200000077788847,
+        3.5199999941840674
+       ],
+       "stock": 3.2487162423122253,
+       "part": "front",
+       "side": 1,
+       "rodGap": 0.25623077112970843
+      },
+      {
+       "center": [
+        -109.40420929673017,
+        29.738682539231768,
+        12.60408794118507
+       ],
+       "diameter": [
+        3.5200000438312724,
+        3.520000531471606
+       ],
+       "stock": 3.2487140063010904,
+       "part": "back",
+       "side": -1,
+       "rodGap": 0.25623090821177374
+      },
+      {
+       "center": [
+        -110.59508992759811,
+        15.522947613575536,
+        28.014950684889524
+       ],
+       "diameter": [
+        3.519999991726903,
+        3.5199998575742013
+       ],
+       "stock": 3.248713030996922,
+       "part": "back",
+       "side": -1,
+       "rodGap": 0.25623051321607143
+      },
+      {
+       "center": [
+        109.40392701351003,
+        29.738682516276448,
+        12.604088187212684
+       ],
+       "diameter": [
+        3.520000122578714,
+        3.5200002537428356
+       ],
+       "stock": 3.2487140321540355,
+       "part": "back",
+       "side": 1,
+       "rodGap": 0.25623067589863735
+      },
+      {
+       "center": [
+        110.59480762840802,
+        15.522947735124431,
+        28.014950751517752
+       ],
+       "diameter": [
+        3.519999932663231,
+        3.5200000650975634
+       ],
+       "stock": 3.2487123934635296,
+       "part": "back",
+       "side": 1,
+       "rodGap": 0.2562309069773623
+      }
+     ],
+     "pitch": [
+      [
+       21.000000187839653,
+       21.00000015854278,
+       19.500000202417162,
+       19.5000000133128
+      ],
+      [
+       21.00000016587701,
+       20.99999992816415,
+       19.500000119187963,
+       19.499999941737723
+      ]
+     ],
+     "boxes": [
+      {
+       "part": "front",
+       "side": -1,
+       "volume": 0.0
+      },
+      {
+       "part": "front",
+       "side": 1,
+       "volume": 0.0
+      },
+      {
+       "part": "back",
+       "side": -1,
+       "volume": 0.0
+      },
+      {
+       "part": "back",
+       "side": 1,
+       "volume": 0.0
+      }
+     ],
+     "shaftFitByStack": {
+      "1": 13.75782,
+      "2": 14.7519,
+      "3": 15.74599
+     }
+    },
+    "magnets": {
+     "envelopes": [
+      {
+       "part": "front",
+       "index": 0,
+       "minGap": 0.09999950601343356,
+       "center": [
+        0.0,
+        -75.68755480363286,
+        105.33544479967641
+       ],
+       "size": [
+        58.4,
+        9.4,
+        4.8500000000000005
+       ]
+      },
+      {
+       "part": "front",
+       "index": 1,
+       "minGap": 0.09999936649588952,
+       "center": [
+        -104.86250686645508,
+        -21.235578293207034,
+        47.64039644424518
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      },
+      {
+       "part": "front",
+       "index": 2,
+       "minGap": 0.09999927446656227,
+       "center": [
+        104.86267852783203,
+        -21.235304588678225,
+        47.64009794418414
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      },
+      {
+       "part": "back",
+       "index": 0,
+       "minGap": 0.09999702510134784,
+       "center": [
+        0.0,
+        -71.46111157820307,
+        109.2341238343568
+       ],
+       "size": [
+        58.4,
+        9.4,
+        4.8500000000000005
+       ]
+      },
+      {
+       "part": "back",
+       "index": 1,
+       "minGap": 0.09999944569833089,
+       "center": [
+        -104.86250686645508,
+        -18.33954704344,
+        50.3118378239433
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      },
+      {
+       "part": "back",
+       "index": 2,
+       "minGap": 0.0999996361605289,
+       "center": [
+        104.86267852783203,
+        -18.339272146818296,
+        50.31154027755658
+       ],
+       "size": [
+        28.4,
+        9.4,
+        3.04
+       ]
+      }
+     ],
+     "mouthGaps": [
+      0.6999980295292421,
+      0.6999988935972911,
+      0.6999985559811919
+     ]
+    },
+    "backPath": {
+     "volume": 0.0,
+     "gap": 0.4799802669551887,
+     "count": 20,
+     "last": 126,
+     "hit": false,
+     "minGapSample": 0.4799802669551887,
+     "minStepReserve": 0.11999506673879717
+    },
+    "insertPath": {
+     "volume": 0.0,
+     "gap": 0.11260088959788418,
+     "count": 28,
+     "last": 126,
+     "hit": false,
+     "minGapSample": 0.11260088959788418,
+     "minStepReserve": 0.028150222399471042
+    }
+   },
+   "insertIdentical": true
+  }
+ }
+}
