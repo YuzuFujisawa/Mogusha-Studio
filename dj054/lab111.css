@@ -1,0 +1,12 @@
+#whole #lab111{margin:12px 0 8px;padding:12px 0 5px;border-block:1px solid #385661}
+#whole #lab111[hidden]{display:none!important}
+#lab111 .labHeading{display:flex;justify-content:space-between;align-items:center;color:#d9f4ee;margin-bottom:9px}
+#whole #lab111 button{width:100%;min-height:43px;padding:9px 4px;background:#244641;border:1px solid #4c9081;color:#bdf4e7;font-size:14px;line-height:1.3}
+#whole #lab111 input{flex:none}
+#whole #lab111 label{min-height:42px;font-size:14px}
+#whole #lab111 label:has(input:disabled){color:#a3b6bf}
+#whole #lab111 summary{color:#cde4ec;font-size:14px;cursor:pointer;padding:10px 0}
+#whole #lab111 #labSummary{color:#99e2d4;font-weight:600;font-size:13px;line-height:1.55}
+#whole #lab111 p{overflow-wrap:anywhere}
+#whole #lab111 details{margin:0;padding:0;background:transparent;border:0}
+#whole #lab111 button:disabled{opacity:.55}

@@ -5,7 +5,7 @@ function buildLab111(K,state,progress,o){
  if((s.sharedLab||s.supportLab)&&(!o.deep111||!o.smooth||!o.chin||!o.nose||!o.detail||o.insertBack))
   throw Error('共壳与补厚需要参考深底和默认光顺、细分、补厚设置');
  if(s.sharedLab&&s.side104!==8)throw Error('共壳仅支持每侧 +8 mm');
- if(s.supportLab&&![4,8].includes(s.side104))throw Error('大笑平牙补厚仅支持每侧 +4 或 +8 mm');
+ if(s.supportLab&&(![4,8].includes(s.side104)||!supportsSmile111(s)))throw Error('请选择指定的大笑平牙样例和 +4 或 +8 mm 壳宽');
  sculpt104(pos,s);
  const out=headBuild(K,s,progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,o.bevel,o.reduce,!!o.ashe,!!o.a2,!!o.deep111);
  if(!trial)return out;
