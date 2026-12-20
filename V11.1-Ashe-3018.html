@@ -328,6 +328,8 @@ header button { flex-shrink:0; }
 #whole #printQA-exports{gap:6px}
 #whole #printQA-exports button,#whole #printQA-report{font-size:14px;min-height:44px;width:100%}
 #whole #get4,#whole #run4{font-size:16px;min-height:48px}
+#whole #coupons3018{background:#244544;color:#bcfff1;border:1px solid #51988d;font-size:15px;width:100%;min-height:46px}
+#whole #couponNote{font-size:12px;color:#b3cbd5;line-height:1.55;margin:6px 0}
 @media(max-width:420px){#whole{padding:0 10px 12px}#whole #printQA{padding:9px}#whole #qaMore{border:0;padding:0}#whole .shellLine{font-size:12px}}
 </style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>V11.1</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
 <section id="panel"><nav id="tabs"><button>眼型</button><button>捏脸</button><button>嘴型</button><button>口腔</button></nav>
@@ -354,6 +356,8 @@ header button { flex-shrink:0; }
   </details>
   <label id="printQA-ack-row" hidden><input id="printQA-ack" type="checkbox">我已了解净空和薄壁警告，仅下载试件</label>
   <button id="get4" hidden class="primary">下载整套 STL（ZIP）</button>
+  <button id="coupons3018" hidden type="button">下载五金试片 · 5 对（ZIP）</button>
+  <p id="couponNote" hidden></p>
   <div id="printQA-exports" hidden aria-label="分件 STL 下载"></div>
   <button type="button" id="printQA-report" hidden>保存质检报告 JSON</button>
  </section>
@@ -361,6 +365,7 @@ header button { flex-shrink:0; }
   <div class="spec3018"><p>3018 无锁搭扣 × 2｜每侧一只，短端朝后壳。每侧四孔，沿斜底量 21 × 19.5 mm。</p>
 <p>后排距分缝 11.8，前排取 7.7 mm。图上前排标 7.6，与总孔距差 0.1 mm，请核对实物。</p>
 <p>M3 × 10 圆头螺钉 × 8｜头径 5.2，高 1.7，螺距 0.5 mm。壳孔 Ø3.52，锁扣孔 Ø3.5 mm。</p>
+<p>螺钉从外向内时，扣板和外垫片若合计 1–3 mm，螺杆约伸出内壁 3.75–5.75 mm。请实测，不要把螺杆直接压在内衬上。</p>
 <p>顶部磁铁 × 2｜图示 58 × 9 × 4.45 mm，各向 ±0.4。槽 58.8 × 9.8 × 5.05 mm。</p>
 <p>两侧磁铁 × 4｜图示 28 × 9 × 2.64 mm，各向 ±0.4。槽 28.8 × 9.8 × 3.24 mm。</p>
 <p>按商家实际尺寸范围留量。与标称 60 × 10 × 5、30 × 10 × 3 的足尺寸磁铁不通用。</p>
@@ -2734,7 +2739,7 @@ $('reset4').onclick=()=>{state.port=empty().port;state.portStyle='B';commit();se
 function fullFiles04(s,out,settings,report){let files={},txt=fflate.strToU8;let info=[];
  if(out.ashe){
   files['Ashe-interface.json']=txt(J(out.ashe));files['preflight.json']=txt(J(report));
-  info.push('艾希式 · 原宽深底 · 仅限同包配对。后颈修边 '+(settings.rimLab?'1.2 mm':'关')+'。'+(out.ashe.supportedSmile?'指定大笑平牙内壁已局部加强。':''),...["3018 无锁搭扣 × 2｜每侧一只，短端朝后壳。每侧四孔，沿斜底量 21 × 19.5 mm。","后排距分缝 11.8，前排取 7.7 mm。图上前排标 7.6，与总孔距差 0.1 mm，请核对实物。","M3 × 10 圆头螺钉 × 8｜头径 5.2，高 1.7，螺距 0.5 mm。壳孔 Ø3.52，锁扣孔 Ø3.5 mm。","顶部磁铁 × 2｜图示 58 × 9 × 4.45 mm，各向 ±0.4。槽 58.8 × 9.8 × 5.05 mm。","两侧磁铁 × 4｜图示 28 × 9 × 2.64 mm，各向 ±0.4。槽 28.8 × 9.8 × 3.24 mm。","按商家实际尺寸范围留量。与标称 60 × 10 × 5、30 × 10 × 3 的足尺寸磁铁不通用。","槽口相对间距设计值 0.70 mm。先干装检查磁极、胶层、磁面间距与吸力。核对螺钉露头、螺母与内衬，未验证快拆。"]);
+  info.push('艾希式 · 原宽深底 · 仅限同包配对。后颈修边 '+(settings.rimLab?'1.2 mm':'关')+'。'+(out.ashe.supportedSmile?'指定大笑平牙内壁已局部加强。':''),...["3018 无锁搭扣 × 2｜每侧一只，短端朝后壳。每侧四孔，沿斜底量 21 × 19.5 mm。","后排距分缝 11.8，前排取 7.7 mm。图上前排标 7.6，与总孔距差 0.1 mm，请核对实物。","M3 × 10 圆头螺钉 × 8｜头径 5.2，高 1.7，螺距 0.5 mm。壳孔 Ø3.52，锁扣孔 Ø3.5 mm。","螺钉从外向内时，扣板和外垫片若合计 1–3 mm，螺杆约伸出内壁 3.75–5.75 mm。请实测，不要把螺杆直接压在内衬上。","顶部磁铁 × 2｜图示 58 × 9 × 4.45 mm，各向 ±0.4。槽 58.8 × 9.8 × 5.05 mm。","两侧磁铁 × 4｜图示 28 × 9 × 2.64 mm，各向 ±0.4。槽 28.8 × 9.8 × 3.24 mm。","按商家实际尺寸范围留量。与标称 60 × 10 × 5、30 × 10 × 3 的足尺寸磁铁不通用。","槽口相对间距设计值 0.70 mm。先干装检查磁极、胶层、磁面间距与吸力。核对螺钉露头、螺母与内衬，未验证快拆。"]);
   files['hardware.json']=txt(J(out.ashe.hardware));
  }
  if(settings){
@@ -3458,7 +3463,7 @@ let current=null,meshOutput=null,modelState=null,report=null;
 const canExport=()=>!working4&&current&&!current.blocked&&meshOutput&&(!current.warning||ack.checked);
 function syncExports(){
  const ready=!!canExport();
- exportsBox.hidden=!ready;$('get4').hidden=!ready;
+ $('coupons3018').hidden=!ready||!meshOutput.coupons;exportsBox.hidden=!ready;$('get4').hidden=!ready;
  for(const b of exportsBox.children)b.disabled=!ready;
  reportButton.hidden=!report;reportButton.disabled=working4;
 }
@@ -3651,6 +3656,11 @@ async function job105({data:{s,options:o,fit,wasm}}){
   if(out.ashe){result.ashe=out.ashe;result.warning=true}
   result.fit=compare105(result.parts,fit);
   const transfer=new Set();
+   if(!result.blocked){
+    progress('截取锁扣与磁铁试片…');
+    try{out.coupons=coupons3018(K,out);transfer.add(out.coupons.buffer)}
+    catch(e){out.couponError=e.message||String(e)}
+   }
   for(const g of [out.front,out.back,out.insert])if(g){
    transfer.add(g.v.buffer);transfer.add(g.f.buffer);
   }
@@ -4065,6 +4075,7 @@ const asheDialog=$('whole'),asheResult=$('asheResult');
 let disposeAshe=null,exploded=false;
 function clearAshe(){
  disposeAshe?.();disposeAshe=null;asheResult.replaceChildren();asheResult.hidden=true;
+ $('couponNote').hidden=true;$('couponNote').textContent='';
  $('quickQA').replaceChildren();$('run4').hidden=false;$('qaMore').open=false;
 }
 function syncAshe(){
@@ -4087,7 +4098,14 @@ function showAshe(out){
  const low=k=>current.parts[k].result.wall.belowTarget;
  line(`低于 3 mm 的读数：前脸 ${low('front')}，后壳 ${low('back')}。`+(a.supportedSmile?'平牙下巴已加强，仍需复核上唇。':''),low('front')+low('back')>0);
  line(`锁扣座中心深 ${fmt(a.mounts[0].centerDepth,2)} mm。未计入螺母及螺杆占位，需实物试配。`);
+ $('couponNote').hidden=false;
+ $('couponNote').textContent=out.coupons?'可先试印一侧锁扣座、顶槽和一侧磁铁槽。每组配对打印。':'未生成五金试片：'+out.couponError;
 }
+$('coupons3018').onclick=()=>{
+ if(!canExport()||!meshOutput.coupons)return;
+ try{download('Ashe-3018-W0-hardware-samples.zip',meshOutput.coupons)}
+ catch(e){$('couponNote').textContent='试片下载失败：'+e.message}
+};
 const ordinaryOpen=$('fullBuild').onclick;
 function openAshe(split){
  if(working4)return;
@@ -5976,6 +5994,63 @@ function bevelRear111(K,g,meta){
   meta.rearRim={offset:1.2,removedMm3:loss,flips};
   return result;
  }finally{for(const m of trash.reverse())if(!m.isDeleted())m.delete()}
+}
+
+// A separate download. Intersect the exact audited float32 meshes, retaining
+// the assembly coordinate system. Never substitute an idealized socket.
+function coupons3018(K,out){
+ const meta=out.ashe,n=meta.plane.slice(0,3),trash=[],files={},checks={};
+ const keep=m=>{
+  trash.push(m);
+  if(m.status()!=='NoError'||m.isEmpty())throw Error('试片实体异常');
+  return m;
+ };
+ const body=({v,f})=>keep(new K.Manifold(new K.Mesh({numProp:3,vertProperties:v,triVerts:f,
+  faceID:Uint32Array.from({length:f.length/3},(_,i)=>i)})));
+ function box({center,axes,limits}){
+  const v=[],f=[0,2,3,0,3,1,4,5,7,4,7,6,0,1,5,0,5,4,2,6,7,2,7,3,0,4,6,0,6,2,1,3,7,1,7,5];
+  for(let k=0;k<8;k++)for(let i=0;i<3;i++)v.push(axes.reduce((s,u,j)=>s+u[i]*limits[j][(k>>j)&1],center[i]));
+  const [x,y,z]=axes.map(t=>new THREE.Vector3(...t));if(x.cross(y).dot(z)<0)f.reverse();
+  return body({v:Float32Array.from(v),f:Uint32Array.from(f)});
+ }
+ try{
+  const source={front:body(out.front),back:body(out.back)},cuts={};
+  for(const a of meta.mounts){
+   cuts[a.side<0?'latch-Xminus':'latch-Xplus']={center:a.origin,axes:[a.along,a.across,a.normal],
+    limits:[[-32.11,21.63],[-18.79,18.79],[-6.2,16.2]]};
+  }
+  for(const [i,s] of meta.slots.entries()){
+   const w=s.width/2+4.05,h=s.height/2,d=s.depth+4.32;
+   cuts[['magnet-top','magnet-Xminus','magnet-Xplus'][i]]={center:s.center,axes:[s.along,s.across,n],
+    limits:[[-w,w],[-h-3.89,h+14.17],[-d,d]]};
+  }
+  for(const [name,cut] of Object.entries(cuts)){
+   const tool=box(cut),pair=[];
+   for(const [part,original] of Object.entries(source)){
+    const id=name+'-'+part,raw=keep(original.intersect(tool)),mesh=raw.getMesh();
+    if(mesh.mergeFromVert?.length)throw Error(id+' 需要焊接');
+    const g={v:mesh.vertProperties,f:mesh.triVerts};audit(g);
+    const obj=body(g);pair.push(obj);
+    const file=binary(g),q=STLAudit.inspect(file.buffer).summary;
+    if(!q.checks.closedOrientedEdges||q.components.count!==1||q.signedVolume<=0||obj.genus()!==(name.startsWith('latch')?2:0))
+     throw Error(id+' 截取后不完整');
+    checks[id]={triangles:q.triangles,closed:q.checks.closedOrientedEdges,components:q.components.count,
+      genus:obj.genus(),volume:q.signedVolume,dimensions:q.bounds.dimensions};
+    files[id+'.stl']=file;
+   }
+   const overlap=pair[0].intersect(pair[1]);trash.push(overlap);
+   if(overlap.status()!=='NoError'||!overlap.isEmpty())throw Error(name+' 试片装配异常');
+  }
+  const text=fflate.strToU8;
+  files['checks.json']=text(JSON.stringify({checks,cuts,hardware:meta.hardware,holes:meta.holes,slots:meta.slots},null,1));
+  files['README.txt']=text(['艾希式原宽 · 五金试片 · 单位 mm，按 100% 切片。只配同名 front / back。',
+   'latch 是锁扣座，magnet 是磁铁槽。top 为额顶，Xminus 与 Xplus 为模型两侧。每组两片，均保留原装配坐标。',
+   '先选一对 latch、一对 magnet-top 和一对侧槽。分开排版，避免支撑落在配合面。清洗固化后实测和干装。',
+   '3018 短端朝后，孔距 21 × 19.5。试 M3 × 10 时检查螺杆露出、螺帽、垫片及开合活动空间。',
+   '磁铁先量长宽厚与吸合方向。留意胶层厚度，检查合拢间隙和吸力。',
+   '新切面仅用于取样。仅预检闭合、连通、孔数与同组相交，未验收打印、强度、五金或佩戴。'].join('\n'));
+  return fflate.zipSync(files,{level:1});
+ }finally{for(const obj of trash.reverse())if(!obj.isDeleted())obj.delete()}
 }
 
 function buildAshe3018(K,state,progress,o){

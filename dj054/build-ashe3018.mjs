@@ -9,6 +9,7 @@ const notes=[
  '3018 无锁搭扣 × 2｜每侧一只，短端朝后壳。每侧四孔，沿斜底量 21 × 19.5 mm。',
  '后排距分缝 11.8，前排取 7.7 mm。图上前排标 7.6，与总孔距差 0.1 mm，请核对实物。',
  'M3 × 10 圆头螺钉 × 8｜头径 5.2，高 1.7，螺距 0.5 mm。壳孔 Ø3.52，锁扣孔 Ø3.5 mm。',
+ '螺钉从外向内时，扣板和外垫片若合计 1–3 mm，螺杆约伸出内壁 3.75–5.75 mm。请实测，不要把螺杆直接压在内衬上。',
  ...hw.magnets.map((m,i)=>`${i?'两侧':'顶部'}磁铁 × ${m.count}｜图示 ${m.listed.join(' × ')} mm，各向 ±${m.plusMinus}。槽 ${slotSize(m).join(' × ')} mm。`),
  '按商家实际尺寸范围留量。与标称 60 × 10 × 5、30 × 10 × 3 的足尺寸磁铁不通用。',
  '槽口相对间距设计值 0.70 mm。先干装检查磁极、胶层、磁面间距与吸力。核对螺钉露头、螺母与内衬，未验证快拆。'
@@ -58,6 +59,14 @@ edit("  show(result);",`  show(result);
 replace('download((options.a2?',"+key+'.stl'", "download('Ashe-3018-W0-'");
 replace('download(options.ashe?',',zip4)',"download('Ashe-3018-W0.zip'");
 edit('DJ054-print-qa.json','Ashe-3018-W0-preflight.json');
+edit('function buildAshe3018(K,state,progress,o){', read('ashe3018-coupons.js')+'\nfunction buildAshe3018(K,state,progress,o){');
+edit('  const transfer=new Set();',`  const transfer=new Set();
+   if(!result.blocked){
+    progress('截取锁扣与磁铁试片…');
+    try{out.coupons=coupons3018(K,out);transfer.add(out.coupons.buffer)}
+    catch(e){out.couponError=e.message||String(e)}
+   }`);
+edit(' exportsBox.hidden=!ready;'," $('coupons3018').hidden=!ready||!meshOutput.coupons;exportsBox.hidden=!ready;");
 edit('function mountAsheViewer(host, out)', 'function mountAsheViewer(host, out, exploded)');
 replace('    // Share the typed arrays without modifying','      const g = new T.BufferGeometry();',read('ashe3018-normals.js')+`    function part(data,color) {
       const {v,f}=shaded(data.v,data.f);

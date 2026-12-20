@@ -23,6 +23,7 @@ for(const name of names){
   if(m.error)throw Error(m.error);
   if(!m.out)return;
   const {out,result:r}=m,parts={};
+  assert.ok(out.coupons,out.couponError);writeFileSync(join(dest,'samples.zip'),out.coupons);
   for(const [k,{result:a}] of Object.entries(r.parts)){
    const b=Buffer.from(binary(out[k]));writeFileSync(join(dest,k+'.stl'),b);
    parts[k]={sha256:createHash('sha256').update(b).digest('hex'),triangles:a.triangles,accepted:a.wall.accepted,low:a.wall.belowTarget,

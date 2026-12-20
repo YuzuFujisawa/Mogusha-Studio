@@ -23,4 +23,6 @@ header button.primary#fullBuild {color:#112e2f;min-width:56px}
 #whole #printQA-exports{gap:6px}
 #whole #printQA-exports button,#whole #printQA-report{font-size:14px;min-height:44px;width:100%}
 #whole #get4,#whole #run4{font-size:16px;min-height:48px}
+#whole #coupons3018{background:#244544;color:#bcfff1;border:1px solid #51988d;font-size:15px;width:100%;min-height:46px}
+#whole #couponNote{font-size:12px;color:#b3cbd5;line-height:1.55;margin:6px 0}
 @media(max-width:420px){#whole{padding:0 10px 12px}#whole #printQA{padding:9px}#whole #qaMore{border:0;padding:0}#whole .shellLine{font-size:12px}}

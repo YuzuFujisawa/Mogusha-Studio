@@ -2,6 +2,7 @@ const asheDialog=$('whole'),asheResult=$('asheResult');
 let disposeAshe=null,exploded=false;
 function clearAshe(){
  disposeAshe?.();disposeAshe=null;asheResult.replaceChildren();asheResult.hidden=true;
+ $('couponNote').hidden=true;$('couponNote').textContent='';
  $('quickQA').replaceChildren();$('run4').hidden=false;$('qaMore').open=false;
 }
 function syncAshe(){
@@ -24,7 +25,14 @@ function showAshe(out){
  const low=k=>current.parts[k].result.wall.belowTarget;
  line(`低于 3 mm 的读数：前脸 ${low('front')}，后壳 ${low('back')}。`+(a.supportedSmile?'平牙下巴已加强，仍需复核上唇。':''),low('front')+low('back')>0);
  line(`锁扣座中心深 ${fmt(a.mounts[0].centerDepth,2)} mm。未计入螺母及螺杆占位，需实物试配。`);
+ $('couponNote').hidden=false;
+ $('couponNote').textContent=out.coupons?'可先试印一侧锁扣座、顶槽和一侧磁铁槽。每组配对打印。':'未生成五金试片：'+out.couponError;
 }
+$('coupons3018').onclick=()=>{
+ if(!canExport()||!meshOutput.coupons)return;
+ try{download('Ashe-3018-W0-hardware-samples.zip',meshOutput.coupons)}
+ catch(e){$('couponNote').textContent='试片下载失败：'+e.message}
+};
 const ordinaryOpen=$('fullBuild').onclick;
 function openAshe(split){
  if(working4)return;

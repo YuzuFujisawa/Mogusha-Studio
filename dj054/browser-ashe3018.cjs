@@ -25,7 +25,7 @@ const dir=resolve(process.argv[2]),smile=process.argv[3]==='smile';mkdirSync(dir
   await el(smile?'asheStart':'fullBuild').click();
   await p.waitForFunction(()=>!document.querySelector('#run4').disabled&&!document.querySelector('#printQA').hidden,null,{timeout:180000});
   console.log(await el('msg4').innerText(),await el('quickQA').innerText());assert(await el('asheResult').isVisible());
-  assert(await el('get4').isHidden());assert(!(await el('printQA-ack').isChecked()));
+  assert(await el('get4').isHidden());assert(await el('coupons3018').isHidden());assert(!(await el('printQA-ack').isChecked()));
   const width=await checkWidth('whole');const views=p.locator('#asheResult nav button');
   assert.equal(await views.nth(smile?1:0).getAttribute('aria-pressed'),'true');await shot('result');
   const names=[];
@@ -47,9 +47,10 @@ const dir=resolve(process.argv[2]),smile=process.argv[3]==='smile';mkdirSync(dir
   const files={};
   for(const [i,k] of ['front','back',...(smile?['insert']:[])].entries())files[k]=await save(p.locator('#printQA-exports button').nth(i),k+'.stl');
   files.zip=await save(el('get4'),'parts.zip');files.report=await save(el('printQA-report'),'report.json');
+  files.coupons=await save(el('coupons3018'),'samples.zip');
   const summary=await el('quickQA').innerText();await p.locator('#hardware3018 summary').click();await checkWidth('whole');
   await p.locator('#shellSettings summary').click();await el('rim3018').uncheck();
-  for(const id of ['get4','printQA-report','asheResult'])assert(await el(id).isHidden());
+  for(const id of ['get4','coupons3018','printQA-report','asheResult'])assert(await el(id).isHidden());
   assert(!(await el('printQA-ack').isChecked()));await el('exit4').click();
   if(smile)assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('mogusha:v111:lab1'))),sample);
   await el('fullBuild').click();await el('stop105').click();await el('run4').waitFor({state:'visible'});
