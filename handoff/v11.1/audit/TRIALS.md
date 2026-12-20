@@ -98,3 +98,45 @@ blender -b --factory-startup --python-exit-code 1 -P handoff/v11.1/audit/recheck
 python -B handoff/v11.1/audit/shared_check.py ..
 python -B handoff/v11.1/audit/face_check.py ..
 ```
+
+## 07 | 追查大笑平牙的下巴薄壁（单一脸型的离线验证）
+
+![同一实际前片补厚前后的局部剖面](oral.svg)
+
+复现原 `dj054/qa111.html` 的 ID 104（深 W4，原拆件，前脸 180,098 面，网页 130/7,688 个低读数，网页基准净距 21.4631，与交接 CSV 一致）。同一张嘴脸在 ID 104 与第 06 节深 W8 guard 都测得 **435 条**近正对重心短读数。此前三对交接 STL 都是闭口。此问题不能外推至所有牙型、脸型或口腔。
+
+`chinWall91()` 为避免碰到插入件，按嘴部外接范围约束内壁移动；左下巴最短重心射线的起点距插入件仍有 22.688。用实际 224 段口腔投影轮廓，保留胶台、间隙、加宽台阶与 1 mm 余量，范围外允许原有补厚生效。仅这项将 W8 短读数从 435 减到 68，最小值升至 2.944。随后在与台阶布尔合并前，给鼻下与两口角内壁分别加最多 0.24 / 0.14 的平滑偏移，限制在原场 +4.95 内。`supportTrial()` 只允许本组脸型、嘴型、平牙参数；未修改外部五官生成、牙排、口腔件或拆件算法，未加入网页。**不得直接泛化这个局部参数。**
+
+| 实际前片检查 | W4 / W8 原对照 | 各自补厚后 |
+|---|---:|---:|
+| 网页 8,000 点低读数（W4 / W8） | 130 / 117 | 62 / 68 |
+| 每面重心近正对：低于 3 / 最短 | 435 / 1.501 | 0 / 3.020 |
+| 口周加密近正对：低于 3 / 最短 | 3,967 / 1.413 | 21 / 2.910 |
+| 加密短读数中反向也低于 3 | 3,545 | 0 |
+| 在原最短重心的同一位置和方向穿过材料 | 1.501 | 3.372 |
+
+[加密与外观探测](oral_rays.json)：面心在 |X|<36、Y<−52、−146<Z<−85 的三角形，每面另取九个内部偏心点。每件 191,007 条，近正对且不共点 128,612 → 129,078，各有 106 条未命中或自身命中。**不能用重心 0 条判定全通过**。剩余 21 条都在上唇附近，击中面与起始面在修补前后都未改变，反向最短 4.821；仍需检查切缘和实际切片。七个其他脸型未做此补厚。网页警告、其他角度短读数均保留。
+
+正面与仰视各 26,931 条平行线，间距 0.5，正面最先命中位置和覆盖无变化。仰视有 6 条首个交点变化超过 0.0001，最大 2.1675。X=17、Y=−99.5，沿 +Z 擦到的新增材料段仅 0.04184，改变了首次命中的表面。距该轮廓线向上 0.01 对比，前表面 Y=−102.37872 不动，内面 −99.61754 → −99.48735。不是 2.17 的外形移位；也不是整壳逐面不变。两版各增删 1,732 个面，净增加约 638.674 mm³，原件减补厚件的实体差约 0.00000176 mm³，非严格的零。
+
+[改动及装配](oral.json)：两个前片均单连通、属数 9、自交 0，Blender print 单件检查通过，孔槽测值及接口 JSON 未变，牙排插入件与各自对照字节相同。与插入件最近 0.11260，变更面到插入件最近 0.28736。前片固定、插入件沿 +Y 拔出 126 的 28 个采样位置无碰撞；这只验证了裸件直线路径，未装后壳、未涂胶。W4 配自己的后壳，W8 配同一 1.2 修边件，交叠 0、最小缝约 0.480。重复第 04 节后移 8 包络，W4 前片最小 19.609，扣储备后下界估计 **19.143，低于目标**；W8 共壳组前片 22.481，整套估计 21.402。未评估真实下颌、张嘴动作或靠近牙排的面部空间。
+
+```powershell
+$env:A2_TRIAL='control'
+node handoff/v11.1/audit/a2_cases.mjs ../a2controls 104
+$env:A2_TRIAL='chin'
+node handoff/v11.1/audit/a2_cases.mjs ../a2chin teeth
+$env:A2_TRIAL='support'
+node handoff/v11.1/audit/a2_cases.mjs ../a2support teeth
+$env:A2_TRIAL='originalSupport'
+node handoff/v11.1/audit/a2_cases.mjs ../a2originalSupport 104
+$env:A2_TRIAL=$null
+blender -b --factory-startup --python-exit-code 1 -P handoff/v11.1/audit/recheck.py -- .. QA_DIR 'a2*/104/front.stl'
+blender -b --factory-startup --python-exit-code 1 -P handoff/v11.1/audit/recheck.py -- ../a2chin QA_DIR 'teeth/front.stl'
+blender -b --factory-startup --python-exit-code 1 -P handoff/v11.1/audit/recheck.py -- ../a2support QA_DIR 'teeth/front.stl'
+blender -b --factory-startup --python-exit-code 1 -P handoff/v11.1/audit/oral_rays.py -- ..
+python -B handoff/v11.1/audit/oral_check.py ..
+python -B handoff/v11.1/audit/oral_section.py ..
+```
+
+接手顺序：保留 `6e2a4b6` 正式与试验网页，按实际侧宽、深浅和接口版本绑定配对。先在不同开口与脸型复查上唇、口角、下巴和胶层余量，保护实际五官和牙排；共壳需评估侧面造型差异，未接受前使用专属后壳。完成孔槽与口腔小样、后颈试片、切片及树脂收缩验证，再按实测头宽头长做可调内衬定位、视野与快拆检查。没有进行整套实物验收，未改变原版默认值或放宽质检。

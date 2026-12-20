@@ -25,8 +25,11 @@ const tests={
 };
 if(process.argv.includes('118'))tests['118']={deep:true,width:8};
 if(process.env.A2_TRIAL){
-  const {adapt,cases}=await import('./shared.mjs');
+  const {adapt,cases,chinTrial,supportTrial}=await import('./shared.mjs');
   if(['locked','guard'].includes(process.env.A2_TRIAL)) worker=adapt(worker,process.env.A2_TRIAL==='guard');
+  else if(process.env.A2_TRIAL==='chin')worker=chinTrial(adapt(worker,true));
+  else if(process.env.A2_TRIAL==='support')worker=supportTrial(adapt(worker,true));
+  else if(process.env.A2_TRIAL==='originalSupport')worker=supportTrial(worker);
   else assert.equal(process.env.A2_TRIAL,'control');
   Object.assign(tests,cases);
 }
