@@ -6,7 +6,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-folder, qa_dir = map(Path, sys.argv[sys.argv.index('--')+1:])
+folder, qa_dir = map(Path, sys.argv[sys.argv.index('--')+1:][:2])
 sys.path.insert(0, str(qa_dir))
 import qa_check
 
@@ -77,7 +77,7 @@ def walls(tree,tri,f):
     return hits
 
 
-for case in ('0','100','114'):
+for case in (('0','100','114') if __name__=='__main__' else ()):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.system='METRIC'
     bpy.context.scene.unit_settings.scale_length=.001

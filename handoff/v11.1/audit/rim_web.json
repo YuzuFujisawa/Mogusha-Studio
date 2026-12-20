@@ -1,0 +1,730 @@
+{
+ "0": {
+  "original": {
+   "sha256": "d77da1987cebb493917d24e79da5074d36805f475e7a6c97195cb16667ad2db6",
+   "requested": 8000,
+   "accepted": 7611,
+   "rejected": 389,
+   "belowTarget": 43,
+   "minimumSample": 0.09526306570480264,
+   "comparisonTolerance": 0.000003411222486525515,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 43
+   },
+   "shortest": {
+    "position": [
+     -17.78917358754799,
+     115.20432321278358,
+     -96.6350091164932
+    ],
+    "distance": 0.09526306570480264,
+    "sourceFace": 75212,
+    "targetFace": 119366,
+    "alignment": 0.789933223935085,
+    "sharedVertex": true,
+    "region": "颈口附近",
+    "hit": [
+     -17.80759669154058,
+     115.25940583381679,
+     -96.71051769737555
+    ],
+    "reverse": {
+     "face": 75212,
+     "distance": 0.12059635272745617,
+     "alignment": 0.789933223935085
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7294921,
+    "tested": 140204,
+    "epsilon": 4.264028108156894e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 199839,
+    "manifoldOpposite": 199839,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "1.2": {
+   "sha256": "d7f815145e2d2d5eefed5ee5ee61cbd81ec97e0acfb9e902bb2bf3bcfa12d823",
+   "requested": 8000,
+   "accepted": 7619,
+   "rejected": 381,
+   "belowTarget": 31,
+   "minimumSample": 1.09198185596165,
+   "comparisonTolerance": 0.000003411222486525515,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 31
+   },
+   "shortest": {
+    "position": [
+     -3.888384625444786,
+     119.41445838161141,
+     -96.72866357897874
+    ],
+    "distance": 1.09198185596165,
+    "sourceFace": 41357,
+    "targetFace": 41401,
+    "alignment": 0.784379351413813,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     -3.8883850106987388,
+     119.41648786678158,
+     -95.63668360895217
+    ],
+    "reverse": {
+     "face": 41378,
+     "distance": 1.3921380712890887,
+     "alignment": 0.7843893581093012
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7516761,
+    "tested": 145588,
+    "epsilon": 4.264028108156894e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202926,
+    "manifoldOpposite": 202926,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "2.0": {
+   "sha256": "19cd8b9ddc5f12cab9031bf42a17909cd5d231531611e595035c68d6c0516862",
+   "requested": 8000,
+   "accepted": 7609,
+   "rejected": 391,
+   "belowTarget": 17,
+   "minimumSample": 1.3045802229742738,
+   "comparisonTolerance": 0.000003411222486525515,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 17
+   },
+   "shortest": {
+    "position": [
+     61.89418125675034,
+     81.35447089741758,
+     -95.39285495058087
+    ],
+    "distance": 1.3045802229742738,
+    "sourceFace": 97794,
+    "targetFace": 97875,
+    "alignment": 0.7482997865384475,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     62.62152640381726,
+     81.8152113479507,
+     -96.37296557314158
+    ],
+    "reverse": {
+     "face": 98023,
+     "distance": 1.749219722928221,
+     "alignment": 0.7428382080195225
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7499655,
+    "tested": 145702,
+    "epsilon": 4.264028108156894e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202869,
+    "manifoldOpposite": 202869,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  }
+ },
+ "100": {
+  "original": {
+   "sha256": "c1231eb0d70244d85f28e79732c70fe3f3585541371b58ceb1d07319df8763e6",
+   "requested": 8000,
+   "accepted": 7601,
+   "rejected": 399,
+   "belowTarget": 46,
+   "minimumSample": 0.07159882155537316,
+   "comparisonTolerance": 0.000003411222486525515,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 46
+   },
+   "shortest": {
+    "position": [
+     60.64828499771169,
+     81.38919464116101,
+     -96.36939766020596
+    ],
+    "distance": 0.07159882155537316,
+    "sourceFace": 119778,
+    "targetFace": 99409,
+    "alignment": 0.7534411280532215,
+    "sharedVertex": true,
+    "region": "颈口附近",
+    "hit": [
+     60.64828497241125,
+     81.38979457007522,
+     -96.2978013521069
+    ],
+    "reverse": {
+     "face": 119768,
+     "distance": 0.09502905717792741,
+     "alignment": 0.753444076935602
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7285886,
+    "tested": 138668,
+    "epsilon": 4.264028108156894e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 199845,
+    "manifoldOpposite": 199845,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "1.2": {
+   "sha256": "51e0b38139febcc43bb399a5e62bb0799dea1c0b55feb59d7fa2c1ab63087de6",
+   "requested": 8000,
+   "accepted": 7610,
+   "rejected": 390,
+   "belowTarget": 21,
+   "minimumSample": 0.858787518091236,
+   "comparisonTolerance": 0.000003411222486525515,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 21
+   },
+   "shortest": {
+    "position": [
+     -20.3303369489953,
+     115.09449287952857,
+     -96.03493966283169
+    ],
+    "distance": 0.858787518091236,
+    "sourceFace": 40826,
+    "targetFace": 40713,
+    "alignment": 0.7857644900619339,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     -20.5241362450234,
+     115.58591692780193,
+     -96.71203658267916
+    ],
+    "reverse": {
+     "face": 40826,
+     "distance": 1.0929324612563656,
+     "alignment": 0.7857644900619339
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7496075,
+    "tested": 144052,
+    "epsilon": 4.264028108156894e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202932,
+    "manifoldOpposite": 202932,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "2.0": {
+   "sha256": "06713f471520e0725e86ab8d70478018098e911801fad2f181913b764958c03d",
+   "requested": 8000,
+   "accepted": 7603,
+   "rejected": 397,
+   "belowTarget": 19,
+   "minimumSample": 1.2454657810533023,
+   "comparisonTolerance": 0.000003411222486525515,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 19
+   },
+   "shortest": {
+    "position": [
+     -16.292489706141097,
+     116.90408286682734,
+     -95.74128326313519
+    ],
+    "distance": 1.2454657810533023,
+    "sourceFace": 40891,
+    "targetFace": 40893,
+    "alignment": 0.7843489871433845,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     -16.512222782954307,
+     117.64024101404475,
+     -96.72157585670833
+    ],
+    "reverse": {
+     "face": 40917,
+     "distance": 1.5878975533618211,
+     "alignment": 0.7843489119637118
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7501329,
+    "tested": 144166,
+    "epsilon": 4.264028108156894e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202875,
+    "manifoldOpposite": 202875,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  }
+ },
+ "114": {
+  "original": {
+   "sha256": "e12ec458c97c620879c7e74f20e16e0be43b2aeeb608222fec4f0f4f5764b071",
+   "requested": 8000,
+   "accepted": 7606,
+   "rejected": 394,
+   "belowTarget": 37,
+   "minimumSample": 0.007479322781364952,
+   "comparisonTolerance": 0.000003440628602894691,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 37
+   },
+   "shortest": {
+    "position": [
+     -33.740138412196885,
+     107.31617748790171,
+     -96.64394418752147
+    ],
+    "distance": 0.007479322781364952,
+    "sourceFace": 74256,
+    "targetFace": 119279,
+    "alignment": 0.7848388352171463,
+    "sharedVertex": true,
+    "region": "颈口附近",
+    "hit": [
+     -33.74266163940971,
+     107.3200134254158,
+     -96.64984835360048
+    ],
+    "reverse": {
+     "face": 74256,
+     "distance": 0.009529756232450573,
+     "alignment": 0.7848388352171463
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7293862,
+    "tested": 142487,
+    "epsilon": 4.300785753618364e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 199641,
+    "manifoldOpposite": 199641,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "1.2": {
+   "sha256": "d442784de77b22316a62e30301b429c4ce017874cec4653d2a0e8c09f9e99eab",
+   "requested": 8000,
+   "accepted": 7616,
+   "rejected": 384,
+   "belowTarget": 35,
+   "minimumSample": 0.8837449087417262,
+   "comparisonTolerance": 0.000003440628602894691,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 35
+   },
+   "shortest": {
+    "position": [
+     -69.8044988912776,
+     64.85334389666548,
+     -95.57851711182528
+    ],
+    "distance": 0.8837449087417262,
+    "sourceFace": 23992,
+    "targetFace": 23979,
+    "alignment": 0.6791878281068636,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     -70.40698186300718,
+     65.08358722944838,
+     -96.18267548527702
+    ],
+    "reverse": {
+     "face": 24005,
+     "distance": 1.3072069340580075,
+     "alignment": 0.6743246587816868
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7507377,
+    "tested": 147871,
+    "epsilon": 4.300785753618364e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202728,
+    "manifoldOpposite": 202728,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "2.0": {
+   "sha256": "a1e7f35cd5fae91ed07d800587b5e304d377dee16ec1d6cdb3912a9ba25c5e34",
+   "requested": 8000,
+   "accepted": 7605,
+   "rejected": 395,
+   "belowTarget": 24,
+   "minimumSample": 1.375121501744671,
+   "comparisonTolerance": 0.000003440628602894691,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 24
+   },
+   "shortest": {
+    "position": [
+     24.98669984556476,
+     113.64698633177426,
+     -95.63206963258465
+    ],
+    "distance": 1.375121501744671,
+    "sourceFace": 88645,
+    "targetFace": 88654,
+    "alignment": 0.7788006013236287,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     25.356837038426235,
+     114.42112652581586,
+     -96.70662282484194
+    ],
+    "reverse": {
+     "face": 88645,
+     "distance": 1.7656913713311857,
+     "alignment": 0.7788006013236287
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7487642,
+    "tested": 147985,
+    "epsilon": 4.300785753618364e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202671,
+    "manifoldOpposite": 202671,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  }
+ },
+ "118": {
+  "original": {
+   "sha256": "89ed2318c22bc7dce24454df9e08eacd7d062158fc2d491f63f1990b2e6f3228",
+   "requested": 8000,
+   "accepted": 7607,
+   "rejected": 393,
+   "belowTarget": 45,
+   "minimumSample": 0.4377377239339205,
+   "comparisonTolerance": 0.000003472558268313076,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 45
+   },
+   "shortest": {
+    "position": [
+     61.23803741165712,
+     81.24433389137889,
+     -96.36818361613531
+    ],
+    "distance": 0.4377377239339205,
+    "sourceFace": 119857,
+    "targetFace": 95019,
+    "alignment": 0.7475733124803561,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     61.23803725697636,
+     81.24800171036979,
+     -95.93046125885998
+    ],
+    "reverse": {
+     "face": 119857,
+     "distance": 0.5855448778415594,
+     "alignment": 0.7475733124803561
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7347953,
+    "tested": 148603,
+    "epsilon": 4.340697835391345e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 199935,
+    "manifoldOpposite": 199935,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "1.2": {
+   "sha256": "c839539b47f655888f2426b0c8d8d1e18a63cc80dc1f8a71f3d885994d04bae6",
+   "requested": 8000,
+   "accepted": 7586,
+   "rejected": 414,
+   "belowTarget": 24,
+   "minimumSample": 0.8110741974938759,
+   "comparisonTolerance": 0.000003472558268313076,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 24
+   },
+   "shortest": {
+    "position": [
+     -38.086048712977174,
+     105.25377508165784,
+     -95.9978081243829
+    ],
+    "distance": 0.8110741974938759,
+    "sourceFace": 38446,
+    "targetFace": 38315,
+    "alignment": 0.7759548114135633,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     -38.38755518502905,
+     105.65994317154627,
+     -96.63181339558145
+    ],
+    "reverse": {
+     "face": 38442,
+     "distance": 1.0429295670501333,
+     "alignment": 0.7783250612879348
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7580745,
+    "tested": 153987,
+    "epsilon": 4.340697835391345e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 203022,
+    "manifoldOpposite": 203022,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  },
+  "2.0": {
+   "sha256": "b1372a36195f7a31113995dec90f94b7b8419d250b4180c92defa2adcfdd9c12",
+   "requested": 8000,
+   "accepted": 7592,
+   "rejected": 408,
+   "belowTarget": 19,
+   "minimumSample": 1.3431472742595012,
+   "comparisonTolerance": 0.000003472558268313076,
+   "paired": 0,
+   "regions": {
+    "颈口附近": 19
+   },
+   "shortest": {
+    "position": [
+     -43.61839396400424,
+     101.61435711534862,
+     -95.54176698430075
+    ],
+    "distance": 1.3431472742595012,
+    "sourceFace": 37575,
+    "targetFace": 37555,
+    "alignment": 0.7773466308550002,
+    "sharedVertex": false,
+    "region": "颈口附近",
+    "hit": [
+     -44.15177469408949,
+     102.25777396895946,
+     -96.5932251858542
+    ],
+    "reverse": {
+     "face": 37549,
+     "distance": 1.7331018820861868,
+     "alignment": 0.7724406257743708
+    },
+    "paired": false
+   },
+   "self": {
+    "method": "AABB BVH + triangle separating axes incl. coplanar, nonadjacent only",
+    "complete": true,
+    "potentialPairs": 0,
+    "leafPairs": 7571598,
+    "tested": 154101,
+    "epsilon": 4.340697835391345e-7,
+    "examples": [],
+    "excluded": "共享任何顶点的面；数值近接触也可能计入，非严格无自交证明"
+   },
+   "edges": {
+    "unique": 202965,
+    "manifoldOpposite": 202965,
+    "boundary": 0,
+    "nonManifold": 0,
+    "winding": 0
+   },
+   "faces": {
+    "zeroArea": 0,
+    "nearDegenerate": 0,
+    "nearDegenerateThreshold": 1e-9,
+    "duplicates": 0
+   }
+  }
+ }
+}

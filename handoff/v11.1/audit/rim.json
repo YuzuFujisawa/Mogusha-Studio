@@ -1,0 +1,990 @@
+{
+ "118": {
+  "original": {
+   "central": {
+    "minimum": 37.332924537523695,
+    "at": [
+     -12.576733112335205,
+     116.6260757446289,
+     -96.71686553955078
+    ],
+    "acuteEdges": 213,
+    "count": 438
+   },
+   "fade": {
+    "minimum": 44.467279912061315,
+    "at": [
+     -67.3177719116211,
+     69.12460327148438,
+     -96.24592590332031
+    ],
+    "acuteEdges": 38,
+    "count": 122
+   },
+   "ear": {
+    "minimum": 70.81591055842867,
+    "at": [
+     -77.3660774230957,
+     51.039262771606445,
+     -91.85038757324219
+    ],
+    "acuteEdges": 0,
+    "count": 152
+   }
+  },
+  "1.2": {
+   "sha256": "c839539b47f655888f2426b0c8d8d1e18a63cc80dc1f8a71f3d885994d04bae6",
+   "triangles": 135348,
+   "genus": 62,
+   "flips": 255,
+   "beforeMinusAfter": 57.07421907153912,
+   "removed": 936,
+   "added": 2994,
+   "outsideChanged": 0,
+   "deltaY": [
+    54.479732513427734,
+    119.92218017578125
+   ],
+   "deltaZ": [
+    -96.72959899902344,
+    -93.50682830810547
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.4799802669551887,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92429686184758,
+     "at": [
+      -4.289066782803275e-05,
+      118.75555419921875,
+      -96.26419830322266
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92755575457211,
+     "at": [
+      -74.61719131469727,
+      54.71499252319336,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-1.2": {
+      "verts": 67552,
+      "faces": 135348,
+      "tris": 135348,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135348,
+     "unresolved": 1,
+     "opposing": 115762,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1430
+    }
+   }
+  },
+  "2.0": {
+   "sha256": "b1372a36195f7a31113995dec90f94b7b8419d250b4180c92defa2adcfdd9c12",
+   "triangles": 135310,
+   "genus": 62,
+   "flips": 382,
+   "beforeMinusAfter": 160.82622203335632,
+   "removed": 1001,
+   "added": 3021,
+   "outsideChanged": 0,
+   "deltaY": [
+    53.00596237182617,
+    120.4001235961914
+   ],
+   "deltaZ": [
+    -96.73047637939453,
+    -92.4067611694336
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.4799802669551887,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92142510532652,
+     "at": [
+      -1.7224020957946777,
+      119.12759399414062,
+      -95.95750427246094
+     ],
+     "acuteEdges": 0,
+     "count": 1299
+    },
+    "fade": {
+     "minimum": 64.67373382515268,
+     "at": [
+      -75.84592819213867,
+      53.0397834777832,
+      -93.18223190307617
+     ],
+     "acuteEdges": 0,
+     "count": 336
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-2.0": {
+      "verts": 67533,
+      "faces": 135310,
+      "tris": 135310,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135310,
+     "unresolved": 1,
+     "opposing": 115762,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1122
+    }
+   }
+  }
+ },
+ "114": {
+  "original": {
+   "central": {
+    "minimum": 37.332924537523695,
+    "at": [
+     -12.576733112335205,
+     116.6260757446289,
+     -96.71686553955078
+    ],
+    "acuteEdges": 213,
+    "count": 438
+   },
+   "fade": {
+    "minimum": 44.467279912061315,
+    "at": [
+     -67.3177719116211,
+     69.12460327148438,
+     -96.24592590332031
+    ],
+    "acuteEdges": 38,
+    "count": 122
+   },
+   "ear": {
+    "minimum": 70.81591055842867,
+    "at": [
+     -77.3660774230957,
+     51.039262771606445,
+     -91.85038757324219
+    ],
+    "acuteEdges": 0,
+    "count": 152
+   },
+   "section": {
+    "tip": [
+     0.0,
+     0.0
+    ],
+    "height": [
+     0.20013,
+     0.40243000000000007,
+     0.80962,
+     1.62607
+    ]
+   }
+  },
+  "1.2": {
+   "sha256": "d442784de77b22316a62e30301b429c4ce017874cec4653d2a0e8c09f9e99eab",
+   "triangles": 135152,
+   "genus": 62,
+   "flips": 255,
+   "beforeMinusAfter": 57.07421907148091,
+   "removed": 936,
+   "added": 2994,
+   "outsideChanged": 0,
+   "deltaY": [
+    54.479732513427734,
+    119.92218017578125
+   ],
+   "deltaZ": [
+    -96.72959899902344,
+    -93.50682830810547
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.4799802514325074,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92429686184758,
+     "at": [
+      -4.289066782803275e-05,
+      118.75555419921875,
+      -96.26419830322266
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92755575457211,
+     "at": [
+      -74.61719131469727,
+      54.71499252319336,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-1.2": {
+      "verts": 67454,
+      "faces": 135152,
+      "tris": 135152,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135152,
+     "unresolved": 1,
+     "opposing": 115692,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1430
+    }
+   },
+   "section": {
+    "tip": [
+     0.5829624687892874,
+     0.46937469877809074
+    ],
+    "height": [
+     0.39652,
+     0.7941499999999999,
+     1.28612,
+     2.113
+    ]
+   }
+  },
+  "2.0": {
+   "sha256": "a1e7f35cd5fae91ed07d800587b5e304d377dee16ec1d6cdb3912a9ba25c5e34",
+   "triangles": 135114,
+   "genus": 62,
+   "flips": 382,
+   "beforeMinusAfter": 160.82622203335632,
+   "removed": 1001,
+   "added": 3021,
+   "outsideChanged": 0,
+   "deltaY": [
+    53.00596237182617,
+    120.4001235961914
+   ],
+   "deltaZ": [
+    -96.73047637939453,
+    -92.4067611694336
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.4799802514325074,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92142510532652,
+     "at": [
+      -1.7224020957946777,
+      119.12759399414062,
+      -95.95750427246094
+     ],
+     "acuteEdges": 0,
+     "count": 1299
+    },
+    "fade": {
+     "minimum": 64.67373382515268,
+     "at": [
+      -75.84592819213867,
+      53.0397834777832,
+      -93.18223190307617
+     ],
+     "acuteEdges": 0,
+     "count": 336
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-2.0": {
+      "verts": 67435,
+      "faces": 135114,
+      "tris": 135114,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135114,
+     "unresolved": 1,
+     "opposing": 115692,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1122
+    }
+   },
+   "section": {
+    "tip": [
+     0.9686362308861243,
+     0.7839458144671199
+    ],
+    "height": [
+     0.3975700000000001,
+     0.79514,
+     1.58771,
+     2.4333
+    ]
+   }
+  }
+ },
+ "100": {
+  "original": {
+   "central": {
+    "minimum": 37.332924537523695,
+    "at": [
+     -12.576733112335205,
+     116.6260757446289,
+     -96.71686553955078
+    ],
+    "acuteEdges": 213,
+    "count": 438
+   },
+   "fade": {
+    "minimum": 44.467279912061315,
+    "at": [
+     -67.3177719116211,
+     69.12460327148438,
+     -96.24592590332031
+    ],
+    "acuteEdges": 38,
+    "count": 122
+   },
+   "ear": {
+    "minimum": 70.81591055842867,
+    "at": [
+     -77.3660774230957,
+     51.039262771606445,
+     -91.85038757324219
+    ],
+    "acuteEdges": 0,
+    "count": 152
+   }
+  },
+  "1.2": {
+   "sha256": "51e0b38139febcc43bb399a5e62bb0799dea1c0b55feb59d7fa2c1ab63087de6",
+   "triangles": 135288,
+   "genus": 62,
+   "flips": 255,
+   "beforeMinusAfter": 57.07421907148091,
+   "removed": 936,
+   "added": 2994,
+   "outsideChanged": 0,
+   "deltaY": [
+    54.479732513427734,
+    119.92218017578125
+   ],
+   "deltaZ": [
+    -96.72959899902344,
+    -93.50682830810547
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.479979816797227,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92429686184758,
+     "at": [
+      -4.289066782803275e-05,
+      118.75555419921875,
+      -96.26419830322266
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92755575457211,
+     "at": [
+      -74.61719131469727,
+      54.71499252319336,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-1.2": {
+      "verts": 67522,
+      "faces": 135288,
+      "tris": 135288,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135288,
+     "unresolved": 1,
+     "opposing": 115687,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1430
+    }
+   }
+  },
+  "2.0": {
+   "sha256": "06713f471520e0725e86ab8d70478018098e911801fad2f181913b764958c03d",
+   "triangles": 135250,
+   "genus": 62,
+   "flips": 382,
+   "beforeMinusAfter": 160.82622203335632,
+   "removed": 1001,
+   "added": 3021,
+   "outsideChanged": 0,
+   "deltaY": [
+    53.00596237182617,
+    120.4001235961914
+   ],
+   "deltaZ": [
+    -96.73047637939453,
+    -92.4067611694336
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.479979816797227,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92142510532652,
+     "at": [
+      -1.7224020957946777,
+      119.12759399414062,
+      -95.95750427246094
+     ],
+     "acuteEdges": 0,
+     "count": 1299
+    },
+    "fade": {
+     "minimum": 64.67373382515268,
+     "at": [
+      -75.84592819213867,
+      53.0397834777832,
+      -93.18223190307617
+     ],
+     "acuteEdges": 0,
+     "count": 336
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-2.0": {
+      "verts": 67503,
+      "faces": 135250,
+      "tris": 135250,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135250,
+     "unresolved": 1,
+     "opposing": 115687,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1122
+    }
+   }
+  }
+ },
+ "0": {
+  "original": {
+   "central": {
+    "minimum": 37.332924537523695,
+    "at": [
+     -12.576733112335205,
+     116.6260757446289,
+     -96.71686553955078
+    ],
+    "acuteEdges": 213,
+    "count": 438
+   },
+   "fade": {
+    "minimum": 44.467279912061315,
+    "at": [
+     -67.3177719116211,
+     69.12460327148438,
+     -96.24592590332031
+    ],
+    "acuteEdges": 38,
+    "count": 122
+   },
+   "ear": {
+    "minimum": 70.81591055842867,
+    "at": [
+     -77.3660774230957,
+     51.039262771606445,
+     -91.85038757324219
+    ],
+    "acuteEdges": 0,
+    "count": 152
+   }
+  },
+  "1.2": {
+   "sha256": "d7f815145e2d2d5eefed5ee5ee61cbd81ec97e0acfb9e902bb2bf3bcfa12d823",
+   "triangles": 135284,
+   "genus": 62,
+   "flips": 255,
+   "beforeMinusAfter": 57.07421907148091,
+   "removed": 936,
+   "added": 2994,
+   "outsideChanged": 0,
+   "deltaY": [
+    54.479732513427734,
+    119.92218017578125
+   ],
+   "deltaZ": [
+    -96.72959899902344,
+    -93.50682830810547
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.479979816797227,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92429686184758,
+     "at": [
+      -4.289066782803275e-05,
+      118.75555419921875,
+      -96.26419830322266
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92755575457211,
+     "at": [
+      -74.61719131469727,
+      54.71499252319336,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-1.2": {
+      "verts": 67520,
+      "faces": 135284,
+      "tris": 135284,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135284,
+     "unresolved": 1,
+     "opposing": 115517,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1430
+    }
+   }
+  },
+  "2.0": {
+   "sha256": "19cd8b9ddc5f12cab9031bf42a17909cd5d231531611e595035c68d6c0516862",
+   "triangles": 135246,
+   "genus": 62,
+   "flips": 382,
+   "beforeMinusAfter": 160.82622203335632,
+   "removed": 1001,
+   "added": 3021,
+   "outsideChanged": 0,
+   "deltaY": [
+    53.00596237182617,
+    120.4001235961914
+   ],
+   "deltaZ": [
+    -96.73047637939453,
+    -92.4067611694336
+   ],
+   "selfPairs": 0,
+   "volumeOverlap": 0.0,
+   "minGap": 0.479979816797227,
+   "motionCount": 20,
+   "motionLast": 126,
+   "motionHit": false,
+   "angle": {
+    "central": {
+     "minimum": 74.92142510532652,
+     "at": [
+      -1.7224020957946777,
+      119.12759399414062,
+      -95.95750427246094
+     ],
+     "acuteEdges": 0,
+     "count": 1299
+    },
+    "fade": {
+     "minimum": 64.67373382515268,
+     "at": [
+      -75.84592819213867,
+      53.0397834777832,
+      -93.18223190307617
+     ],
+     "acuteEdges": 0,
+     "count": 336
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "blender": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+     "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+    ],
+    "skipped": [],
+    "ground_z": -96.7357,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+     "rear-2.0": {
+      "verts": 67501,
+      "faces": 135246,
+      "tris": 135246,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "materials": 0
+     }
+    },
+    "rays": {
+     "count": 135246,
+     "unresolved": 1,
+     "opposing": 115517,
+     "minimumOpposing": 3.1484724117279055,
+     "below3Opposing": 0,
+     "below3AllAccepted": 1122
+    }
+   }
+  }
+ }
+}
