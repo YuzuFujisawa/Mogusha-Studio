@@ -72,6 +72,8 @@ if(PAPER_SAMPLE&&!paper.id&&!new URLSearchParams(location.search).has('flat')&&!
 function localStoragePaperSeen(){try{return !!localStorage.getItem(autosave)}catch{return false}}
 window.addEventListener('pagehide',()=>{if(!working4)collectPaper()});''')
 change("'隐藏眼型与视窗':'显示眼型与视窗'", "'隐藏眼型':'显示眼型'")
+from w0.merge import integrate
+s=integrate(s,w)
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)
