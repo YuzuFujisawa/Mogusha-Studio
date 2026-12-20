@@ -1,0 +1,4481 @@
+{
+ "page": "d54ba2d1fe797e372d209be90e1dd5245d217127c056ca1ac850565f7b16452a",
+ "downloads": {
+  "preset": {
+   "browser": {
+    "version": "159.0.4402.55",
+    "viewport": {
+     "width": 360,
+     "height": 844
+    },
+    "initial": [
+     338,
+     338
+    ],
+    "final": [
+     338,
+     338
+    ],
+    "summary": "标准后壳 A2-L1-deep-W8-R12 · 后颈修边 1.2 mm",
+    "files": {
+     "front": "Lab1-Shared-R12-Ashe-A2-deep-W8-front.stl",
+     "back": "Lab1-Shared-R12-Ashe-A2-deep-W8-back.stl",
+     "zip": "Lab1-Shared-R12-Ashe-A2-deep-W8-fit.zip",
+     "report": "DJ054-print-qa.json"
+    },
+    "names": [
+     "合拢",
+     "正侧",
+     "后脑",
+     "四孔特写",
+     "仰视",
+     "后壳内侧"
+    ],
+    "errors": []
+   },
+   "settings": {
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false,
+    "side104": 8,
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "insertBack": false,
+    "detail": true,
+    "a2": true,
+    "deep111": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "shellTarget": 3,
+    "samplesPerPart": 8000
+   },
+   "status": "review-required",
+   "fit": [
+    {
+     "offsetY": -5,
+     "below20": 106,
+     "crossings": 0,
+     "misses": 527,
+     "sectors": [
+      23.985056292957967,
+      40.70025198230172,
+      23.985279595980494,
+      17.358323142290022
+     ],
+     "minimum": 17.358323142290022,
+     "afterLining": null,
+     "sector": 3
+    },
+    {
+     "offsetY": 0,
+     "below20": 0,
+     "crossings": 0,
+     "misses": 529,
+     "sectors": [
+      24.344979114905684,
+      35.813779342740084,
+      24.345204668776194,
+      22.26784804277705
+     ],
+     "minimum": 22.26784804277705,
+     "afterLining": null,
+     "sector": 3
+    },
+    {
+     "offsetY": 5,
+     "below20": 0,
+     "crossings": 0,
+     "misses": 539,
+     "sectors": [
+      24.852339564026863,
+      30.922248949912696,
+      24.852566958919386,
+      27.102856832348067
+     ],
+     "minimum": 24.852339564026863,
+     "afterLining": null,
+     "sector": 0
+    },
+    {
+     "offsetY": 8,
+     "below20": 0,
+     "crossings": 0,
+     "misses": 549,
+     "sectors": [
+      25.225020731443202,
+      27.98364736862376,
+      25.225245784914726,
+      29.847471458432615
+     ],
+     "minimum": 25.225020731443202,
+     "afterLining": null,
+     "sector": 0
+    }
+   ],
+   "parts": {
+    "front": {
+     "sha256": "272682f1678587b21e1f46ebb100cf49217d5889017d4f420c6e6e7ee48edb5d",
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-153.1445 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -153.1445,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "front": {
+        "verts": 86701,
+        "faces": 173430,
+        "tris": 173430,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 173430,
+       "unresolved": 0,
+       "opposing": 129316,
+       "minimumOpposing": 3.047155721282959,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1403
+      }
+     },
+     "triangles": 173430,
+     "genus": 8,
+     "selfPairs": 0,
+     "sections": {
+      "first": -153.11951599121093,
+      "last": 116.53048400885038,
+      "step": 0.05,
+      "levels": 5394,
+      "empty": 0,
+      "loops": 8345,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 5
+     },
+     "webLow": 54,
+     "webAccepted": 7723,
+     "features": {
+      "centers": [
+       [
+        -114.26015679224187,
+        15.249740678004038,
+        -0.5403909222855958
+       ],
+       [
+        -115.47353219205532,
+        1.1695179228028896,
+        15.03328771136956
+       ],
+       [
+        114.25993442718038,
+        15.249740678004041,
+        -0.5403909222855816
+       ],
+       [
+        115.47331109855965,
+        1.1695179228028663,
+        15.033287711369574
+       ]
+      ],
+      "diameters": [
+       3.519999985946789,
+       3.519999985946789,
+       3.5199999753470896,
+       3.5199999753470896,
+       3.519999985946805,
+       3.519999985946805,
+       3.5199999753471545,
+       3.5199999753471545
+      ],
+      "boreNormalStock": [
+       3.2487151486631576,
+       3.2487142465024346,
+       3.2487141383299725,
+       3.2487158703791006
+      ],
+      "mouths": [
+       [
+        0.0,
+        -74.16379726796288,
+        107.45903479986531
+       ],
+       [
+        -107.56461715698242,
+        -19.92618607447674,
+        48.66162252789673
+       ],
+       [
+        107.56781959533691,
+        -19.927076524978332,
+        48.662589299331266
+       ]
+      ],
+      "sizes": [
+       [
+        57.29999923706055,
+        9.199999381895486,
+        4.600001739533325
+       ],
+       [
+        30.400001319129604,
+        10.400000546824748,
+        3.2000006963465544
+       ],
+       [
+        30.39999866660877,
+        10.399996436402725,
+        3.2000017277922588
+       ]
+      ],
+      "minFloorStock": 3.24,
+      "minLand": 3.2,
+      "rimZ": -79.80007934570312
+     }
+    },
+    "back": {
+     "sha256": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472",
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -96.7357,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "back": {
+        "verts": 67552,
+        "faces": 135348,
+        "tris": 135348,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 135348,
+       "unresolved": 1,
+       "opposing": 115762,
+       "minimumOpposing": 3.1484724117279055,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1499
+      }
+     },
+     "triangles": 135348,
+     "genus": 62,
+     "selfPairs": 0,
+     "sections": {
+      "first": -96.71073303222656,
+      "last": 156.38926696775906,
+      "step": 0.05,
+      "levels": 5063,
+      "empty": 0,
+      "loops": 18499,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 9
+     },
+     "webLow": 33,
+     "webAccepted": 7601,
+     "features": {
+      "centers": [
+       [
+        -116.19313748572839,
+        29.78915214538569,
+        12.531353861444
+       ],
+       [
+        -117.40651320386945,
+        15.708929480185976,
+        28.105032534120483
+       ],
+       [
+        116.19291623328698,
+        29.789152145385717,
+        12.531353861443982
+       ],
+       [
+        117.40629195142802,
+        15.708929480185951,
+        28.10503253412047
+       ]
+      ],
+      "diameters": [
+       3.520000070748384,
+       3.520000070748384,
+       3.5200000005910748,
+       3.5200000005910748,
+       3.5200000707492887,
+       3.5200000707492887,
+       3.5200000005910748,
+       3.5200000005910748
+      ],
+      "boreNormalStock": [
+       3.2487136396473684,
+       3.2487184694529017,
+       3.248719324447873,
+       3.248718469452844
+      ],
+      "mouths": [
+       [
+        0.0,
+        -73.6492760470338,
+        107.93365674175901
+       ],
+       [
+        -107.56461715698242,
+        -19.411663067364348,
+        49.13624388799641
+       ],
+       [
+        107.56781959533691,
+        -19.412555108140033,
+        49.13720856870337
+       ]
+      ],
+      "sizes": [
+       [
+        57.29999923706055,
+        9.199999381895486,
+        4.600003250222179
+       ],
+       [
+        30.400001929578988,
+        10.400000440206624,
+        3.19999988771315
+       ],
+       [
+        30.39999927706042,
+        10.399996436402725,
+        3.2000005332608263
+       ]
+      ],
+      "minFloorStock": 3.24,
+      "minLand": 3.2,
+      "rimZ": -79.99180603027344
+     }
+    }
+   },
+   "lab": {
+    "revision": 1,
+    "shared": true,
+    "support": false,
+    "rimMm": 1.2,
+    "rear": "A2-L1-deep-W8-R12"
+   },
+   "input": {
+    "version": "DJ05",
+    "side104": 8,
+    "oral": 0,
+    "toothGauge": 0,
+    "dent": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dentalRev": 54,
+    "portStyle": "B",
+    "port": [
+     60,
+     23.5,
+     27,
+     7,
+     11
+    ],
+    "mouth": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     30
+    ],
+    "basis5": 23,
+    "face": [
+     14,
+     0,
+     0,
+     0
+    ],
+    "index": 0,
+    "styles": [
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "show": true
+   },
+   "backPath": {
+    "volume": 0.0,
+    "gap": 0.4799802669551887,
+    "count": 20,
+    "last": 126,
+    "hit": false,
+    "minGapSample": 0.4799802669551887,
+    "minStepReserve": 0.11999506673879717
+   },
+   "sweep": {
+    "lowerEstimate": 21.402316965308355,
+    "partMinima": [
+     22.48130598191181,
+     21.869192169856422
+    ]
+   }
+  },
+  "smile": {
+   "browser": {
+    "version": "159.0.4402.55",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "initial": [
+     368,
+     368
+    ],
+    "final": [
+     368,
+     368
+    ],
+    "summary": "标准后壳 A2-L1-deep-W8-R12 · 后颈修边 1.2 mm · 大笑平牙已补厚",
+    "files": {
+     "front": "Lab1-Shared-R12-Smile-Ashe-A2-deep-W8-front.stl",
+     "back": "Lab1-Shared-R12-Smile-Ashe-A2-deep-W8-back.stl",
+     "insert": "Lab1-Shared-R12-Smile-Ashe-A2-deep-W8-insert.stl",
+     "zip": "Lab1-Shared-R12-Smile-Ashe-A2-deep-W8-fit.zip",
+     "report": "DJ054-print-qa.json"
+    },
+    "names": [
+     "合拢",
+     "正侧",
+     "后脑",
+     "四孔特写",
+     "仰视",
+     "后壳内侧",
+     "仅口腔"
+    ],
+    "errors": []
+   },
+   "settings": {
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": true,
+    "side104": 8,
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "insertBack": false,
+    "detail": true,
+    "a2": true,
+    "deep111": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "shellTarget": 3,
+    "samplesPerPart": 8000
+   },
+   "status": "review-required",
+   "fit": [
+    {
+     "offsetY": -5,
+     "below20": 103,
+     "crossings": 0,
+     "misses": 527,
+     "sectors": [
+      23.985056292957967,
+      40.70025198230172,
+      23.985279595980494,
+      17.359765158723494
+     ],
+     "minimum": 17.359765158723494,
+     "afterLining": null,
+     "sector": 3
+    },
+    {
+     "offsetY": 0,
+     "below20": 0,
+     "crossings": 0,
+     "misses": 529,
+     "sectors": [
+      24.344979114905684,
+      35.813779342740084,
+      24.345204668776194,
+      22.271795868014646
+     ],
+     "minimum": 22.271795868014646,
+     "afterLining": null,
+     "sector": 3
+    },
+    {
+     "offsetY": 5,
+     "below20": 0,
+     "crossings": 0,
+     "misses": 539,
+     "sectors": [
+      24.852339564026863,
+      30.922248949912696,
+      24.852566958919386,
+      27.122503135776444
+     ],
+     "minimum": 24.852339564026863,
+     "afterLining": null,
+     "sector": 0
+    },
+    {
+     "offsetY": 8,
+     "below20": 0,
+     "crossings": 0,
+     "misses": 549,
+     "sectors": [
+      25.225020731443202,
+      27.98364736862376,
+      25.225245784914726,
+      29.893126672110164
+     ],
+     "minimum": 25.225020731443202,
+     "afterLining": null,
+     "sector": 0
+    }
+   ],
+   "parts": {
+    "front": {
+     "sha256": "80534437d600ec94c522e7bd91a6f8825737a48e5ed8b0c033b37d6b8b49faf9",
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-148.0969 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -148.0969,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "front": {
+        "verts": 89596,
+        "faces": 179224,
+        "tris": 179224,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 179224,
+       "unresolved": 3,
+       "opposing": 129765,
+       "minimumOpposing": 3.0197261405944826,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1548
+      }
+     },
+     "triangles": 179224,
+     "genus": 9,
+     "selfPairs": 0,
+     "sections": {
+      "first": -148.07193908691406,
+      "last": 116.5280609131461,
+      "step": 0.05,
+      "levels": 5293,
+      "empty": 0,
+      "loops": 8590,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 5
+     },
+     "webLow": 68,
+     "webAccepted": 7701,
+     "features": {
+      "centers": [
+       [
+        -114.26015679224187,
+        15.249740678004038,
+        -0.5403909222855958
+       ],
+       [
+        -115.47353219205532,
+        1.1695179228028896,
+        15.03328771136956
+       ],
+       [
+        114.25993442718038,
+        15.249740678004041,
+        -0.5403909222855816
+       ],
+       [
+        115.47331109855965,
+        1.1695179228028663,
+        15.033287711369574
+       ]
+      ],
+      "diameters": [
+       3.519999985946789,
+       3.519999985946789,
+       3.5199999753470896,
+       3.5199999753470896,
+       3.519999985946805,
+       3.519999985946805,
+       3.5199999753471545,
+       3.5199999753471545
+      ],
+      "boreNormalStock": [
+       3.2487151486631576,
+       3.2487142465024346,
+       3.2487141383299725,
+       3.2487158703791006
+      ],
+      "mouths": [
+       [
+        0.0,
+        -74.16379726796288,
+        107.45903479986531
+       ],
+       [
+        -107.56461715698242,
+        -19.92618607447674,
+        48.66162252789673
+       ],
+       [
+        107.56781959533691,
+        -19.927076524978332,
+        48.662589299331266
+       ]
+      ],
+      "sizes": [
+       [
+        57.29999923706055,
+        9.199999381895486,
+        4.600001739533325
+       ],
+       [
+        30.400001319129604,
+        10.400000546824748,
+        3.2000006963465544
+       ],
+       [
+        30.39999866660877,
+        10.399996436402725,
+        3.2000017277922588
+       ]
+      ],
+      "minFloorStock": 3.24,
+      "minLand": 3.2,
+      "rimZ": -79.80007934570312
+     }
+    },
+    "back": {
+     "sha256": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472",
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-96.7357 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -96.7357,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "back": {
+        "verts": 67552,
+        "faces": 135348,
+        "tris": 135348,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 135348,
+       "unresolved": 1,
+       "opposing": 115762,
+       "minimumOpposing": 3.1484724117279055,
+       "below3Opposing": 0,
+       "below3AllAccepted": 1499
+      }
+     },
+     "triangles": 135348,
+     "genus": 62,
+     "selfPairs": 0,
+     "sections": {
+      "first": -96.71073303222656,
+      "last": 156.38926696775906,
+      "step": 0.05,
+      "levels": 5063,
+      "empty": 0,
+      "loops": 18499,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 9
+     },
+     "webLow": 33,
+     "webAccepted": 7601,
+     "features": {
+      "centers": [
+       [
+        -116.19313748572839,
+        29.78915214538569,
+        12.531353861444
+       ],
+       [
+        -117.40651320386945,
+        15.708929480185976,
+        28.105032534120483
+       ],
+       [
+        116.19291623328698,
+        29.789152145385717,
+        12.531353861443982
+       ],
+       [
+        117.40629195142802,
+        15.708929480185951,
+        28.10503253412047
+       ]
+      ],
+      "diameters": [
+       3.520000070748384,
+       3.520000070748384,
+       3.5200000005910748,
+       3.5200000005910748,
+       3.5200000707492887,
+       3.5200000707492887,
+       3.5200000005910748,
+       3.5200000005910748
+      ],
+      "boreNormalStock": [
+       3.2487136396473684,
+       3.2487184694529017,
+       3.248719324447873,
+       3.248718469452844
+      ],
+      "mouths": [
+       [
+        0.0,
+        -73.6492760470338,
+        107.93365674175901
+       ],
+       [
+        -107.56461715698242,
+        -19.411663067364348,
+        49.13624388799641
+       ],
+       [
+        107.56781959533691,
+        -19.412555108140033,
+        49.13720856870337
+       ]
+      ],
+      "sizes": [
+       [
+        57.29999923706055,
+        9.199999381895486,
+        4.600003250222179
+       ],
+       [
+        30.400001929578988,
+        10.400000440206624,
+        3.19999988771315
+       ],
+       [
+        30.39999927706042,
+        10.399996436402725,
+        3.2000005332608263
+       ]
+      ],
+      "minFloorStock": 3.24,
+      "minLand": 3.2,
+      "rimZ": -79.99180603027344
+     }
+    },
+    "insert": {
+     "sha256": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78",
+     "qa": {
+      "ok": true,
+      "pass": true,
+      "errors": [],
+      "warnings": [
+       "asset lowest point z=-131.56 (not resting on ground plane z=0)"
+      ],
+      "skipped": [],
+      "ground_z": -131.56,
+      "zfighting": [],
+      "floating": [],
+      "back_to_back": [],
+      "enclosed": [],
+      "objects": {
+       "insert": {
+        "verts": 48127,
+        "faces": 96250,
+        "tris": 96250,
+        "ngons": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "materials": 0
+       }
+      },
+      "rays": {
+       "count": 96250,
+       "unresolved": 0,
+       "opposing": 35683,
+       "minimumOpposing": 2.068782670593262,
+       "below3Opposing": 12581,
+       "below3AllAccepted": 16278,
+       "low": {
+        "bounds": [
+         [
+          -25.59433110555013,
+          -104.59773254394531,
+          -131.18841552734375
+         ],
+         [
+          25.59441884358724,
+          -85.49528503417969,
+          -99.30621846516927
+         ]
+        ],
+        "source": 36082,
+        "target": 36173,
+        "start": [
+         0.21011384328206287,
+         -104.59773254394531,
+         -100.59691619873047
+        ],
+        "end": [
+         0.16578167262962198,
+         -102.95496607708358,
+         -99.34024809133423
+        ],
+        "alignment": 0.9990893358855921,
+        "reverse": 2.0706664157867434,
+        "reverseBelow3": 12139,
+        "reverseMiss": 0
+       }
+      }
+     },
+     "triangles": 96250,
+     "genus": 0,
+     "selfPairs": 0,
+     "sections": {
+      "first": -131.53499755859374,
+      "last": -98.98499755858634,
+      "step": 0.05,
+      "levels": 652,
+      "empty": 0,
+      "loops": 727,
+      "openOrShort": 0,
+      "maxLoopsPerLevel": 5
+     },
+     "webLow": 2123,
+     "webAccepted": 7201
+    }
+   },
+   "lab": {
+    "revision": 1,
+    "shared": true,
+    "support": true,
+    "rimMm": 1.2,
+    "rear": "A2-L1-deep-W8-R12"
+   },
+   "input": {
+    "version": "DJ05",
+    "side104": 8,
+    "oral": 4,
+    "toothGauge": 0,
+    "dent": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "dentalRev": 54,
+    "portStyle": "B",
+    "port": [
+     60,
+     23.5,
+     27,
+     7,
+     11
+    ],
+    "mouth": [
+     34,
+     96,
+     46,
+     0,
+     66,
+     16,
+     30
+    ],
+    "basis5": 23,
+    "face": [
+     16,
+     32,
+     -46,
+     -92
+    ],
+    "index": 4,
+    "styles": [
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "v": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "show": true
+   },
+   "backPath": {
+    "volume": 0.0,
+    "gap": 0.4799802669551887,
+    "count": 20,
+    "last": 126,
+    "hit": false,
+    "minGapSample": 0.4799802669551887,
+    "minStepReserve": 0.11999506673879717
+   },
+   "insertPath": {
+    "volume": 0.0,
+    "gap": 0.11260088959788418,
+    "count": 28,
+    "last": 126,
+    "hit": false,
+    "minGapSample": 0.11260088959788418,
+    "minStepReserve": 0.028150222399471042
+   },
+   "sweep": {
+    "lowerEstimate": 21.402316965308355,
+    "partMinima": [
+     22.48130598191181,
+     21.869192169856422,
+     73.66263694731033
+    ]
+   }
+  }
+ },
+ "matrix": {
+  "fixed-cheek": {
+   "hashes": {
+    "front": "856f113b307b82a5d71707f8660f4d20626ed610ab931f67caa711cabbff6c4e",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 172360,
+     "accepted": 7721,
+     "low": 55,
+     "minimum": 0.0684795719439429,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.27463270365849,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-long": {
+   "hashes": {
+    "front": "488950207d7afe77dc99f2b52dd787c43d59bc72b9dab53ea2f15b465c065527",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 171850,
+     "accepted": 7714,
+     "low": 63,
+     "minimum": 0.0272176936351954,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.262574514365177,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-narrowAll": {
+   "hashes": {
+    "front": "b16f65521754c6845f51521a41a51ee4eca957da28e16b3db13e58ff980a96e1",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 178814,
+     "accepted": 7701,
+     "low": 59,
+     "minimum": 0.032940230701429624,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 21.935903013751844,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-shaped": {
+   "hashes": {
+    "front": "703770b58cb2d15baad7d711a3a11910cb1aceb2f2a2e0f3d5e512cfa075509b",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 174020,
+     "accepted": 7714,
+     "low": 53,
+     "minimum": 0.08919116448144973,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.271795868014674,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-standard": {
+   "hashes": {
+    "front": "63d62ee540b956b99fe62d180a6bb4473bee7564d580573227ffc338c69267e3",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173826,
+     "accepted": 7720,
+     "low": 66,
+     "minimum": 0.08699183723077873,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-teeth": {
+   "hashes": {
+    "front": "80534437d600ec94c522e7bd91a6f8825737a48e5ed8b0c033b37d6b8b49faf9",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472",
+    "insert": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 179224,
+     "accepted": 7701,
+     "low": 68,
+     "minimum": 0.04089275016334031,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96250,
+     "accepted": 7201,
+     "low": 2123,
+     "minimum": 0.1207186271293001,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.271795868014674,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": true
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-wide": {
+   "hashes": {
+    "front": "e6f82ad7448b087ac7178fc39701c5cf6a342508eafe127675c94f2966fd94eb",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 171638,
+     "accepted": 7749,
+     "low": 58,
+     "minimum": 0.008151442624665758,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.27399033904721,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "fixed-wideAll": {
+   "hashes": {
+    "front": "081dd17028eda91a9b93105eaaf30cecceb4fc497d25d7fc3ae3574fded1c38a",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 168636,
+     "accepted": 7749,
+     "low": 60,
+     "minimum": 0.09275300062055424,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.280574791713164,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": true,
+    "supportLab": false
+   },
+   "featuresMatch": true,
+   "sameFrontAsTrial": true,
+   "fixedGap": 0.4799825057939214
+  },
+  "old-0": {
+   "hashes": {
+    "front": "8779dd72056e5c6a7f0846cdde93da29b59e5458de53f39891218241d6130dcf",
+    "back": "d77da1987cebb493917d24e79da5074d36805f475e7a6c97195cb16667ad2db6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173770,
+     "accepted": 7743,
+     "low": 61,
+     "minimum": 0.015863968077252644,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133226,
+     "accepted": 7611,
+     "low": 43,
+     "minimum": 0.09526306570480264,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 20.547547087041274,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-1": {
+   "hashes": {
+    "front": "08ea5e6dbd93ad097e6367146c55e07f0dffea625c4f972a1cf3e3ad3798d82a",
+    "back": "826389d34b63b2a60cc6f6168ea8834dd76c97a0ae092839964849d9d45fde7b"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 169698,
+     "accepted": 7741,
+     "low": 73,
+     "minimum": 0.00811192754576534,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 134016,
+     "accepted": 7603,
+     "low": 40,
+     "minimum": 0.2632485496064387,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.280574791713164,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-100": {
+   "hashes": {
+    "front": "9f9e1b8c426cb2432a57f3a7fd7a391202f548dd3d26be7cafa418d77532b33a",
+    "back": "c1231eb0d70244d85f28e79732c70fe3f3585541371b58ceb1d07319df8763e6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173754,
+     "accepted": 7722,
+     "low": 63,
+     "minimum": 0.11967769264811191,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133230,
+     "accepted": 7601,
+     "low": 46,
+     "minimum": 0.07159882155537316,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 16.58777346784142,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-101": {
+   "hashes": {
+    "front": "7ee57c6cb7d6a4a93f10f2f8ea80bb6bdb60a35ff60dbc3b95d4693618e0b58c",
+    "back": "ef79ce1d353c9526a77c00a4fe83a2ef41d2489ce3c8bbbd5179f935fa7ff77f"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 169692,
+     "accepted": 7731,
+     "low": 61,
+     "minimum": 0.03491127414004386,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 134024,
+     "accepted": 7607,
+     "low": 42,
+     "minimum": 0.07972890564694907,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.280574791713164,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-104": {
+   "hashes": {
+    "front": "9993c2d34639d9058a673bb73467ce697044cf7dee462c65fd1c52a4c0155f54",
+    "back": "504a062dac2db9287b0e02817430343b5cb73e8e200e3660fe98a42d1e768489",
+    "insert": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 180098,
+     "accepted": 7688,
+     "low": 130,
+     "minimum": 0.04518475113878611,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 132620,
+     "accepted": 7605,
+     "low": 39,
+     "minimum": 0.15731863364006635,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96250,
+     "accepted": 7201,
+     "low": 2123,
+     "minimum": 0.1207186271293001,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 21.463080258300444,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-106": {
+   "hashes": {
+    "front": "80a42958ac1c7ba10a7ed2afb8a0634f21950e602246c9635c43f850a5a620f0",
+    "back": "4ee93a12733f0cbbc54716889b49b0b40478ed6fa24b7e74b23680ab980a5d3c"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 182452,
+     "accepted": 7702,
+     "low": 64,
+     "minimum": 0.029006329782417274,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 132002,
+     "accepted": 7592,
+     "low": 36,
+     "minimum": 0.07869129609805689,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 10.377240381354055,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-108": {
+   "hashes": {
+    "front": "626949decbacda37b7e58ddce1da624376516b8fb9a79c295c77343fefacbbf3",
+    "back": "89ed2318c22bc7dce24454df9e08eacd7d062158fc2d491f63f1990b2e6f3228",
+    "insert": "ebb9e249e9e27dbde516995c3d8224d04ee944336032b18b94fe8635fb77d0b6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 184944,
+     "accepted": 7691,
+     "low": 79,
+     "minimum": 0.03310741196535982,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133290,
+     "accepted": 7607,
+     "low": 45,
+     "minimum": 0.4377377239339205,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96238,
+     "accepted": 7243,
+     "low": 1989,
+     "minimum": 0.4062843464329907,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": true,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-11": {
+   "hashes": {
+    "front": "f0f437bc4bd1004d4cc9e4a814d3ca1ad291e0dca2a57906ec7285bf11810824",
+    "back": "def2feb305ef5455178b7e1fc79e21c13e01cedad4dbfb90af0cc942442ab325"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 169248,
+     "accepted": 7730,
+     "low": 25,
+     "minimum": 0.463167414980315,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 125640,
+     "accepted": 7825,
+     "low": 58,
+     "minimum": 0.16871048466285615,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 21.468824153596614,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": true,
+    "reduce": false,
+    "ashe": false,
+    "a2": false,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-114": {
+   "hashes": {
+    "front": "cb85ba7444e21a080610ff693ef1d9c2b50e6adfe87daf2d2c2eaf5135006d15",
+    "back": "e12ec458c97c620879c7e74f20e16e0be43b2aeeb608222fec4f0f4f5764b071"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173792,
+     "accepted": 7740,
+     "low": 65,
+     "minimum": 0.08754594846201919,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133094,
+     "accepted": 7606,
+     "low": 37,
+     "minimum": 0.007479322781364952,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 20.466280896820763,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-118": {
+   "hashes": {
+    "front": "63d62ee540b956b99fe62d180a6bb4473bee7564d580573227ffc338c69267e3",
+    "back": "89ed2318c22bc7dce24454df9e08eacd7d062158fc2d491f63f1990b2e6f3228"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173826,
+     "accepted": 7720,
+     "low": 66,
+     "minimum": 0.08699183723077873,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133290,
+     "accepted": 7607,
+     "low": 45,
+     "minimum": 0.4377377239339205,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-12": {
+   "hashes": {
+    "front": "bc6ebe018a141647ca6f68b7e853b5697c60bf941b49aba8c694685e5ef94dae",
+    "back": "5d8f36c8b8af1b77d211b9c3df72fa6761e1da2db1ac7daa731fdd025f427f11"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 172622,
+     "accepted": 7741,
+     "low": 196,
+     "minimum": 0.5851425923311872,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 127776,
+     "accepted": 7670,
+     "low": 184,
+     "minimum": 0.0731854052117478,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 21.468824153596614,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": true,
+    "reduce": false,
+    "ashe": true,
+    "a2": false,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-14": {
+   "hashes": {
+    "front": "871a07cd153f11ffa1c2cdaf7d76dbb761be49be05913f515b96dc7365150e7f",
+    "back": "0ff0f8a28ccc79e966435c315e08f5bedb852216456c65532368862f50c61cf0"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173790,
+     "accepted": 7717,
+     "low": 66,
+     "minimum": 0.011594065837951386,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133082,
+     "accepted": 7614,
+     "low": 36,
+     "minimum": 0.0954513631952628,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-16": {
+   "hashes": {
+    "front": "4ea51d376f573afc8a4bb8ef2c3b977508cdce91dcf6effc3a6ba8e4682c5ff9",
+    "back": "ee2d0b1354a8fd042919d5c2517718063bf6b6d49e25f7e76c5e84c1729ff2c6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 182528,
+     "accepted": 7701,
+     "low": 54,
+     "minimum": 0.021747719019339227,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 131716,
+     "accepted": 7603,
+     "low": 41,
+     "minimum": 0.06176281356775022,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 19.302115193882507,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-18": {
+   "hashes": {
+    "front": "7fb93a102138b5889273d363c595d0f65bf79bca80db2050f637c8d80bc861a9",
+    "back": "3947e34014305b9f61107815c3887f887e6625bfb2131e933aa07d918c23b6d4"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173826,
+     "accepted": 7731,
+     "low": 70,
+     "minimum": 0.0045126580382629355,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133294,
+     "accepted": 7611,
+     "low": 43,
+     "minimum": 0.01951701712816216,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-3": {
+   "hashes": {
+    "front": "13f033a3d84e64859233c97ecdd22aa1a632159e90cfd48a8143a0cc14339353",
+    "back": "d77da1987cebb493917d24e79da5074d36805f475e7a6c97195cb16667ad2db6",
+    "insert": "ce972d17f02c64d406e202f46290c9ebfa548acac855f1da6cea5033274ba81f"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 183846,
+     "accepted": 7698,
+     "low": 64,
+     "minimum": 0.04494709129883139,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133226,
+     "accepted": 7611,
+     "low": 43,
+     "minimum": 0.09526306570480264,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96120,
+     "accepted": 7113,
+     "low": 1923,
+     "minimum": 0.46119216434807814,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 20.547547087041274,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-4": {
+   "hashes": {
+    "front": "fd345ce88967316982e6a50f815de1b01cde79700df3b52944b4d40a213cf6ee",
+    "back": "d7a8f9d8653264db3305dae79a4ea987d28d9e91d0256925aa17735da6925e46",
+    "insert": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 180084,
+     "accepted": 7704,
+     "low": 112,
+     "minimum": 0.053109975008199646,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 132616,
+     "accepted": 7614,
+     "low": 42,
+     "minimum": 0.07274911756588621,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96250,
+     "accepted": 7201,
+     "low": 2123,
+     "minimum": 0.1207186271293001,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.271795868014674,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-5": {
+   "hashes": {
+    "front": "6972473828e55263c71cd60de0d2d0012a4e5aaf5885b93cf40c47b8dabee16f",
+    "back": "d77da1987cebb493917d24e79da5074d36805f475e7a6c97195cb16667ad2db6",
+    "insert": "00eb66f8965fa5a36ddcefc3b36b284e15ab1dedef24eb697b1a659edbff91a1"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 186254,
+     "accepted": 7720,
+     "low": 61,
+     "minimum": 0.0436787558980056,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133226,
+     "accepted": 7611,
+     "low": 43,
+     "minimum": 0.09526306570480264,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 59136,
+     "accepted": 6910,
+     "low": 3004,
+     "minimum": 2.2081364112234647,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 20.547547087041274,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-6": {
+   "hashes": {
+    "front": "d55a4992e47eaa8f2b97f2876cbca1a34bd6fd3bd1d94de6de432790c51b9142",
+    "back": "78a2355eae1bdd9ca79398ec0c9c7c7976da2693001f3798f1589aaed3afad0f"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 182460,
+     "accepted": 7717,
+     "low": 60,
+     "minimum": 0.0676206592440938,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 131998,
+     "accepted": 7598,
+     "low": 40,
+     "minimum": 0.16920414666423675,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 11.581973148389206,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "old-8": {
+   "hashes": {
+    "front": "3641462b8185bed1b1bf0de9a7c8f5e42e67457dd4c09981391b912442400e0a",
+    "back": "3947e34014305b9f61107815c3887f887e6625bfb2131e933aa07d918c23b6d4",
+    "insert": "ebb9e249e9e27dbde516995c3d8224d04ee944336032b18b94fe8635fb77d0b6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 184944,
+     "accepted": 7698,
+     "low": 56,
+     "minimum": 0.05236887483965044,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133294,
+     "accepted": 7611,
+     "low": 43,
+     "minimum": 0.01951701712816216,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96238,
+     "accepted": 7243,
+     "low": 1989,
+     "minimum": 0.4062843464329907,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": true,
+    "rimLab": false,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "matchesCSV": true
+  },
+  "rim-0": {
+   "hashes": {
+    "front": "8779dd72056e5c6a7f0846cdde93da29b59e5458de53f39891218241d6130dcf",
+    "back": "84e7e08cf4eaa7cee581a2aa610d18100c9191b603bb3b4618a5082e4ece462d"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173770,
+     "accepted": 7743,
+     "low": 61,
+     "minimum": 0.015863968077252644,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135284,
+     "accepted": 7588,
+     "low": 31,
+     "minimum": 0.8395627666309127,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 20.547547087041274,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -76.86438751220703,
+     54.479732513427734,
+     -96.72959899902344
+    ],
+    [
+     77.41801452636719,
+     119.92218017578125,
+     -93.50682830810547
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 74.76256258299868,
+     "at": [
+      8.087953329086304,
+      118.12020111083984,
+      -96.2634391784668
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92640823854866,
+     "at": [
+      -74.61719512939453,
+      54.714988708496094,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 57.074234894127585,
+    "flips": 5
+   },
+   "unchangedFront": true
+  },
+  "rim-100": {
+   "hashes": {
+    "front": "9f9e1b8c426cb2432a57f3a7fd7a391202f548dd3d26be7cafa418d77532b33a",
+    "back": "151ec58851d9fe82eb99de64b6be686be0724290b062ebec13ba593a71771484"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173754,
+     "accepted": 7722,
+     "low": 63,
+     "minimum": 0.11967769264811191,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135288,
+     "accepted": 7606,
+     "low": 30,
+     "minimum": 0.7821575549582045,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 16.58777346784142,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -76.86438751220703,
+     54.479732513427734,
+     -96.72959899902344
+    ],
+    [
+     77.41801452636719,
+     119.92218017578125,
+     -93.50682830810547
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 74.76256258299868,
+     "at": [
+      8.087953329086304,
+      118.12020111083984,
+      -96.2634391784668
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92640823854866,
+     "at": [
+      -74.61719512939453,
+      54.714988708496094,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 57.074234894127585,
+    "flips": 5
+   },
+   "unchangedFront": true
+  },
+  "rim-101": {
+   "hashes": {
+    "front": "7ee57c6cb7d6a4a93f10f2f8ea80bb6bdb60a35ff60dbc3b95d4693618e0b58c",
+    "back": "df10bb8bc5f5cb60326b4312bcf22760aefa1983bb830dc97be762369420408b"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 169692,
+     "accepted": 7731,
+     "low": 61,
+     "minimum": 0.03491127414004386,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135980,
+     "accepted": 7606,
+     "low": 32,
+     "minimum": 0.8872850573247869,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.280574791713164,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -77.63291931152344,
+     54.48078155517578,
+     -100.13872528076172
+    ],
+    [
+     79.19877624511719,
+     115.58960723876953,
+     -96.53021240234375
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 72.71831928549331,
+     "at": [
+      8.161640644073486,
+      113.49272918701172,
+      -99.6844482421875
+     ],
+     "acuteEdges": 0,
+     "count": 1232
+    },
+    "fade": {
+     "minimum": 62.95274975444178,
+     "at": [
+      -76.19805145263672,
+      54.28805732727051,
+      -97.20994567871094
+     ],
+     "acuteEdges": 0,
+     "count": 312
+    },
+    "ear": {
+     "minimum": 69.31800734350483,
+     "at": [
+      79.05735397338867,
+      51.344064712524414,
+      -95.36368179321289
+     ],
+     "acuteEdges": 0,
+     "count": 160
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 53.62318655545823,
+    "flips": 9
+   },
+   "unchangedFront": true
+  },
+  "rim-106": {
+   "hashes": {
+    "front": "80a42958ac1c7ba10a7ed2afb8a0634f21950e602246c9635c43f850a5a620f0",
+    "back": "6a9a48cc64c21a09c51a17b80e1ee7d5ff0507feb753e3a0eff8676517f81026"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 182452,
+     "accepted": 7702,
+     "low": 64,
+     "minimum": 0.029006329782417274,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 134128,
+     "accepted": 7557,
+     "low": 27,
+     "minimum": 0.96049682428376,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 10.377240381354055,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -77.17913055419922,
+     53.20699691772461,
+     -93.30937957763672
+    ],
+    [
+     75.66352081298828,
+     125.18946838378906,
+     -89.26731872558594
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 76.67314317715515,
+     "at": [
+      8.347103595733643,
+      122.40775680541992,
+      -92.83666229248047
+     ],
+     "acuteEdges": 0,
+     "count": 1376
+    },
+    "fade": {
+     "minimum": 65.53050946842862,
+     "at": [
+      -73.03894424438477,
+      53.94614791870117,
+      -90.37540817260742
+     ],
+     "acuteEdges": 0,
+     "count": 346
+    },
+    "ear": {
+     "minimum": 72.49769318026914,
+     "at": [
+      75.17768478393555,
+      50.13243103027344,
+      -87.8272819519043
+     ],
+     "acuteEdges": 0,
+     "count": 142
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 60.0443086863379,
+    "flips": 10
+   },
+   "unchangedFront": true
+  },
+  "rim-108": {
+   "hashes": {
+    "front": "626949decbacda37b7e58ddce1da624376516b8fb9a79c295c77343fefacbbf3",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472",
+    "insert": "ebb9e249e9e27dbde516995c3d8224d04ee944336032b18b94fe8635fb77d0b6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 184944,
+     "accepted": 7691,
+     "low": 79,
+     "minimum": 0.03310741196535982,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96238,
+     "accepted": 7243,
+     "low": 1989,
+     "minimum": 0.4062843464329907,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": true,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -76.86438751220703,
+     54.479732513427734,
+     -96.72959899902344
+    ],
+    [
+     77.41801452636719,
+     119.92218017578125,
+     -93.50682830810547
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 74.76256258299868,
+     "at": [
+      8.087953329086304,
+      118.12020111083984,
+      -96.2634391784668
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92640823854866,
+     "at": [
+      -74.61719512939453,
+      54.714988708496094,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 57.07423489418579,
+    "flips": 5
+   },
+   "unchangedFront": true
+  },
+  "rim-114": {
+   "hashes": {
+    "front": "cb85ba7444e21a080610ff693ef1d9c2b50e6adfe87daf2d2c2eaf5135006d15",
+    "back": "84018a23015197db8972e7f7ddc205f5cbc1c76650c353da4f2fc91e8efa22b6"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173792,
+     "accepted": 7740,
+     "low": 65,
+     "minimum": 0.08754594846201919,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135152,
+     "accepted": 7612,
+     "low": 31,
+     "minimum": 0.8127628468502524,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 20.466280896820763,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -76.86438751220703,
+     54.479732513427734,
+     -96.72959899902344
+    ],
+    [
+     77.41801452636719,
+     119.92218017578125,
+     -93.50682830810547
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 74.76256258299868,
+     "at": [
+      8.087953329086304,
+      118.12020111083984,
+      -96.2634391784668
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92640823854866,
+     "at": [
+      -74.61719512939453,
+      54.714988708496094,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 57.07423489418579,
+    "flips": 5
+   },
+   "unchangedFront": true
+  },
+  "rim-118": {
+   "hashes": {
+    "front": "63d62ee540b956b99fe62d180a6bb4473bee7564d580573227ffc338c69267e3",
+    "back": "16b9e78a46e76f3c0321e76bcc299114bd54235e37685c3afb79acc437198472"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 173826,
+     "accepted": 7720,
+     "low": 66,
+     "minimum": 0.08699183723077873,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 135348,
+     "accepted": 7601,
+     "low": 33,
+     "minimum": 0.7356665294552924,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 22.26186122357861,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -76.86438751220703,
+     54.479732513427734,
+     -96.72959899902344
+    ],
+    [
+     77.41801452636719,
+     119.92218017578125,
+     -93.50682830810547
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 74.76256258299868,
+     "at": [
+      8.087953329086304,
+      118.12020111083984,
+      -96.2634391784668
+     ],
+     "acuteEdges": 0,
+     "count": 1312
+    },
+    "fade": {
+     "minimum": 63.92640823854866,
+     "at": [
+      -74.61719512939453,
+      54.714988708496094,
+      -94.12642669677734
+     ],
+     "acuteEdges": 0,
+     "count": 318
+    },
+    "ear": {
+     "minimum": 70.81591055842867,
+     "at": [
+      -77.3660774230957,
+      51.039262771606445,
+      -91.85038757324219
+     ],
+     "acuteEdges": 0,
+     "count": 152
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 57.07423489418579,
+    "flips": 5
+   },
+   "unchangedFront": true
+  },
+  "rim-16": {
+   "hashes": {
+    "front": "4ea51d376f573afc8a4bb8ef2c3b977508cdce91dcf6effc3a6ba8e4682c5ff9",
+    "back": "434fe36218a168d60349497186b87423943675b8948c8a67e5fbdc69b8673ada"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 182528,
+     "accepted": 7701,
+     "low": 54,
+     "minimum": 0.021747719019339227,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 133842,
+     "accepted": 7592,
+     "low": 31,
+     "minimum": 0.8961948897025223,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 19.302115193882507,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": false,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": false
+   },
+   "rearDelta": [
+    [
+     -77.17913055419922,
+     53.20699691772461,
+     -93.30937957763672
+    ],
+    [
+     75.66352081298828,
+     125.18946838378906,
+     -89.26731872558594
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 76.67314317715515,
+     "at": [
+      8.347103595733643,
+      122.40775680541992,
+      -92.83666229248047
+     ],
+     "acuteEdges": 0,
+     "count": 1376
+    },
+    "fade": {
+     "minimum": 65.53050946842862,
+     "at": [
+      -73.03894424438477,
+      53.94614791870117,
+      -90.37540817260742
+     ],
+     "acuteEdges": 0,
+     "count": 346
+    },
+    "ear": {
+     "minimum": 72.49769318026914,
+     "at": [
+      75.17768478393555,
+      50.13243103027344,
+      -87.8272819519043
+     ],
+     "acuteEdges": 0,
+     "count": 142
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 60.0443086863379,
+    "flips": 10
+   },
+   "unchangedFront": true
+  },
+  "support-104": {
+   "hashes": {
+    "front": "a32cd43a402de33982ec0f8f6f17ce3d3ffc0f560af5b06566eaf0cd6c831c82",
+    "back": "a799a7207292d1ba668c3e20712d69f4f4b1f618629cc41e4727bbb070b8d189",
+    "insert": "e56b51e741244cd8daa41f5beb9c9b49c2223f72d9f1b35724008c571afa2f78"
+   },
+   "blocked": false,
+   "warning": true,
+   "parts": {
+    "front": {
+     "triangles": 180098,
+     "accepted": 7700,
+     "low": 62,
+     "minimum": 0.21182886275466747,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "back": {
+     "triangles": 134762,
+     "accepted": 7594,
+     "low": 33,
+     "minimum": 0.837443015351009,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    },
+    "insert": {
+     "triangles": 96250,
+     "accepted": 7201,
+     "low": 2123,
+     "minimum": 0.1207186271293001,
+     "boundary": 0,
+     "nonManifold": 0,
+     "zero": 0,
+     "components": 1,
+     "self": 0,
+     "complete": true
+    }
+   },
+   "fit": 21.463080258300444,
+   "assembly": [
+    {
+     "a": "front",
+     "b": "back",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "front",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    },
+    {
+     "a": "back",
+     "b": "insert",
+     "status": "NoError",
+     "empty": true,
+     "volume": 0,
+     "ok": true
+    }
+   ],
+   "options": {
+    "smooth": true,
+    "nose": true,
+    "chin": true,
+    "detail": true,
+    "bevel": false,
+    "reduce": false,
+    "ashe": true,
+    "a2": true,
+    "deep111": true,
+    "insertBack": false,
+    "rimLab": true,
+    "sharedLab": false,
+    "supportLab": true
+   },
+   "rearDelta": [
+    [
+     -78.64434051513672,
+     54.992374420166016,
+     -95.16169738769531
+    ],
+    [
+     79.54901123046875,
+     125.17852020263672,
+     -92.07023620605469
+    ]
+   ],
+   "angles": {
+    "central": {
+     "minimum": 75.22020060312138,
+     "at": [
+      8.232100486755371,
+      120.1364860534668,
+      -94.68804931640625
+     ],
+     "acuteEdges": 0,
+     "count": 1355
+    },
+    "fade": {
+     "minimum": 64.22165857660464,
+     "at": [
+      -76.5046157836914,
+      54.792076110839844,
+      -92.63311004638672
+     ],
+     "acuteEdges": 0,
+     "count": 330
+    },
+    "ear": {
+     "minimum": 69.67574749137012,
+     "at": [
+      78.78729248046875,
+      51.583574295043945,
+      -90.77675247192383
+     ],
+     "acuteEdges": 0,
+     "count": 160
+    }
+   },
+   "rearSelfPairs": 0,
+   "rearRim": {
+    "offset": 1.2,
+    "removedMm3": 58.533141892869025,
+    "flips": 10
+   },
+   "unchangedFront": false,
+   "sameFrontAsTrial": true
+  }
+ }
+}
