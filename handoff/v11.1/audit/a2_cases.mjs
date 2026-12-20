@@ -23,6 +23,7 @@ const tests={
   custom:{face:[16,32,-46,-92]},
   ...Object.fromEntries([0,1,2,3].map(i=>['axis'+i,{face:Array.from({length:4},(_,j)=>i===j?100:0)}]))
 };
+if(process.argv.includes('118'))tests['118']={deep:true,width:8};
 const compile=new Function('module','exports','require','process','input','wasmText','save',worker+`\n;async function runCase({face,index=0,width=0,deep=false},wasm){
   const s=empty(); if(face)s.face=face.slice();s.index=index;s.side104=width;
   const options={smooth:true,nose:true,chin:true,detail:true,bevel:false,reduce:false,ashe:true,a2:true,deep111:deep,insertBack:false};
