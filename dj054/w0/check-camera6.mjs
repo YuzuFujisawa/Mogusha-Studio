@@ -36,7 +36,10 @@ const angles=[[0,0],[.56,0],[-1.12,.28],[1.12,-.28],[0,.68]];
 const cases=[];
 for(const [name,...m] of mouthPresets){const s=empty();s.mouth.splice(0,5,...m);cases.push([name,s])}
 for(const [name,m,l] of lipExamples4){const s=empty();s.mouth.splice(0,5,...m);s.lip4=l.slice();cases.push([name,s])}
-for(let i=0;i<64;i++){
+const limits=process.argv.includes('--stress')?Array.from({length:64},(_,i)=>i):[
+  0,1,2,3,4,7,8,11,12,15,16,19,23,24,27,28,31,32,39,47,48,55,56,60,63
+];
+for(const i of limits){
  const s=empty(),a=Array.from({length:6},(_,j)=>i&(1<<j)?100:-100);
  s.mouth=[a[0],a[1]>0?100:0,a[2],a[3],0,12,30];s.face=[0,a[4],a[5],a[4]];
  s.lip4=[a[2],a[0],a[1]];cases.push(['limit '+i,s]);
