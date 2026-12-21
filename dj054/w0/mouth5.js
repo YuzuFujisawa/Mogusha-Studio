@@ -64,6 +64,9 @@ const lipSkin5=(()=>{
   const roll=m.op?lipRoll(m)[0][0]+margin:0,A=m.a+roll,B=m.h+roll;
   const h=m.thickness*.01,volume=1+.45*h,rs=1+.24*h;
   const gain=clamp(m.a/14,.58,1);
+  const bow=clamp(m.lift/1.43,0,1),smile=clamp(m.bend/4.6,0,1);
+  const fullness=clamp(h,0,1)*(1-smile);
+  const line=x=>midAt(m,x)-.64*gain*bow*bell(x/(.225*A));
   positions.set(points);colors.fill(1,0,3*N);
   for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
    const x=points[k*3],y=points[k*3+1],t=-points[k*3+2],a=Math.abs(x);
@@ -74,17 +77,21 @@ const lipSkin5=(()=>{
     // Do not add a raised annulus or a second crevice on the face.
     dist[k]=Math.hypot(u,(t-midAt(m,x))/heightAt(m,roll,Math.min(1,f)))-1;
    }else{
-    const r=t-m.line(x),edge=smooth(Math.min(i,C-1-i),0,2*U)*smooth(Math.min(j,R-1-j),0,2*V);
-    const cap=1-smooth(f,.60,1.03),end=bell((a-A*.92)/(1.5*gain));
-    // A rolled upper plane falls away into the lower plane. The measured
-    // reference has a shallow centre bow, not two symmetric lumps.
-    const w=gain*rs,fold=1-smooth(f,.45,1.10),q=r/(.65*w);
-    const turn=.89*volume*gain*fold*Math.tanh(q)*bell(r/(4.35*w));
-    const low=.29*volume*gain*cap*bell((r-2.7*w)/(1.38*w));
-    const dip=.19*volume*gain*fold*bell((r-.28*w)/(.74*w));
-    const pocket=.22*end*bell(r/(1.92*rs));
-    const delta=turn+dip+pocket-low;
-    const ao=.21*fold*bell(q*.79)+.04*end*bell(r/1.85);
+    if(f>1.22)continue;
+    const edge=smooth(Math.min(i,C-1-i),0,2*U)*smooth(Math.min(j,R-1-j),0,2*V);
+    // Follow the local normal to the smile, continuing its slope past the
+    // corner while the relief tapers out. Never clamp the centreline there.
+    const slope=(line(x+.1)-line(x-.1))*5,r=(t-line(x))/Math.hypot(1,slope);
+    const fold=1-smooth(f,.52,1.07),end=bell((f-.92)/.115);
+    const core=bell(f/.55),w=gain*rs*(1-.23*smooth(f,.32,1));
+    const q=r/(.63*w),size=volume*gain;
+    const turn=.83*size*fold*Math.tanh(q)*bell(r/(3.9*w));
+    const dip=.19*size*fold*bell((r-.23*w)/(.69*w));
+    const upper=(.10+.19*bow+.16*fullness)*core*bell((r+1.48*w)/(1.65*w));
+    const lower=(.42+.33*fullness)*core*bell((r-2.34*w)/(1.82*w));
+    const pocket=(.16+.14*smile)*end*bell(r/(1.56*rs))*(1-smooth(f,1,1.22));
+    const delta=turn+dip+pocket-size*(upper+lower)*(1-smooth(f,.67,1.02));
+    const ao=.19*fold*bell(q*.79)+.04*end*bell(r/1.6)*(1-smooth(f,1,1.22));
     point(k,x,y+edge*delta,t,1-edge*ao);
    }
   }
@@ -193,9 +200,10 @@ const lipSkin5=(()=>{
   const throat=used-steps;
   // Only the visible return is modelled here. Keep clear of the crown and
   // bridge to the upper wall, without drawing the hidden mating faces.
-  for(const [r,d,l] of [[.04,3.16,.20],[.18,3.32,.19],[.48,3.43,.18],
-      [.84,3.55,.17],[1.16,3.84,.165],[1.42,4.38,.16],[1.7,4.95,.16],
-      [1.95,5.26,.16],[2.06,5.39,.16],[2.1,5.5,.16]])band(r,d,l);
+  for(let i=1;i<=10;i++){
+   const u=i/10;
+   band(2.1*smooth53(u),2.95+2.55*u-.22*Math.sin(Math.PI*u),.21-.05*smooth53(u*1.5));
+  }
   const flange=used-steps;
   // Front of the insert, with the same warped disc, relief and depth as
   // adhesiveSet. Reuse the flange row, instead of intersecting two meshes.
@@ -213,6 +221,24 @@ const lipSkin5=(()=>{
   }
   well={start,steps,throat,flange,center:used-1};
   if(used>capacity||at>indices.length)throw Error('唇缘超出预览网格容量');
+ }
+ // The return curves away from the throat before joining the dish.
+ // Blend normals along the depth of each section. Do not blur across the
+ // mouth, the outer roll or the tongue, even on very shallow openings.
+ function softenReturn(){
+  const first=well.throat-steps,last=well.flange+3*steps;
+  const scratch=new Float32Array((last-first)*3);
+  const stride=steps*3;
+  for(let pass=0;pass<10;pass++){
+   for(let k=3*first;k<3*last;k++){
+    scratch[k-3*first]=.25*(normals[k-stride]+2*normals[k]+normals[k+stride]);
+   }
+   normals.set(scratch,3*first);
+  }
+  for(let i=3*first;i<3*last;i+=3){
+   const scale=1/(Math.hypot(normals[i],normals[i+1],normals[i+2])||1);
+   normals[i]*=scale;normals[i+1]*=scale;normals[i+2]*=scale;
+  }
  }
  function finish(normal){
   normals.fill(0,0,used*3);
@@ -240,6 +266,7 @@ const lipSkin5=(()=>{
    const x=normals[v],y=normals[v+1],z=normals[v+2],f=1/(Math.sqrt(x*x+y*y+z*z)||1);
    normals[v]*=f;normals[v+1]*=f;normals[v+2]*=f;
   }
+  if(well)softenReturn();
   for(const attr of Object.values(geo.attributes))attr.needsUpdate=true;
   geo.index.needsUpdate=true;geo.setDrawRange(0,at);geo.boundingSphere=null;
  }
@@ -256,3 +283,37 @@ const lipSkin5=(()=>{
  }
  return {refresh,skin,geo,points,get used(){return used},get well(){return well},rows,W,H,id,N,U,V,C,R};
 })();
+
+// Smooth the continuous arch in the editor only. Preserve every original
+// triangle and the cached fabrication coordinates. Separate cap normals
+// keep the two flat ends from pulling the crown highlights sideways.
+function flatTeeth5(s,m){
+ const {v,f}=previewArch(s),F=field(s),caps=new Map(),tri=f.slice();
+ for(let i=0;i<tri.length;i+=3){
+  const x=v[3*f[i]];
+  if(x!==v[3*f[i+1]]||x!==v[3*f[i+2]])continue;
+  for(let j=i;j<i+3;j++){
+   const k=f[j];
+   if(!caps.has(k))caps.set(k,v.length/3+caps.size);
+   tri[j]=caps.get(k);
+  }
+ }
+ const p=new Float32Array(v.length+3*caps.size);
+ p.set(v);
+ for(const [src,dest] of caps)p.set(v.subarray(src*3,src*3+3),dest*3);
+ const colors=new Float32Array(p.length);
+ for(let i=0;i<p.length;i+=3){
+  const x=p[i],t=-p[i+2],depth=p[i+1]-F(x,t);
+  // Shade the embedded root, retaining a clear continuous free edge.
+  const root=smooth53((m.line(x)-m.span(x)-t+.4)/1.28);
+  const light=1-.78*root*smooth53((depth-4.15)/1.4);
+  colors[i]=colors[i+1]=colors[i+2]=light;
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.BufferAttribute(p,3));
+ geo.setAttribute('color',new T.BufferAttribute(colors,3));
+ geo.setIndex(new T.BufferAttribute(tri,1));
+ geo.computeVertexNormals();
+ const mat=new T.MeshStandardMaterial({color:0xffe5cd,side:T.DoubleSide,roughness:.74,vertexColors:true});
+ oralGroup.add(new T.Mesh(geo,mat));
+}

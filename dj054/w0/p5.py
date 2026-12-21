@@ -11,13 +11,13 @@ def integrate(s,w):
     a=s.index('function showWell(s,m){');b=s.index('let bank53=',a)
     s=s[:a]+'''function showWell(s,m){
  // The editor's inner wall and dish are part of the lip skin.
- if(s.oral>1)previewTeeth(s)
+ if(s.oral===4)flatTeeth5(s,m);else if(s.oral>1)previewTeeth(s)
 }
 
 '''+s[b:]
     edit("['猫嘴',[-6,0,30,0,0],[88,28,12]]", "['猫嘴',[39,0,98,0,0],[57,-44,0]]")
     edit('`浅嘴线 · 宽 ${(m.a*2).toFixed(1)} mm`','`闭口 · 宽 ${(m.a*2).toFixed(1)} mm`')
-    edit('<small>P4</small>','<small>P5</small>')
+    edit('<small>P4</small>','<small>P6</small>')
     edit('function view(i){sampleView=0;', 'let focusLips5=false;\nfunction view(i){focusLips5=i===3&&group===3;sampleView=0;')
     edit('group===3?2.7:1.59','group===3?4.22:1.59')
     edit('group===3?-106:-53','group===3?-115:-53')
