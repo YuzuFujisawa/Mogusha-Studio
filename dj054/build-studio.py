@@ -118,6 +118,19 @@ first("const empty=()=>({version:'DJ05'", "const empty=(useEyeDefaults6=true)=>(
 first('styles:presets.map(fresh),show:true', 'styles:presets.map((_,i)=>useEyeDefaults6?freshEye6(i):fresh()),show:true')
 first("if(a?.version==='DJ01'&&ok(a.values,24)){let s=empty();", "if(a?.version==='DJ01'&&ok(a.values,24)){let s=empty(false);")
 change('else state.styles[state.index]=fresh();fit=null;commit()', 'else state.styles[state.index]=freshEye6(state.index);fit=null;commit()')
+# Show eye adjustments relative to their approved neutral shape, without
+# changing the absolute values in old drafts or the print worker. Map each
+# half of the track to the corresponding original safe parameter interval:
+# all defaults are centered at 0, and both original endpoints remain usable.
+change('const current=()=>state.styles[state.index],slideValues=()=>group===2?groupFace4():current().v;', '''const current=()=>state.styles[state.index],slideValues=()=>group===2?groupFace4():current().v;
+const sliderBase6=j=>group===0?eyeDefaults6[state.index][j]:0;
+const sliderPosition6=(v,b)=>100*(v-b)/(v<b?100+b:100-b);
+const sliderValue6=(p,b)=>Math.round(b+clamp(p,-100,100)*(p<0?100+b:100-b)/100);''')
+change("let el=r.querySelector('input'),v=slideValues()[j];el.value=v;el.style.setProperty('--l',Math.min(50,50+v/2)+'%');el.style.setProperty('--r',Math.max(50,50+v/2)+'%');r.lastChild.textContent=(v>0?'+':'')+v",
+       "let el=r.querySelector('input'),b=sliderBase6(j),v=slideValues()[j]-b,p=sliderPosition6(slideValues()[j],b),label=(v>0?'+':'')+v;el.value=p;el.setAttribute('aria-valuetext',label);el.style.setProperty('--l',Math.min(50,50+p/2)+'%');el.style.setProperty('--r',Math.max(50,50+p/2)+'%');r.lastChild.textContent=label")
+change('<input type="range" min="-100" max="100" id="r${j}">', '''<input type="range" min="-100" max="100" step="${i===0?'any':'1'}" id="r${j}">''')
+change('el.oninput=()=>input(+el.value);el.onchange=commit;', 'el.oninput=()=>input(sliderValue6(+el.value,sliderBase6(j)));el.onchange=commit;')
+change('zero.onclick=()=>{input(0);commit()};', 'zero.onclick=()=>{input(sliderBase6(j));commit()};')
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)

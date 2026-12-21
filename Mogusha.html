@@ -1844,6 +1844,9 @@ function wireForm4(){
 }
 
 const current=()=>state.styles[state.index],slideValues=()=>group===2?groupFace4():current().v;
+const sliderBase6=j=>group===0?eyeDefaults6[state.index][j]:0;
+const sliderPosition6=(v,b)=>100*(v-b)/(v<b?100+b:100-b);
+const sliderValue6=(p,b)=>Math.round(b+clamp(p,-100,100)*(p<0?100+b:100-b)/100);
 function flash(txt){$('note').textContent=txt;$('note').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('note').hidden=true,1750)}
 function persist(){try{localStorage.setItem(autosave,J(paperSnapshot()))}catch{flash('自动存档不可用，请导出 JSON')}}
 function commit(){let str=J(paperSnapshot());if(historyList[cursor]!==str){historyList=historyList.slice(0,cursor+1);historyList.push(str);if(historyList.length>90)historyList.shift();cursor=historyList.length-1;persist()}refresh()}
@@ -1859,13 +1862,13 @@ function refresh(){sliderDirty6=false;const o=group<2?shape(state):null,b=o?.box
  if(eyes){selectRow('eyeModes',eyeMode);$('presets').hidden=eyeMode!==0;$('rows').hidden=eyeMode!==0;
  if(eyeMode===3){request();return}if(ports){syncPorts();$('reset').textContent='还原视窗';$('measure').textContent=presets[state.index].name+' · 左右对称 · mm';request();return}}
 
- if(group>=3)return mRefresh();if(group===1)diagram(o);else [...$('rows').children].forEach((r,j)=>{let el=r.querySelector('input'),v=slideValues()[j];el.value=v;el.style.setProperty('--l',Math.min(50,50+v/2)+'%');el.style.setProperty('--r',Math.max(50,50+v/2)+'%');r.lastChild.textContent=(v>0?'+':'')+v});
+ if(group>=3)return mRefresh();if(group===1)diagram(o);else [...$('rows').children].forEach((r,j)=>{let el=r.querySelector('input'),b=sliderBase6(j),v=slideValues()[j]-b,p=sliderPosition6(slideValues()[j],b),label=(v>0?'+':'')+v;el.value=p;el.setAttribute('aria-valuetext',label);el.style.setProperty('--l',Math.min(50,50+p/2)+'%');el.style.setProperty('--r',Math.max(50,50+p/2)+'%');r.lastChild.textContent=label});
  $('measure').textContent=group===2?['完整母模 · 导出时拆件','左右同步 · 按住对比','斜侧或侧面看鼻尖'][faceBank4]:presets[state.index].name+'  '+b.w.toFixed(1)+' × '+b.h.toFixed(1)+' mm'+(o.limited?' · 已限位':'');
  $('reset').textContent=['还原此眼型','还原八点','还原'+faceGroups4[faceBank4][2]][group];request()}
 function tab(i){group=i;$('rows').hidden=i===1;$('detail').hidden=i!==1;$('presets').hidden=i!==0;$('rows').replaceChildren();fit=null;
- if(i!==1)(i===2?faceGroups4[faceBank4][1]:['眼宽','眼高','眼距','上下位置','眼尾上扬']).forEach((name,j)=>{let r=document.createElement('div');r.className='row';r.innerHTML=`<label for="r${j}">${name}</label><button class="step" aria-label="减小${name}">−</button><input type="range" min="-100" max="100" id="r${j}"><button class="step" aria-label="增大${name}">＋</button><button title="归零">0</button>`;
- let [minus,plus,zero]=r.querySelectorAll('button'),el=r.querySelector('input');let input=v=>{slideValues()[j]=clamp(v,-100,100);if(group===0)state.show=true;queueSlider6()};el.oninput=()=>input(+el.value);el.onchange=commit;el.onpointercancel=commit;
- minus.onclick=()=>{input(slideValues()[j]-1);commit()};plus.onclick=()=>{input(slideValues()[j]+1);commit()};zero.onclick=()=>{input(0);commit()};$('rows').append(r)});
+ if(i!==1)(i===2?faceGroups4[faceBank4][1]:['眼宽','眼高','眼距','上下位置','眼尾上扬']).forEach((name,j)=>{let r=document.createElement('div');r.className='row';r.innerHTML=`<label for="r${j}">${name}</label><button class="step" aria-label="减小${name}">−</button><input type="range" min="-100" max="100" step="${i===0?'any':'1'}" id="r${j}"><button class="step" aria-label="增大${name}">＋</button><button title="归零">0</button>`;
+ let [minus,plus,zero]=r.querySelectorAll('button'),el=r.querySelector('input');let input=v=>{slideValues()[j]=clamp(v,-100,100);if(group===0)state.show=true;queueSlider6()};el.oninput=()=>input(sliderValue6(+el.value,sliderBase6(j)));el.onchange=commit;el.onpointercancel=commit;
+ minus.onclick=()=>{input(slideValues()[j]-1);commit()};plus.onclick=()=>{input(slideValues()[j]+1);commit()};zero.onclick=()=>{input(sliderBase6(j));commit()};$('rows').append(r)});
  $('panel').scrollTop=0;refresh()}
 [...$('eyeModes').children].forEach((b,i)=>b.onclick=()=>{eyeMode=i;setTab(i===1?1:0);if(i===2||i===3){if(i===3){filled=true;refresh()}if(!state.show){state.show=true;commit()}view(3)}});
 presets.forEach((r,i)=>{let b=document.createElement('button');b.innerHTML=`<svg viewBox="-30 -21 60 42"><path d="${pathData(r.p)}"/></svg>${r.name}`;b.onclick=()=>{state.index=i;state.show=true;fit=null;commit()};$('presets').append(b)});
