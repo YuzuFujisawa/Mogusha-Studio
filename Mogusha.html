@@ -1289,7 +1289,31 @@ function draw(){pending=false;const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h
  cam.position.set(pan+900*Math.sin(yaw)*Math.cos(pitch),eyeY5-900*Math.cos(yaw)*Math.cos(pitch),center+900*Math.sin(pitch));cam.lookAt(pan,eyeY5,center);syncOral(s,gap);paperUpdate(s);rend.render(scene,cam);frameId++;
  if(!rend.getContext().isContextLost()&&rend.info.render.triangles>0)globalThis.studioBoot?.frame()
 }
-function request(){if(!pending){pending=true;(document.hidden?cb=>setTimeout(cb,16):requestAnimationFrame)(()=>{try{draw()}catch(e){globalThis.studioBoot?.fail(e.message);console.error(e)}})}}function resizePreview(){const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;const ratio=previewDpr(w,h);if(rend.getPixelRatio()!==ratio)rend.setPixelRatio(ratio);rend.setSize(w,h,false);request()}
+function request(){
+ if(pending)return;
+ pending=true;
+ const frame=()=>{
+  try{
+   // Keep pending set while refresh() calls request(). Controls and WebGL
+   // then see the same final slider values, without waiting a second frame.
+   if(sliderDirty6)refresh();
+   draw();
+  }catch(e){
+   pending=false;
+   globalThis.studioBoot?.fail(e.message);
+   console.error(e);
+  }
+ };
+ if(document.hidden)setTimeout(frame,16);else requestAnimationFrame(frame);
+}
+let sliderDirty6=false;
+function queueSlider6(){
+ // Only defer presentation. Commit, cancel and undo still run synchronously
+ // and their refresh() supersedes any pending slider refresh.
+ sliderDirty6=true;
+ request();
+}
+function resizePreview(){const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;const ratio=previewDpr(w,h);if(rend.getPixelRatio()!==ratio)rend.setPixelRatio(ratio);rend.setSize(w,h,false);request()}
 if(typeof ResizeObserver==='function')new ResizeObserver(resizePreview).observe(vp);
 else window.addEventListener('resize',resizePreview);
 resizePreview();
@@ -1718,7 +1742,7 @@ function lipRows4(){
   const r=document.createElement('div');r.className='row';r.dataset.lip=j;
   r.innerHTML=`<label for="m4-${j}">${label}</label><button type="button" class="step" aria-label="减小${label}">−</button><input type="range" id="m4-${j}" min="-100" max="100"><button type="button" class="step" aria-label="增大${label}">＋</button><button type="button" aria-label="还原${label}" title="还原">0</button>`;
   const [,minus,input,plus,zero]=r.children;
-  const edit=(x,save=true)=>{state.lip4[j]=clamp(x,-100,100);if(save)commit();else refresh()};
+  const edit=(x,save=true)=>{state.lip4[j]=clamp(x,-100,100);if(save)commit();else queueSlider6()};
   input.oninput=()=>edit(+input.value,false);input.onchange=input.onpointercancel=commit;
   minus.onclick=()=>edit(state.lip4[j]-1);plus.onclick=()=>edit(state.lip4[j]+1);zero.onclick=()=>edit(0);root.append(r);
  }
@@ -1765,7 +1789,7 @@ function persist(){try{localStorage.setItem(autosave,J(paperSnapshot()))}catch{f
 function commit(){let str=J(paperSnapshot());if(historyList[cursor]!==str){historyList=historyList.slice(0,cursor+1);historyList.push(str);if(historyList.length>90)historyList.shift();cursor=historyList.length-1;persist()}refresh()}
 function gotoHistory(step){if(historyList[cursor+step]){const snap=JSON.parse(historyList[cursor+=step]);restorePaper(snap.paper);delete snap.paper;state=snap;fit=null;persist();refresh()}}
 $('undo').onclick=()=>gotoHistory(-1);$('redo').onclick=()=>gotoHistory(1);
-function refresh(){let o=shape(state),b=o.box;syncPaper();syncForm4();
+function refresh(){sliderDirty6=false;const o=group<2?shape(state):null,b=o?.box;syncPaper();syncForm4();
  $('compare').textContent=group<2&&eyeMode===3?'按住看素眼':'按住对比';
  $('undo').disabled=!cursor;$('redo').disabled=cursor===historyList.length-1;
  $('mark').textContent=filled?'切换轮廓':'切换实色';$('show').textContent=state.show?'隐藏眼型':'显示眼型';
@@ -1780,7 +1804,7 @@ function refresh(){let o=shape(state),b=o.box;syncPaper();syncForm4();
  $('reset').textContent=['还原此眼型','还原八点','还原'+faceGroups4[faceBank4][2]][group];request()}
 function tab(i){group=i;$('rows').hidden=i===1;$('detail').hidden=i!==1;$('presets').hidden=i!==0;$('rows').replaceChildren();fit=null;
  if(i!==1)(i===2?faceGroups4[faceBank4][1]:['眼宽','眼高','眼距','上下位置','眼尾上扬']).forEach((name,j)=>{let r=document.createElement('div');r.className='row';r.innerHTML=`<label for="r${j}">${name}</label><button class="step" aria-label="减小${name}">−</button><input type="range" min="-100" max="100" id="r${j}"><button class="step" aria-label="增大${name}">＋</button><button title="归零">0</button>`;
- let [minus,plus,zero]=r.querySelectorAll('button'),el=r.querySelector('input');let input=v=>{slideValues()[j]=clamp(v,-100,100);if(group===0)state.show=true;refresh()};el.oninput=()=>input(+el.value);el.onchange=commit;el.onpointercancel=commit;
+ let [minus,plus,zero]=r.querySelectorAll('button'),el=r.querySelector('input');let input=v=>{slideValues()[j]=clamp(v,-100,100);if(group===0)state.show=true;queueSlider6()};el.oninput=()=>input(+el.value);el.onchange=commit;el.onpointercancel=commit;
  minus.onclick=()=>{input(slideValues()[j]-1);commit()};plus.onclick=()=>{input(slideValues()[j]+1);commit()};zero.onclick=()=>{input(0);commit()};$('rows').append(r)});
  $('panel').scrollTop=0;refresh()}
 [...$('eyeModes').children].forEach((b,i)=>b.onclick=()=>{eyeMode=i;setTab(i===1?1:0);if(i===2||i===3){if(i===3){filled=true;refresh()}if(!state.show){state.show=true;commit()}view(3)}});
@@ -2045,7 +2069,7 @@ function rows53(){
   r.innerHTML=`<label for="m${k}">${name}</label><button aria-label="减小${name}" class="step">−</button><input type="range" min="${lo}" max="${hi}" id="m${k}"><button class="step" aria-label="增大${name}">＋</button><button class="mv" title="还原"></button>`;
   let el=r.querySelector('input'),[sub,plus,zero]=r.querySelectorAll('button');
   function values(){return k===13?state:dental?state.dent:state.mouth}
-  function adjust(x,step=0){x=clamp(x,lo,hi);if(k===1&&x>0&&x<18)x=step?(step>0?18:0):(x>=9?18:0);if(x===values()[j]){el.value=x;return}values()[j]=x;refresh()}
+  function adjust(x,step=0){x=clamp(x,lo,hi);if(k===1&&x>0&&x<18)x=step?(step>0?18:0):(x>=9?18:0);if(x===values()[j]){el.value=x;return}values()[j]=x;if(+el.value!==x)el.value=x;queueSlider6()}
   el.oninput=()=>adjust(+el.value);el.onchange=el.onpointercancel=commit;
   sub.onclick=()=>{adjust(values()[j]-1,-1);commit()};plus.onclick=()=>{adjust(values()[j]+1,1);commit()};zero.onclick=()=>{adjust(dental?0:mouthDefault()[k]);commit()};$('rows').append(r)
  }

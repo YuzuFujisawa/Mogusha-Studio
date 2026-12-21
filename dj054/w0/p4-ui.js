@@ -21,7 +21,7 @@ function lipRows4(){
   const r=document.createElement('div');r.className='row';r.dataset.lip=j;
   r.innerHTML=`<label for="m4-${j}">${label}</label><button type="button" class="step" aria-label="减小${label}">−</button><input type="range" id="m4-${j}" min="-100" max="100"><button type="button" class="step" aria-label="增大${label}">＋</button><button type="button" aria-label="还原${label}" title="还原">0</button>`;
   const [,minus,input,plus,zero]=r.children;
-  const edit=(x,save=true)=>{state.lip4[j]=clamp(x,-100,100);if(save)commit();else refresh()};
+  const edit=(x,save=true)=>{state.lip4[j]=clamp(x,-100,100);if(save)commit();else queueSlider6()};
   input.oninput=()=>edit(+input.value,false);input.onchange=input.onpointercancel=commit;
   minus.onclick=()=>edit(state.lip4[j]-1);plus.onclick=()=>edit(state.lip4[j]+1);zero.onclick=()=>edit(0);root.append(r);
  }

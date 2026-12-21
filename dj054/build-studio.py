@@ -53,7 +53,7 @@ change("if(ports){syncPorts();", "if(eyeMode===3){request();return}if(ports){syn
 change('if(i===2){if(!state.show){state.show=true;commit()}view(3)}', '''if(i===2||i===3){if(i===3)filled=true;if(!state.show){state.show=true;commit()}view(3)}''')
 change('const ceramic=new T.MeshStandardMaterial({color:0xffe5cd','const ceramic=new T.MeshStandardMaterial({color:ivory')
 change("if(i===3)filled=true;if(!state.show)","if(i===3){filled=true;refresh()}if(!state.show)")
-change('function request(){if(!pending){pending=true;requestAnimationFrame(', 'function request(){if(!pending){pending=true;(document.hidden?cb=>setTimeout(cb,16):requestAnimationFrame)(')
+cut('function request(){if(!pending)', 'function resizePreview()',read('w0/frames6.js'))
 change('center=i===3?(group===3?-106:-53):0;request()', 'center=i===3?(group===3?-106:-53):0;if(i===3&&group<2&&eyeMode===3){zoom=1.66;center=-50}request()')
 cut('function loadData(data){','function library()', 'function loadData(data){return importRole(data)}\n')
 cut("$('keep').onclick=()", "$('save').onclick=()", "$('keep').onclick=savePaperRole;$('roleW0').onclick=paperArchive;\n")
@@ -83,6 +83,13 @@ from w0.print4 import integrate as print4
 from w0.p5 import integrate as p5
 s=p5(print4(ui4(p4(p3(integrate(s,w),w),w),w),w),w)
 cut('const fingers=new Map();','cv.onwheel=e=>',read('w0/gestures6.js'))
+# Live range edits share the preview frame. Keep snapping the mouth input
+# immediately so a release between frames still uses the legal opening.
+change('function refresh(){let o=shape(state),b=o.box;',
+       'function refresh(){sliderDirty6=false;const o=group<2?shape(state):null,b=o?.box;')
+change('if(group===0)state.show=true;refresh()};el.oninput=',
+       'if(group===0)state.show=true;queueSlider6()};el.oninput=')
+change('values()[j]=x;refresh()', 'values()[j]=x;if(+el.value!==x)el.value=x;queueSlider6()')
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)
