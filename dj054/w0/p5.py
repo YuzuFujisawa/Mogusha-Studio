@@ -8,7 +8,13 @@ def integrate(s,w):
     s=s[:a]+(w/'w0/mouth5.js').read_text()+'\n'+s[b:]
     edit("let sampleView=0,partSig='',built=null,headMouthSig='';", "let sampleView=0,partSig='',built=null;")
     edit('previewMouth(s);openUniform.value=m.op?1:0;', 'lipSkin5.refresh(s,gap);')
-    edit(' const lip=lipTool(m,field(s),true);\n actual(lip,new T.MeshStandardMaterial({color:0xe6c9b1,side:T.DoubleSide,roughness:.8}));', ' // Rim already extruded from the skin in the display mesh.')
+    a=s.index('function showWell(s,m){');b=s.index('let bank53=',a)
+    s=s[:a]+'''function showWell(s,m){
+ // The editor's inner wall and dish are part of the lip skin.
+ if(s.oral>1)previewTeeth(s)
+}
+
+'''+s[b:]
     edit("['猫嘴',[-6,0,30,0,0],[88,28,12]]", "['猫嘴',[39,0,98,0,0],[57,-44,0]]")
     edit('`浅嘴线 · 宽 ${(m.a*2).toFixed(1)} mm`','`闭口 · 宽 ${(m.a*2).toFixed(1)} mm`')
     edit('<small>P4</small>','<small>P5</small>')

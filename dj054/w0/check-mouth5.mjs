@@ -1,4 +1,4 @@
-// P5 display mesh only. Use the built editor's actual Three.js buffers without a GPU.
+// Mouth display mesh only. Use the built editor's actual Three.js buffers without a GPU.
 import assert from 'node:assert/strict';
 import {block, read, span} from '../ashe3018-model.mjs';
 
@@ -12,13 +12,13 @@ const source = [
   section('const attr=new T.BufferAttribute(pos', 'scene.add(cam)'),
   section('const clamp=', 'function clean('),
   section('const mouthPresets=', '// Connected height fields'),
-  section('const smooth53=', 'function crown53('),
+  section('const smooth53=', 'function fusedArch('),
   section('let earFrame4=', 'function draw()'),
   section('let sampleView=', 'function disposeGroup()'),
   section('const lipExamples4=', 'const groupFace4='),
-  'return {empty, mouthPresets, lipExamples4, lipSkin5, pos, base, body, q, updateMesh};'
+  'return {empty, mouthPresets, lipExamples4, lipSkin5, spec, field, lipRing, lipRoll, relief, pos, base, body, q, updateMesh};'
 ].join('\n;\n');
-const {empty, mouthPresets, lipExamples4, lipSkin5: skin, pos, base, body, q, updateMesh} =
+const {empty, mouthPresets, lipExamples4, lipSkin5: skin, spec, field, lipRing, lipRoll, relief, pos, base, body, q, updateMesh} =
   new Function('self', source)(globalThis);
 const {W, H, U, V, C, N, geo} = skin;
 assert.equal(base.length / 3, 77540, 'unexpected P5 master');
@@ -26,19 +26,21 @@ assert.equal(mouthPresets.length, 6);
 assert.equal(lipExamples4.length, 3);
 const original = [base, body, q].map(a => a.slice());
 
-function check(s) {
+function check(s, full = true) {
   updateMesh(s);
   const before = pos.slice();
   skin.refresh(s, 0);
   assert.deepEqual(pos, before, 'preview modified the sculpt');
   const p = geo.attributes.position.array, f = geo.index.array;
+  const n = geo.attributes.normal.array, well = skin.well;
+  assert.equal(!!well, !!s.mouth[1]);
   const count = geo.drawRange.count;
   assert(count > 0 && count <= f.length && count % 3 === 0);
   assert(p.subarray(0, skin.used * 3).every(Number.isFinite));
   assert(geo.attributes.normal.array.subarray(0, skin.used * 3).every(Number.isFinite));
 
-  // Cancel opposite edges. The only boundaries allowed are the exact patch
-  // perimeter and, for open mouths, one loop at the end of the rolled rim.
+  // The dish now shares vertices with the rim. Only the exact perimeter
+  // of the patch may be open. Skip the large edge set in the stress sweep.
   const edges = new Set(), stride = skin.used;
   function edge(a, b) {
     const key = a * stride + b;
@@ -50,9 +52,31 @@ function check(s) {
     assert(Math.max(a,b,c) < stride, 'invalid vertex index');
     const u = p[3*b]-p[3*a], v = p[3*b+1]-p[3*a+1], w = p[3*b+2]-p[3*a+2];
     const x = p[3*c]-p[3*a], y = p[3*c+1]-p[3*a+1], z = p[3*c+2]-p[3*a+2];
-    assert(Math.hypot(v*z-w*y, w*x-u*z, u*y-v*x) > 0, 'degenerate triangle');
-    edge(a,b); edge(b,c); edge(c,a);
+    const nx = v*z-w*y, ny = w*x-u*z, nz = u*y-v*x;
+    assert(Math.hypot(nx,ny,nz) > 0, 'degenerate triangle');
+    if (well && Math.max(a,b,c) >= N) {
+      if (Math.max(a,b,c) < well.start + well.steps || Math.min(a,b,c) >= well.flange)
+        assert(ny < 0, 'fold in the face strip or cup');
+      const sum = j => n[3*a+j]+n[3*b+j]+n[3*c+j];
+      assert(nx*sum(0)+ny*sum(1)+nz*sum(2)>0, 'flipped inner wall');
+    }
+    if (full) { edge(a,b); edge(b,c); edge(c,a); }
   }
+  if (well) {
+    const {start, steps, throat, flange, center} = well;
+    const m = spec(s), F = field(s);
+    const near = (a,b) => assert(Math.abs(a-b) < .00002, 'mouth profile mismatch');
+    for (const [row, offset, depth] of [[start,lipRoll(m)[0][0]], [throat,0,2.95], [flange,2.1,5.5]]) {
+      lipRing(m,offset,steps).forEach(([x,t],j) => {
+        const k = 3*(row+j);
+        near(p[k],x); near(-p[k+2],t);
+        if (depth) near(p[k+1],F(x,t)+depth);
+      });
+    }
+    near(p[3*center],0); near(-p[3*center+2],m.cy);
+    near(p[3*center+1],F(0,m.cy)+m.depth-relief(m,0,m.cy,s.oral));
+  }
+  if (!full) return;
   for (const key of edges) {
     const reverse = (key % stride) * stride + Math.floor(key / stride);
     if (edges.delete(reverse)) edges.delete(key);
@@ -71,22 +95,7 @@ function check(s) {
     const b = perimeter[(i+1) % perimeter.length];
     assert(edges.delete(a * stride + b), 'missing outer seam edge');
   });
-  if (!s.mouth[1]) return assert.equal(edges.size, 0, 'hole in closed lip');
-  const rim = new Map();
-  for (const key of edges) {
-    const a = Math.floor(key/stride), b = key % stride;
-    assert(a >= N && b >= N && !rim.has(a), 'gap or fork in rim');
-    rim.set(a,b);
-  }
-  assert(rim.size > 2, 'missing aperture');
-  const start = rim.keys().next().value;
-  let at = start;
-  do {
-    const next = rim.get(at);
-    assert(rim.delete(at), 'broken rim');
-    at = next;
-  } while (at !== start);
-  assert.equal(rim.size, 0, 'extra open loop');
+  assert.equal(edges.size,0,'unmatched inner edge');
 }
 
 const cases = mouthPresets.map(([name,...m]) => [name, m, [0,0,0]]);
@@ -103,5 +112,27 @@ for (const [name,m,lip,face] of cases) {
   if (face) state.face = face;
   try { check(state); } catch (error) { console.error(name); throw error; }
 }
+// Change only the depth or tongue. Both must invalidate the cached dish.
+const open = empty();
+open.mouth.splice(0,5,...mouthPresets[3].slice(1));
+check(open);
+open.mouth[5] = 20; check(open);
+open.oral = 1; check(open);
+open.dent.splice(4,2,100,100); check(open);
+
+if (process.argv.includes('--stress')) {
+  // Include near-vertex clips, wide shallow openings and deformed faces.
+  let seed = 32;
+  const rand = n => Math.floor((seed=seed*16807%2147483647)/2147483647*n);
+  const value = () => rand(2) ? (rand(2)?100:-100) : rand(201)-100;
+  for (let i=0; i<512; i++) {
+    const s=empty();
+    s.mouth.splice(0,6,value(),[18,100,rand(83)+18][rand(3)],value(),value(),value(),rand(2)?11:20);
+    for (const k of ['face','lip4','nose4','contour','dent']) s[k]=s[k].map(value);
+    s.oral=rand(5);
+    try { check(s,false); } catch (error) { console.error('stress sample',i); throw error; }
+  }
+  console.log('512 mixed open-mouth profiles and face orientations OK');
+}
 assert.deepEqual([base,body,q], original, 'master changed');
-console.log('P5 mouth preview OK:', cases.length, 'cases,', 4*W+2*H, 'seam vertices per case');
+console.log('Mouth preview OK:', cases.length, 'shapes + 4 cache cases,', 4*W+2*H, 'seam vertices per case');

@@ -61,20 +61,18 @@ const lipSkin5=(()=>{
   colors[o]=colors[o+1]=colors[o+2]=light;
  }
  function sculpt(m){
-  const roll=m.op?lipRoll(m)[0][0]:0,A=m.a+roll,B=m.h+roll;
+  const roll=m.op?lipRoll(m)[0][0]+margin:0,A=m.a+roll,B=m.h+roll;
   const h=m.thickness*.01,volume=1+.45*h,rs=1+.24*h;
   const gain=clamp(m.a/14,.58,1);
   positions.set(points);colors.fill(1,0,3*N);
   for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
    const x=points[k*3],y=points[k*3+1],t=-points[k*3+2],a=Math.abs(x);
    if(a>A+9||Math.abs(t-m.cy)>B+20){dist[k]=100;continue}
-   const u=x/A,f=Math.abs(u),u2=u*u;
+   const u=x/A,f=Math.abs(u);
    if(m.op){
     // The original sculpt already contains any user-selected lip fullness.
     // Do not add a raised annulus or a second crevice on the face.
-    const mid=m.cy-m.bend*(x/m.a)**2+m.flow(x);
-    const half=B-.6*m.r*m.h*Math.min(u2,1)*(1-roll/2.1);
-    dist[k]=Math.hypot(u,(t-mid)/half)-1;
+    dist[k]=Math.hypot(u,(t-midAt(m,x))/heightAt(m,roll,Math.min(1,f)))-1;
    }else{
     const r=t-m.line(x),edge=smooth(Math.min(i,C-1-i),0,2*U)*smooth(Math.min(j,R-1-j),0,2*V);
     const cap=1-smooth(f,.60,1.03),end=bell((a-A*.92)/(1.5*gain));
@@ -91,14 +89,43 @@ const lipSkin5=(()=>{
    }
   }
  }
- function closed(){indices.set(topology);at=topology.length;used=N}
- function open(m,F){
+ // A uniform angular grid avoids carrying short, irregular cut edges into
+ // the turned lip. The first row follows lipRoll; the last is the dish centre.
+ const steps=320,sector=Math.PI*2/steps;
+ const circle=Array.from({length:steps},(_,j)=>[-Math.cos(j*sector),-Math.sin(j*sector)]);
+ const midAt=(m,x)=>m.cy-m.bend*(x/m.a)**2+m.flow(x);
+ const heightAt=(m,r,u)=>m.h+r-.6*m.r*m.h*u*u*(1-r/2.1);
+ const margin=.42; // strip of undecorated facial surface outside the roll
+ let well=null;
+ function closed(){indices.set(topology);at=topology.length;used=N;well=null}
+ function open(m,F,style){
   at=0;used=N;
-  const cuts=new Map(),segments=[];
+  const cuts=new Map(),next=new Map();
+  const roll=lipRoll(m),outside=roll[0][0]+margin,width=m.a+outside;
+  // Keep the clip path clear of grid vertices. Move only the display
+  // sample, by a few microns. Clamping each intersection independently
+  // can reverse the tiny edge between two cuts at the same vertex.
+  for(let i=0;i<N;i++)if(Math.abs(dist[i])<.00025){
+   const x=positions[i*3],t=-positions[i*3+2],u=x/width;
+   const scale=1.00025/(1+dist[i]),nx=x*scale;
+   const nt=midAt(m,nx)+(t-midAt(m,x))*scale*heightAt(m,outside,u*scale)/heightAt(m,outside,u);
+   point(i,nx,positions[i*3+1]+F(nx,nt)-F(x,t),nt,1);
+   dist[i]=.00025;
+  }
   function put(a,b,c){indices[at++]=a;indices[at++]=b;indices[at++]=c}
   function cross(a,b){
    const key=Math.min(a,b)*N+Math.max(a,b);if(cuts.has(key))return cuts.get(key);
-   const d=clamp(dist[a]/(dist[a]-dist[b]),.0005,.9995),k=used++,u=a*3,v=b*3;
+   const k=used++,u=3*a,v=3*b;
+   // A linear interpolation of a distance field can double back near
+   // the tips of a wide, very shallow smile. Solve on the original edge.
+   let lo=0,hi=1;
+   for(let j=0;j<19;j++){
+    const d=(lo+hi)*.5,x=positions[u]+(positions[v]-positions[u])*d;
+    const t=-positions[u+2]-(positions[v+2]-positions[u+2])*d;
+    const p=x/width,q=(t-midAt(m,x))/heightAt(m,outside,p);
+    if((p*p+q*q>=1)===(dist[a]>=0))lo=d;else hi=d;
+   }
+   const d=(lo+hi)*.5;
    const q=l=>positions[u+l]+(positions[v+l]-positions[u+l])*d;
    point(k,q(0),q(1),-q(2),1);cuts.set(key,k);return k;
   }
@@ -114,27 +141,77 @@ const lipSkin5=(()=>{
    }
    for(let j=2;j<row.length;j++)put(row[0],row[j-1],row[j]);
    for(let j=0;j<row.length;j++){
-    const a=row[j],b=row[(j+1)%row.length];if(a>=N&&b>=N)segments.push([a,b]);
+    const a=row[j],b=row[(j+1)%row.length];if(a>=N&&b>=N)next.set(a,b);
    }
   }
-  // Extrude the actual mouth rim into the oral cavity. Positions of all
-  // columns at the fold are shared with the front, not a transparent mask.
-  const last=used,roll=lipRoll(m)[0][0],A=m.a+roll;
-  let shift=0;
-  const levels=lipRoll(m).map(([r,d])=>[1-r/roll,d,1-.56*Math.sqrt(d/roll)]).slice(1);
-  for(const [side,depth,light] of [...levels,[1,1.35,.34],[1,2.9,.24],[1,4.2,.22]]){
-   for(let k=N;k<last;k++){
-    const o=3*k,x=positions[o],y=positions[o+1],v=-positions[o+2],u=x/A;
-    const bend=m.cy-m.bend*(x/m.a)**2+m.flow(x),r=roll*(1-side);
-    const h=m.h+roll-.6*m.r*m.h*u*u*(1-roll/2.1);
-    const X=u*(m.a+r),Z=m.cy-m.bend*(X/m.a)**2+m.flow(X)+(v-bend)*(m.h+r-.6*m.r*m.h*u*u*(1-r/2.1))/h;
-    const blend=smooth(depth,0,2.9),d=y+depth+blend*(F(X,Z)-y);
-    point(used++,X,d,Z,light);
-   }
-   const n=last-N;
-   for(const [a,b] of segments){const l=a+shift,r=b+shift;put(r,l,l+n);put(r,l+n,r+n)}
-   shift+=n;
+  // Preserve the order of the clipped triangles, even across the angle wrap.
+  // A shared vertex on both sides of every edge keeps the surface watertight.
+  const start=used;
+  function phase(i){
+   const x=positions[3*i],u=x/width;
+   const v=(-positions[3*i+2]-midAt(m,x))/heightAt(m,outside,u);
+   return Math.atan2(-v,-u)/sector;
   }
+  const residual=i=>positions[3*i+1]-F(positions[3*i],-positions[3*i+2]);
+  const bias=new Float32Array(steps);
+  const index=j=>(j+steps)%steps;
+  let i=N,from=phase(i),j=Math.round(from);
+  const end=j+steps;
+  for(let k=0;k<next.size;k++){
+   const b=next.get(i),angle=phase(b);
+   const to=angle+steps*Math.round((from-angle)/steps);
+   const stop=Math.max(j,Math.round(to)),mid=Math.round((j+stop)*.5);
+   const d0=residual(i),d1=residual(b);
+   // Bridge each clipped edge once, advancing on the uniform ring only
+   // when a sector changes. Carry the face's height residual onto the lip.
+   put(b,i,start+index(mid));
+   for(;j<stop;j++){
+    bias[index(j)]=d0+(d1-d0)*clamp((j-from)/(to-from),0,1);
+    put(j<mid?i:b,start+index(j),start+index(j+1));
+   }
+   i=b;from=to;
+  }
+  if(i!==N||j!==end||next.size!==start-N)throw Error('口周边界未闭合');
+  function connect(row){
+   if(row===start)return;
+   for(let j=0;j<steps;j++){
+    const a=row+j,b=row+(j+1)%steps;
+    put(b-steps,a-steps,a);put(b-steps,a,b);
+   }
+  }
+  // Offsets and depth are relative to the same deformed face as the cutter.
+  function band(r,d,light){
+   const row=used,fade=1-smooth(d,0,2.9);
+   for(let j=0;j<steps;j++){
+    const [u,v]=circle[j],x=(m.a+r)*u,t=midAt(m,x)+v*heightAt(m,r,u);
+    point(used++,x,F(x,t)+fade*bias[j]+d,t,light);
+   }
+   connect(row);
+  }
+  for(const [r,d] of roll)band(r,d,1-.53*Math.sqrt(d/roll[0][0]));
+  band(0,1.35,.35);band(0,2.35,.26);band(0,2.95,.21);
+  const throat=used-steps;
+  // Only the visible return is modelled here. Keep clear of the crown and
+  // bridge to the upper wall, without drawing the hidden mating faces.
+  for(const [r,d,l] of [[.04,3.16,.20],[.18,3.32,.19],[.48,3.43,.18],
+      [.84,3.55,.17],[1.16,3.84,.165],[1.42,4.38,.16],[1.7,4.95,.16],
+      [1.95,5.26,.16],[2.06,5.39,.16],[2.1,5.5,.16]])band(r,d,l);
+  const flange=used-steps;
+  // Front of the insert, with the same warped disc, relief and depth as
+  // adhesiveSet. Reuse the flange row, instead of intersecting two meshes.
+  const rings=36;
+  for(let n=rings-1;n>=0;n--){
+   const radius=n/rings,row=used,z=5.5+(m.depth-5.5)*dome53(radius);
+   const gain=smooth53((1-radius)/.26),light=.16+.105*gain;
+   for(let j=0;j<(n?steps:1);j++){
+    const [u,v]=circle[j],x=(m.a+2.1)*u*radius,t=midAt(m,x)+(m.h+2.1)*v*radius;
+    const d=Math.max(5.5,z-gain*relief(m,x,t,style));
+    point(used++,x,F(x,t)+d,t,light);
+   }
+   if(n)connect(row);
+   else for(let j=0;j<steps;j++)put(row-steps+(j+1)%steps,row-steps+j,row);
+  }
+  well={start,steps,throat,flange,center:used-1};
   if(used>capacity||at>indices.length)throw Error('唇缘超出预览网格容量');
  }
  function finish(normal){
@@ -142,7 +219,13 @@ const lipSkin5=(()=>{
   for(let k=0;k<at;k+=3){
    const a=3*indices[k],b=3*indices[k+1],c=3*indices[k+2],p=positions,n=normals;
    const u=p[b]-p[a],v=p[b+1]-p[a+1],w=p[b+2]-p[a+2],r=p[c]-p[a],s=p[c+1]-p[a+1],t=p[c+2]-p[a+2];
-   const x=v*t-w*s,y=w*r-u*t,z=u*s-v*r;
+   let x=v*t-w*s,y=w*r-u*t,z=u*s-v*r;
+   // Balance the two normals where narrow return bands meet broad dish
+   // triangles. Area weighting there can turn the highlight inside out.
+   if(well&&indices[k]>=well.start&&indices[k+1]>=well.start&&indices[k+2]>=well.start){
+    const scale=1/(Math.sqrt(x*x+y*y+z*z)||1);
+    x*=scale;y*=scale;z*=scale;
+   }
    n[a]+=x;n[a+1]+=y;n[a+2]+=z;n[b]+=x;n[b+1]+=y;n[b+2]+=z;n[c]+=x;n[c+1]+=y;n[c+2]+=z;
   }
   for(let j=0;j<used;j++){
@@ -164,11 +247,12 @@ const lipSkin5=(()=>{
   skin.visible=!sampleView;skin.position.y=-gap/2;
   if(!skin.visible)return;
   if(split&&!splitReady){trim(face);splitReady=true}
-  const key=signature4(s),sig=key+';'+s.mouth.slice(0,5).join('/')+';'+s.lip4.join('/')+';'+split;
+  const key=signature4(s),tongue=s.oral?s.dent.slice(4):'plain';
+  const sig=[key,s.mouth.slice(0,6),tongue,s.lip4,split].join(';');
   if(expressionKey===sig)return;
   if(shapeKey!==key){prepare();shapeKey=key}
-  const m=spec(s);sculpt(m);if(m.op)open(m,field(s));else closed();
+  const m=spec(s);sculpt(m);if(m.op)open(m,field(s),s.oral);else closed();
   finish((split?face:head).geometry.attributes.normal.array);expressionKey=sig;
  }
- return {refresh,skin,geo,points,get used(){return used},rows,W,H,id,N,U,V,C,R};
+ return {refresh,skin,geo,points,get used(){return used},get well(){return well},rows,W,H,id,N,U,V,C,R};
 })();
