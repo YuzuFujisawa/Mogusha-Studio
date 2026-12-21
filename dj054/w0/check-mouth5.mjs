@@ -2,30 +2,9 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {block, read, span} from '../ashe3018-model.mjs';
-
-const page = read('../Mogusha.html');
-const app = block(page, 'studio-app');
-const section = (from, to) => span(app, from, to);
-const source = [
-  ...['studio-three', 'studio-compress', 'studio-model-data'].map(id => block(page, id)),
-  'const T = THREE, scene = new T.Scene(); let split = false, lastMesh = "";',
-  section('const dec=', 'globalThis.studioBoot'),
-  section('const attr=new T.BufferAttribute(pos', 'scene.add(cam)'),
-  section('const clamp=', 'function clean('),
-  section('const mouthPresets=', '// Highlight only contact'),
-  section('const smooth53=', 'function fusedArch('),
-  section('let earFrame4=', 'function draw()'),
-  section('let sampleView=', 'function syncOral('),
-  section('function previewTeeth(', 'let bank53='),
-  'const $ = id => ({checked:id==="printQA-chin"});',
-  section('const lipExamples4=', 'const groupFace4='),
-  `return {empty, mouthPresets, lipExamples4, lipSkin5, spec, field, lipRing, lipRoll, relief,
-    previewArch, showWell, oralGroup, disposeGroup, pos, base, body, q, updateMesh};`
-].join('\n;\n');
+import {editor} from './mouth-fixture6.mjs';
 const {empty, mouthPresets, lipExamples4, lipSkin5: skin, spec, field, lipRing, lipRoll, relief,
-    previewArch, showWell, oralGroup, disposeGroup, pos, base, body, q, updateMesh} =
-  new Function('self', source)(globalThis);
+    previewArch, showWell, oralGroup, disposeGroup, pos, base, body, q, updateMesh} = editor;
 const {W, H, U, V, C, N, geo} = skin;
 assert.equal(base.length / 3, 77540, 'unexpected P5 master');
 assert.equal(mouthPresets.length, 6);

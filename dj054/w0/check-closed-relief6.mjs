@@ -1,61 +1,87 @@
-// Verify that the closed-mouth display relief is also present in the
-// printable sculpt, while open mouths and the neutral baseline stay unchanged.
+// Real editor and worker buffers. The fine crease belongs on the shared
+// patch, never on the sparse master (which may also drive an open mouth).
 import assert from 'node:assert/strict';
-import {inflateSync} from 'node:zlib';
-import {block,read,span} from '../ashe3018-model.mjs';
-
+import {block,read} from '../ashe3018-model.mjs';
+import {editor} from './mouth-fixture6.mjs';
 const page=read('../Mogusha.html');
-const app=block(page,'studio-app'),model=block(page,'studio-model-data');
-const D=JSON.parse(model.match(/const D=(.*);/s)[1]);
-const raw=inflateSync(Buffer.from(D.p,'base64'));
-const base=new Float32Array(raw.buffer,raw.byteOffset,raw.byteLength/4),nv=D.nv;
-const source=[
- model,
- 'const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));',
- span(app,'const mouthPresets=','function lipRing'),
- span(app,'function recipe53(s,m){','function crown53'),
- span(app,'const form4Keys=','function signature4'),
- span(app,'function flow4(','function widen104'),
- 'return {base,nv,form4Apply};'
-].join('\n;\n');
-const {form4Apply}=new Function('base','nv',source)(base,nv);
-
-function state(mouth,lip4=[0,0,0]){
- return {mouth,lip4,contour:[0,0,0,0],nose4:[0,0,0],face:[0,0,0,0]};
+const worker=new Function('self',[
+  ...['studio-three','studio-compress','studio-model-data','print105-model'].map(id=>block(page,id)),
+  'return {empty,clean,sculpt104,pos,spec,nv,closedPatch6};'
+].join('\n;\n'))(globalThis);
+const {empty,lipSkin5:skin,mouthPresets,updateMesh,pos,spec}=editor;
+const {C,R,N,geo}=skin;
+function preset(index){
+  const s=empty();
+  s.mouth.splice(0,5,...mouthPresets[index].slice(1));
+  return s;
 }
-function measure(s){
- const before=base.slice(),after=before.slice();
- form4Apply(after,s);
- let max=0,count=0,near=0,far=0,axisOnly=true;
- for(let i=0;i<nv*3;i+=3){
-  const dx=after[i]-before[i],dy=after[i+1]-before[i+1],dz=after[i+2]-before[i+2];
-  const d=Math.hypot(dx,dy,dz);max=Math.max(max,d);
-  if(Math.abs(dx)>1e-7||Math.abs(dz)>1e-7)axisOnly=false;
-  if(d>.00001){
-   count++;
-   const x=Math.abs(before[i]),t=-before[i+2];
-   if(x<35&&t>92&&t<144)near++;else far++;
+function preview(s){
+  updateMesh(s);
+  skin.refresh(s,0);
+  worker.sculpt104(worker.pos,s,0);
+  assert.deepEqual(pos,worker.pos,'editor and print sculpt disagree');
+  return geo.attributes.position.array.slice(0,3*skin.used);
+}
+
+// Sample the centre column at 0.05 mm. Fit a quadratic to the two
+// surrounding bands, excluding the lip itself and the turn under the nose.
+function centreHeight(p,cy){
+  const samples=[];
+  for(let j=0;j<R;j++){
+    const k=3*(j*C+(C-1)/2);
+    assert(Math.abs(p[k])<.0001);
+    samples.push([-p[k+2]-cy,p[k+1]]);
   }
- }
- return {max,count,near,far,axisOnly};
+  const offsets=Array.from({length:361},(_,i)=>(i-180)/20);
+  const section=offsets.map(t=>{
+    const j=samples.findIndex(([r])=>r>=t);
+    assert(j>0);
+    const [a,u]=samples[j-1],[b,v]=samples[j];
+    return [t,u+(v-u)*(t-a)/(b-a)];
+  });
+  // Symmetric offsets make the linear term independent of the other two.
+  const band=section.filter(([t])=>Math.abs(t)>5.5);
+  const sum=fn=>band.reduce((total,[t,y])=>total+fn(t,y),0);
+  const n=band.length,s2=sum(t=>t*t),s4=sum(t=>t**4),sy=sum((t,y)=>y);
+  const a=(n*sum((t,y)=>t*t*y)-s2*sy)/(n*s4-s2*s2),b=sum((t,y)=>t*y)/s2;
+  const lip=section.filter(([t])=>Math.abs(t)<4).map(([t,y])=>y-a*t*t-b*t);
+  return Math.max(...lip)-Math.min(...lip);
 }
-
-const closed=measure(state([34,0,46,0,66,12,30]));
-assert(closed.count>0&&closed.near>0,'closed mouth relief missing from printable sculpt');
-assert.equal(closed.far,0,'closed relief escaped the mouth region');
-assert(closed.max<3,'closed relief exceeds the local displacement cap');
-assert(closed.axisOnly,'closed relief changed coordinates outside the facial depth axis');
-
-const open=measure(state([34,96,46,0,66,12,30]));
-assert.equal(open.count,0,'open mouth received closed relief');
-const neutral=measure(state([0,0,0,0,0,12,30]));
-assert.equal(neutral.count,0,'neutral closed mouth changed');
-const thick=measure(state([34,0,46,0,66,12,30],[0,0,100]));
-assert(thick.max>=closed.max,'lip thickness did not increase the relief envelope');
-
-console.log('Closed relief sync OK:',JSON.stringify({
- closed:{max:+closed.max.toFixed(3),vertices:closed.count},
- neutralVertices:neutral.count,
- openVertices:open.count,
- thicknessMax:+thick.max.toFixed(3)
-}));
+function checkClosed(s){
+  const p=preview(s),m=spec(s);
+  assert.equal(skin.used,N);
+  const patch=worker.closedPatch6(worker.pos.slice(0,worker.nv*3),worker.spec(s));
+  assert.deepEqual(p,patch.surface);
+  let count=0,max=0;
+  for(let k=0;k<3*N;k+=3){
+    assert.equal(p[k],skin.points[k]);
+    assert.equal(p[k+2],skin.points[k+2]);
+    const d=Math.abs(p[k+1]-skin.points[k+1]);
+    if(!d)continue;
+    assert(Math.abs(p[k])<1.22*m.a && Math.abs(-p[k+2]-m.cy)<20);
+    max=Math.max(max,d);count++;
+  }
+  assert(count>100&&max<1,'missing or exaggerated fine relief');
+  return {p,max,height:centreHeight(p,m.cy)};
+}
+const closed=preset(0),smile=preset(1),opened=preset(3);
+assert.deepEqual(empty().mouth,closed.mouth);
+assert.deepEqual(worker.empty().mouth,closed.mouth);
+assert(spec(closed).a<spec(smile).a && spec(closed).bend<0 && spec(smile).bend>0);
+const openMesh=preview(opened),master=pos.slice();
+const a=checkClosed(closed),b=checkClosed(smile);
+assert.deepEqual(pos,master,'zero-thickness crease baked into master');
+assert(Math.abs(a.height-.72)<.05 && Math.abs(b.height-.80)<.05);
+assert.deepEqual(preview(closed),a.p);
+assert.deepEqual(preview(opened),openMesh);
+assert.deepEqual(preview(smile),b.p);
+const thick=preset(1);thick.lip4[2]=100;
+assert(checkClosed(thick).max>b.max);
+assert.deepEqual(preview(smile),b.p,'stale thickness on return');
+for(const mouth of [[0,0,0,0,0,12,30],[15,0,68,0,20,17,35],[34,0,46,0,66,12,30]]){
+  const s=worker.clean({...worker.empty(),mouth});
+  assert.deepEqual(s.mouth,mouth);
+  checkClosed(s);
+}
+console.log('Closed relief, legacy arrays and switch order OK. Central relief in mm:',
+            a.height.toFixed(3),b.height.toFixed(3));

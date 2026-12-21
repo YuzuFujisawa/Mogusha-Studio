@@ -7,7 +7,7 @@ const neutral=Array.from({length:6},()=>[0,0,0,0,0]);
 const model=block(page,'studio-model-data');
 function setup(src,editor){
  const common=[model,span(src,'const clamp=','// Coordinates: x right'),
-   span(src,'const mouthDefault=','function spec(s)'),
+   span(src,'const mouthPresets=','function spec(s)'),
    span(src,'function portRanges(s)','// Query the negative-Y surface'),
    span(src,'function gap2D(A,B)','// Export-only interpolation.')];
  if(editor)common.push(`
