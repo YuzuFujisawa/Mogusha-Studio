@@ -85,7 +85,8 @@ if __name__=='__main__':
  for key in ['front','back']:
   t,n,cap,use=load(key); warnings=[w for w in r['parts'][key]['wall']['thinSamples'] if w['region']=='颈口附近']
   # All sampled original rays checked directly against the actual cap facets.
-  assert len(warnings)=={'front':53,'back':33}[key]
+  expected={'front':55,'back':15} if r['meta'].get('fdm6') else {'front':53,'back':33}
+  assert len(warnings)==expected[key]
   assert all(bool(cap[w['sourceFace']]) != bool(cap[w['targetFace']]) for w in warnings)
   for w in warnings:
    p,q=np.array(w['position']),np.array(w['hit'])

@@ -84,6 +84,8 @@ from w0.p5 import integrate as p5
 from w0.p6 import integrate as p6
 s=p5(print4(ui4(p4(p3(integrate(s,w),w),w),w),w),w)
 s=p6(s,w)
+from w0.fdm6 import integrate as fdm6
+s=fdm6(s,w)
 cut('const fingers=new Map();','cv.onwheel=e=>',read('w0/gestures6.js'))
 # Follow the current mouth's height and facial depth in close-up only.
 change('let focusLips5=false;', 'let focusLips5=false;\n'+read('w0/camera6.js'))

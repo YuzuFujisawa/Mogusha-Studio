@@ -311,6 +311,11 @@ header button { flex-shrink:0; }
 #whole #exportTitle span{font-size:12px;border:1px solid #517c76;color:#a1efdb;padding:2px 6px;border-radius:6px;letter-spacing:0}
 #whole #overview{padding:3px 0 0;background:none;border:0;color:#b6c9d4;font-size:13px;font-weight:500;margin:0}
 #whole #exit4{color:#ade8dd;background:#233844;font-size:14px;min-width:56px}
+#whole #rearProcess6{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:none;min-width:0;padding:0;margin:10px 0 0}
+#rearProcess6 legend{font-size:14px;font-weight:600;padding:0 0 6px}
+#rearProcess6 label{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border-radius:10px;background:#233441;border:1px solid #445561;font-size:clamp(12px,3.4vw,14px);cursor:pointer}
+#rearProcess6 input{appearance:auto;width:16px;height:16px;margin:0;accent-color:#9ce6d6}
+#rearProcess6 label:has(:checked){background:#203e3f;color:#b4f7e7;border-color:#9ce6d6}
 #whole .shellLine{font-size:13px;color:#bfd5de;line-height:1.6;margin:10px 0}
 #whole #msg4{min-height:auto;font-size:13px;margin:8px 0;color:#b5eddf}
 #whole #asheResult{padding:0;margin:8px 0;scroll-margin-block:4px}
@@ -374,6 +379,12 @@ header button { flex-shrink:0; }
   <button id="exit4" type="button">返回</button>
  </div>
  <p class="shellLine">前脸连耳 · 58 孔圆后壳 · 3018 搭扣</p>
+ <fieldset id="rearProcess6">
+  <legend>后壳打印方式</legend>
+  <label><input type="radio" name="rear6" id="resin6" checked>光固化 · 3 mm</label>
+  <label><input type="radio" name="rear6" id="fdm6">FDM · 2 mm</label>
+ </fieldset>
+ <p class="shellLine" id="rearHint6">前脸固定光固化 3 mm。后壳接缝、颈口与五金座保留原厚度。</p>
  <p id="msg4" role="status"></p><button id="stop105" type="button" hidden>取消本次运算</button>
  <div id="asheResult" hidden></div>
  <section id="printQA" hidden aria-live="polite">
@@ -3439,7 +3450,37 @@ function vent106(hole,outer,inner){
  }
  return {v:Float32Array.from(v),f:Uint32Array.from(f)};
 }
-function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,insertBack=false,detail=true,bevel=true,reduce=false,ashe=false,a2=false,deep111=false){
+// Apply only to the inner blank, before splitting and boring. The original
+// 3.15 mm offset includes 0.15 mm sampling allowance. Keep it for both modes.
+function rearFdm6(w,v,nrm,meta){
+ const [,C,S,D]=meta.plane,Y=meta.verticalY,R=meta.arcR;
+ const z0=(D-C*(Y-R+R*C))/S-R*S;
+ const profile=meta.neckProfile;
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ function rim(y){
+  let i=0,j=profile.length-1;
+  while(j-i>1){const k=(i+j)>>1;if(profile[k][0]<y)i=k;else j=k}
+  const [a,b]=profile[i],[c,d]=profile[j];
+  return b+(y-a)*(d-b)/(c-a);
+ }
+ let moved=0,full=0;
+ for(let i=0;i<v.length;i+=3){
+  const y=v[i+1],z=v[i+2],t=C*y+S*z-D,u=C*z-S*y;
+  // The transition follows the vertical, circular and oblique seam.
+  const seam=z<=z0?y-Y:z>=z0+R*S?t:y-Y+R-Math.sqrt(R*R-(z-z0)**2);
+  if(seam<=12)continue;
+  const neck=Math.min(z-rim(y),w[i+2]-rim(w[i+1]));
+  // Retain neck, magnet pockets, and both latch pads with a smooth runout.
+  const pad=Math.max(Math.abs(u)-25,t-27);
+  const shift=smooth((seam-12)/14)*smooth((neck-14)/14)*smooth(pad/12);
+  if(!shift)continue;
+  for(let k=0;k<3;k++)w[i+k]=v[i+k]-(3.15-shift)*nrm[i+k];
+  moved++;if(shift===1)full++;
+ }
+ if(!full)throw Error('后壳 FDM 内壁未生成');
+ return {moved,full,offsetMm:2.15};
+}
+function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,insertBack=false,detail=true,bevel=true,reduce=false,ashe=false,a2=false,deep111=false,rearFdm=false){
  a2=!!ashe&&a2;if(a2)bevel=false;
  const M=K.Manifold,trash=[],keep=g=>{trash.push(g);return g},log=[];
  function verify(g,name){const status=g.status();if(status!=='NoError'||g.isEmpty())throw Error(name+' '+status);log.push([name,g.numTri(),g.genus(),Math.round(g.volume())]);return g}
@@ -3499,9 +3540,15 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
  const nose=reinforce?noseWall05(w,refined||{v,f:body},s):null;
  const chin=lower?chinWall91(w,v,nrm,s):null;
  if(closed6&&lower)chin.closed6=supportClosed6(w,closed6);
- let outer=refined?mesh(refined.v,refined.f):mesh(v,body),inner=mesh(w,body);verify(outer,'外表面');verify(inner,'内表面');let neck;
+ let outer=refined?mesh(refined.v,refined.f):mesh(v,body),inner=rearFdm?null:mesh(w,body);verify(outer,'外表面');if(inner)verify(inner,'内表面');let neck;
  const kit=ashe?asheFixture():null;
- if(a2){stage('随形颈缘 · 下颌与耳后过渡');neck=kit.prepare111()}else if(bevel){
+ if(a2){stage('随形颈缘 · 下颌与耳后过渡');neck=kit.prepare111();
+  if(rearFdm){
+   stage('生成 FDM 后壳内壁…');
+   kit.meta.fdm6=rearFdm6(w,v,nrm,kit.meta);
+   inner=verify(mesh(w,body),'FDM 内表面');
+  }
+ }else if(bevel){
   const cutter=neckEntry101(refined||{v,f:body},{v:w,f:body});
   audit(cutter);neck=verify(mesh(cutter.v,cutter.f),'颈口外侧倒角');
  }else neck=cut(circle(0,36,79,85,144),2,-210,-71);
@@ -3927,6 +3974,7 @@ $('reset4').onclick=()=>{state.port=empty().port;state.portStyle='AS1';commit();
 function fullFiles04(s,out,settings,report){let files={},txt=fflate.strToU8;let info=[];
  if(out.ashe){
   files['Ashe-interface.json']=txt(J(out.ashe));files['preflight.json']=txt(J(report));
+  info.push('目标壁厚 · 前脸光固化 3 mm，后壳'+(out.ashe.fdm6?' FDM 2 mm':'光固化 3 mm')+'。后壳颈口、接缝与安装座保留原厚度。');
   if(out.ashe.rearW0)info.push('出件编号 '+out.ashe.rearW0.id+'；请用同包配对件。按本次完整母模加工，请勿跨包混装。');
   if(report?.results?.hardwareFit){const fit=report.results.hardwareFit;
    info.push('眼片与眼线为外观预览，STL 不含图片或彩色信息。','M3×10 仅杆部；外叠厚 1 / 2 / 3 mm 的模拟杆距：'+fit.stacks.map(t=>t.possibleContact?'疑接触':t.minimum.toFixed(2)+' mm').join(' / ')+'。未计螺母，需实测。');}
@@ -4854,7 +4902,7 @@ function showFit103(f){
 }
 
 function reportFor(status,result,error=''){
- return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P6-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:3,samplesPerPart:8000},results:result||null};
+ return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P6-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
 }
 function setupExports(out,s){
  meshOutput=out;modelState=s;exportsBox.replaceChildren();
@@ -4862,7 +4910,8 @@ function setupExports(out,s){
   const g=out[key];if(!g)continue;
   const b=document.createElement('button');b.type='button';b.className='printQA-download';
   const fileSize=(84+50*g.f.length/3)/1048576;
-  b.textContent='下载 '+PrintPreflight.LABELS[key]+' STL · '+fileSize.toFixed(2)+' MiB';
+  const name6=key==='back'?(out.ashe.fdm6?'后壳 FDM 2 mm':'后壳光固化 3 mm'):PrintPreflight.LABELS[key];
+  b.textContent='下载 '+name6+' STL · '+fileSize.toFixed(2)+' MiB';
   b.onclick=()=>{if(!canExport())return;try{download('Mogusha-'+meshOutput.ashe.rearW0.id+'-'+key+'.stl',binary(meshOutput[key]))}catch(e){$('msg4').textContent='STL 保存失败 · '+(e.message||String(e))}};
   exportsBox.append(b);
  }
@@ -5063,7 +5112,7 @@ function hardwareFitW0(out,fit){
   const inspect5=()=>PrintPreflight.run(K,out,(g,part,tick)=>{
    const b=binary(g);
    const bytes=b.byteOffset===0&&b.byteLength===b.buffer.byteLength?b.buffer:b.slice().buffer;
-   const wall={target:3,samples:8000,selfCheck:true,part,loops:part==='front'?{...out.qaLoops,neck:out.ashe?.neckProfile}:(out.ashe?{vents:out.ashe.portCenters,neck:out.ashe.neckProfile}:undefined),
+   const wall={target:part==="back"?out.ashe.rearW0.backTargetMm:3,samples:8000,selfCheck:true,part,loops:part==='front'?{...out.qaLoops,neck:out.ashe?.neckProfile}:(out.ashe?{vents:out.ashe.portCenters,neck:out.ashe.neckProfile}:undefined),
                fit:{...fit,compare105:true}};
    return STLAudit.inspect(bytes,{wall},tick).summary;
   },progress);
@@ -5190,7 +5239,7 @@ function show(result){
    '非相邻面交叠 '+x.potentialPairs+(x.complete?'（检测范围内）':'（检查未完成）'),
    '壁厚中位数 '+fmt(w.median)+' mm · 第5百分位 '+fmt(w.p05)+' mm · 有效 '+w.accepted+'/'+w.requested
   ];
-  if(p.shell)lines.push('低于 3 mm 目标 '+w.belowTarget+' 点 · 数值临界 '+w.nearTarget+' 点 · 未接受 '+w.rejected+' 点');
+  if(p.shell)lines.push('低于 '+w.target+' mm 目标 '+w.belowTarget+' 点 · 数值临界 '+w.nearTarget+' 点 · 未接受 '+w.rejected+' 点');
   else lines.push('口腔仅显示参考读数，不应用头壳 3 mm 阈值。');
   if(!p.shell&&w.insertOpposing){
    const a=w.insertOpposing;
@@ -5594,7 +5643,7 @@ function showAshe(out){
  const where=r.mode==='diameters'?'自填头型':'58 cm 模拟';
  line(where+' · '+(r.crossings?'截圈可能穿壳':`裸壳净空 ${fmt(short,2)} mm / 目标 20 mm`),r.crossings||short<20);
  const low=k=>current.parts[k].result.wall.belowTarget;
- line(`低于 3 mm 的读数：前脸 ${low('front')}，后壳 ${low('back')}。`+(a.supportedSmile?'平牙下巴已加强，仍需复核上唇。':''),low('front')+low('back')>0);
+ line(`前脸 <3 mm 有 ${low('front')} 点，后壳 <${a.rearW0.backTargetMm} mm 有 ${low('back')} 点。`+(a.supportedSmile?'平牙下巴已加强，仍需复核上唇。':''),low('front')+low('back')>0);
  const hf=current.hardwareFit;
  const readings=hf.stacks.map(x=>x.possibleContact?'疑接触':fmt(x.minimum,2));
  line(`头围带到 M3×10 螺杆：${readings.join(' / ')} mm（外侧叠厚假设 1 / 2 / 3 mm）。`,hf.below20);
@@ -5629,17 +5678,25 @@ asheDialog.addEventListener('close',()=>{if(!working4)reset()});
 const originalSee4=see4;see4=function(){reset();const r=originalSee4();syncAshe();return r};
 $('rim3018').onchange=$('printQA-detail').onchange=$('printQA-insert').onchange=$('printQA-chin').onchange=$('printQA-nose').onchange=$('printQA-smooth').onchange=()=>{if(typeof request==='function')request();if($('run4').disabled){see4();return}reset();clear4();syncAshe();$('msg4').textContent='打印设置已改变，请重新生成并质检 STL。'};
 ack.onchange=syncExports;
-reportButton.onclick=()=>{if(working4||!report)return;try{download('Ashe-3018-W0-preflight.json',JSON.stringify(report,null,2))}catch(e){$('msg4').textContent='报告保存失败 · '+(e.message||String(e))}};
+// Allow changing process during automatic generation on mobile. Reject the
+// pending worker first, then release its controls before starting a new job.
+$('rearProcess6').onchange=async()=>{
+ if(working4){stop105.click();await Promise.resolve()}
+ if(working4||!asheDialog.open)return;
+ reset();see4();
+ if(!$('run4').disabled)$('run4').click();
+};
+reportButton.onclick=()=>{if(working4||!report)return;try{download(options.rearFdm?'Ashe-3018-W0-back-FDM2-preflight.json':'Ashe-3018-W0-preflight.json',JSON.stringify(report,null,2))}catch(e){$('msg4').textContent='报告保存失败 · '+(e.message||String(e))}};
 $('get4').onclick=()=>{
  if(!canExport())return;
  try{if(!zip4)zip4=fullFiles04(modelState,meshOutput,options,report);download('Mogusha-'+meshOutput.ashe.rearW0.id+'.zip',zip4)}
  catch(e){zip4=null;$('msg4').textContent='ZIP 保存失败 · 可尝试分别保存 STL：'+(e.message||String(e)).slice(0,100)}
 };
 $('run4').onclick=async()=>{
- if(working4||$('run4').disabled)return;working4=true;clear4();reset();const msg=$('msg4'),controls=[...$('whole').querySelectorAll('button,input')];controls.forEach(e=>e.disabled=true);
+ if(working4||$('run4').disabled)return;working4=true;clear4();reset();const msg=$('msg4'),controls=[...$('whole').querySelectorAll('button,input:not([name="rear6"])')];controls.forEach(e=>e.disabled=true);
  let success=false;
  const checked=id=>!!$('printQA-'+id).checked;
- options={side104:0,ashe:true,a2:true,deep111:true,bevel:false,reduce:false,rimLab:true,
+ options={rearFdm:$('fdm6').checked,side104:0,ashe:true,a2:true,deep111:true,bevel:false,reduce:false,rimLab:true,
    smooth:checked('smooth'),nose:checked('nose'),chin:checked('chin'),insertBack:checked('insert'),detail:checked('detail')};
  $('run4').hidden=true;
  try{
@@ -5736,7 +5793,7 @@ $('run4').onclick=async()=>{
   }
   report=reportFor(result.blocked?'blocked':result.warning?'review-required':'preflight-completed',result);
   if(result.blocked){msg.textContent='几何预检阻止导出 · 先修复或重新检测';return}
-  setupExports(out,s);if(out.ashe)showAshe(out);$('get4').textContent='下载整套 STL（ZIP）';
+  setupExports(out,s);if(out.ashe)showAshe(out);$('get4').textContent=out.ashe.fdm6?'下载整套 STL · FDM 后壳（ZIP）':'下载整套 STL（ZIP）';
   msg.textContent=result.warning?'请复核佩戴净空和壁厚读数；确认后可保存几何试件。':'几何预检完成 · 仍需切片及实际试配';
   success=true;
  }catch(e){zip4=null;meshOutput=null;report=reportFor('incomplete',current,e.message||String(e));$('get4').hidden=true;msg.textContent='生成或预检中止 · '+(e.message||String(e)).slice(0,180);if(!current){summary.textContent='未完成质检，不提供合格结论。';summary.className='printQA-bad';panel.hidden=false;}}
@@ -7374,7 +7431,37 @@ function vent106(hole,outer,inner){
  }
  return {v:Float32Array.from(v),f:Uint32Array.from(f)};
 }
-function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,insertBack=false,detail=true,bevel=true,reduce=false,ashe=false,a2=false,deep111=false){
+// Apply only to the inner blank, before splitting and boring. The original
+// 3.15 mm offset includes 0.15 mm sampling allowance. Keep it for both modes.
+function rearFdm6(w,v,nrm,meta){
+ const [,C,S,D]=meta.plane,Y=meta.verticalY,R=meta.arcR;
+ const z0=(D-C*(Y-R+R*C))/S-R*S;
+ const profile=meta.neckProfile;
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ function rim(y){
+  let i=0,j=profile.length-1;
+  while(j-i>1){const k=(i+j)>>1;if(profile[k][0]<y)i=k;else j=k}
+  const [a,b]=profile[i],[c,d]=profile[j];
+  return b+(y-a)*(d-b)/(c-a);
+ }
+ let moved=0,full=0;
+ for(let i=0;i<v.length;i+=3){
+  const y=v[i+1],z=v[i+2],t=C*y+S*z-D,u=C*z-S*y;
+  // The transition follows the vertical, circular and oblique seam.
+  const seam=z<=z0?y-Y:z>=z0+R*S?t:y-Y+R-Math.sqrt(R*R-(z-z0)**2);
+  if(seam<=12)continue;
+  const neck=Math.min(z-rim(y),w[i+2]-rim(w[i+1]));
+  // Retain neck, magnet pockets, and both latch pads with a smooth runout.
+  const pad=Math.max(Math.abs(u)-25,t-27);
+  const shift=smooth((seam-12)/14)*smooth((neck-14)/14)*smooth(pad/12);
+  if(!shift)continue;
+  for(let k=0;k<3;k++)w[i+k]=v[i+k]-(3.15-shift)*nrm[i+k];
+  moved++;if(shift===1)full++;
+ }
+ if(!full)throw Error('后壳 FDM 内壁未生成');
+ return {moved,full,offsetMm:2.15};
+}
+function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,insertBack=false,detail=true,bevel=true,reduce=false,ashe=false,a2=false,deep111=false,rearFdm=false){
  a2=!!ashe&&a2;if(a2)bevel=false;
  const M=K.Manifold,trash=[],keep=g=>{trash.push(g);return g},log=[];
  function verify(g,name){const status=g.status();if(status!=='NoError'||g.isEmpty())throw Error(name+' '+status);log.push([name,g.numTri(),g.genus(),Math.round(g.volume())]);return g}
@@ -7465,9 +7552,15 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
  }
  }
  if(closed6&&lower)chin.closed6=supportClosed6(w,closed6);
- let outer=refined?mesh(refined.v,refined.f):mesh(v,body),inner=mesh(w,body);verify(outer,'外表面');verify(inner,'内表面');let neck;
+ let outer=refined?mesh(refined.v,refined.f):mesh(v,body),inner=rearFdm?null:mesh(w,body);verify(outer,'外表面');if(inner)verify(inner,'内表面');let neck;
  const kit=ashe?asheFixture():null;
- if(a2){stage('随形颈缘 · 下颌与耳后过渡');neck=kit.prepare111()}else if(bevel){
+ if(a2){stage('随形颈缘 · 下颌与耳后过渡');neck=kit.prepare111();
+  if(rearFdm){
+   stage('生成 FDM 后壳内壁…');
+   kit.meta.fdm6=rearFdm6(w,v,nrm,kit.meta);
+   inner=verify(mesh(w,body),'FDM 内表面');
+  }
+ }else if(bevel){
   const cutter=neckEntry101(refined||{v,f:body},{v:w,f:body});
   audit(cutter);neck=verify(mesh(cutter.v,cutter.f),'颈口外侧倒角');
  }else neck=cut(circle(0,36,79,85,144),2,-210,-71);
@@ -8049,7 +8142,7 @@ function buildAshe3018(K,state,progress,o,master){
  sculpt104(pos,s,0);
  for(let j=0;j<pos.length;j++)if(!Number.isFinite(master[j])||master[j]!==pos[j])throw Error('母模与出件参数不一致，未拆件');
  pos.set(master);
- const out=headBuild(K,s,progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true);
+ const out=headBuild(K,s,progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true,o.rearFdm===true);
  if(o.rimLab){progress('修整后颈内缘');try{out.back=bevelRear111(K,out.back,out.ashe)}catch(e){
    if(!String(e.message).includes('网格体积或退化面异常'))throw e;
    progress('按原深度重采样后颈切缘…');out.back=bevelRear111(K,out.back,out.ashe,160);
@@ -8057,7 +8150,10 @@ function buildAshe3018(K,state,progress,o,master){
  const a=out.ashe;
  if(a.sideWidth!==0||a.mounts.length!==2||a.holes.length!==8||a.slots.length!==3||a.portCenters.length!==58)
   throw Error('拆件接口不完整，已停止导出');
- a.rearW0={id:'Ashe-3018-W0-P6-AS1-R12',physicalFit:'unverified',perSculpt:true};a.supportedSmile=!!supportLab;
+ a.rearW0={id:'Ashe-3018-W0-P6-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
+ a.rearW0.frontTargetMm=3;
+ a.rearW0.backTargetMm=a.fdm6?2:3;
+ a.supportedSmile=!!supportLab;
  return out;
 }
 </script></body></html>

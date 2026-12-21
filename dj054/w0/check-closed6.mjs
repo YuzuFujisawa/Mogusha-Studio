@@ -1,6 +1,7 @@
 // Run with Node 24: quick shell, coupon and preview checks by default.
 // --print also runs the real W0 worker on each closed preset and a legacy draft, in memory.
 // --regions with --print lists wall warnings by shell region and the lowest sample XYZ.
+// --rear-fdm with --print uses the 2 mm rear shell only.
 // --neck-audit-dir=... saves default-case STL and wall samples to a new/empty external directory.
 // --limits adds two combinations of width, height, bend and thickness limits.
 // --thickness adds opposite slider limits for each of the closed cases.
@@ -36,6 +37,8 @@ const prefix=process.argv.find(x=>x.startsWith('--prefix='))?.slice(9);
 const full=process.argv.includes('--print');
 assert(!(full&&prefix));
 const regions=process.argv.includes('--regions');
+const fdm=process.argv.includes('--rear-fdm');
+assert(!fdm||full,'--rear-fdm requires --print');
 assert(!regions||full,'--regions requires --print');
 const auditDirArg=process.argv.find(x=>x.startsWith('--neck-audit-dir='))?.slice('--neck-audit-dir='.length);
 let auditDir;
@@ -79,7 +82,8 @@ function fabricate(state,master){
   const r=m.result,front=r.parts.front.result;
   parentPort.postMessage({bytes:binary(m.out.front),neckAudit:d.audit?{
     back:binary(m.out.back),results:{meta:m.out.ashe,parts:Object.fromEntries(['front','back'].map(key=>[key,{wall:r.parts[key].result.wall}]))}
-  }:null,blocked:r.blocked,warning:r.warning,
+  }:null,targets:[front.wall.target,r.parts.back.result.wall.target],rear:m.out.ashe.rearW0,
+    blocked:r.blocked,warning:r.warning,
     walls:d.regions?['front','back'].map(key=>{
       const {regions,review,belowTarget,accepted}=r.parts[key].result.wall;
       return {regions,review:{totals:review.totals,regions:review.regions},belowTarget,accepted};
@@ -88,11 +92,11 @@ function fabricate(state,master){
     below:[front.wall.belowTarget,r.parts.back.result.wall.belowTarget],
     clearance:r.fit.worst?.distance,extra:m.out.chin?.closed6?.peak});
  };
- vm.runInThisContext(d.js+'\\n;input6.options=fixture("100").opt;job105({data:input6});',{
+ vm.runInThisContext(d.js+'\\n;input6.options=fixture("100").opt;input6.options.rearFdm=d.fdm;job105({data:input6});',{
   filename:'Mogusha-worker.js',importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
  });`;
  const worker=new Worker(script,{eval:true,workerData:{
-  regions,audit:!!auditDir,url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
+  regions,fdm,audit:!!auditDir,url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
   input:{s:state,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}
  }});
  return new Promise((resolve,reject)=>{
@@ -165,6 +169,9 @@ for(const [id,mouth,lips] of cases){
   let bytes;
   if(full){
    const r=await fabricate(s,original);
+   assert.deepEqual(r.targets,[3,fdm?2:3]);
+   assert.equal(r.rear.backTargetMm,fdm?2:3);
+   assert.equal(r.rear.id.endsWith('-back-FDM2'),fdm);
    if(regions)r.walls.forEach((wall,i)=>reportRegions(id,i?'back':'front',wall));
    assert(!r.blocked&&r.self.complete&&!r.self.potentialPairs);
    assert(r.assembly.every(p=>p.ok&&p.empty));
