@@ -1,5 +1,6 @@
 // Run with Node 24: quick shell, coupon and preview checks by default.
 // --print also runs the real W0 worker on each closed preset and a legacy draft, in memory.
+// --regions with --print lists wall warnings by shell region and the lowest sample XYZ.
 // --limits adds two combinations of width, height, bend and thickness limits.
 // --thickness adds opposite slider limits for each of the closed cases.
 // --prefix=... reads previously generated <prefix>-<id>.stl instead.
@@ -31,6 +32,23 @@ if(process.argv.includes('--limits'))cases.push(
 const prefix=process.argv.find(x=>x.startsWith('--prefix='))?.slice(9);
 const full=process.argv.includes('--print');
 assert(!(full&&prefix));
+const regions=process.argv.includes('--regions');
+assert(!regions||full,'--regions requires --print');
+
+function reportRegions(id,shell,wall){
+ const rows=Object.entries(wall.regions);
+ const total=key=>rows.reduce((n,[,row])=>n+row[key],0);
+ assert.equal(total('below'),wall.belowTarget);
+ assert.equal(total('accepted'),wall.accepted);
+ assert.equal(total('opposing'),wall.review.totals.opposing);
+ for(const [zone,row] of rows){
+  const review=wall.review.regions[zone];
+  const point=row.position?.map(x=>x.toFixed(2)).join('/');
+  console.log(id,shell,zone,'low/accepted',row.below+'/'+row.accepted,
+    'opposing',row.opposing,'paired',review?.paired??0,'shared',row.shared,
+    'min mm',row.minimum?.toFixed(4)??'-','XYZ',point??'-');
+ }
+}
 
 // The same production closure and WASM bytes used by the webpage. Set only
 // the worker transport and environment. No STL or user state written to disk.
@@ -46,6 +64,10 @@ function fabricate(state,master){
   if(!m.out)return parentPort.postMessage(m);
   const r=m.result,front=r.parts.front.result;
   parentPort.postMessage({bytes:binary(m.out.front),blocked:r.blocked,warning:r.warning,
+    walls:d.regions?['front','back'].map(key=>{
+      const {regions,review,belowTarget,accepted}=r.parts[key].result.wall;
+      return {regions,review:{totals:review.totals,regions:review.regions},belowTarget,accepted};
+    }):null,
     local:front.wall.perioral4,self:front.selfIntersection,assembly:r.assembly.pairs,
     below:[front.wall.belowTarget,r.parts.back.result.wall.belowTarget],
     clearance:r.fit.worst?.distance,extra:m.out.chin?.closed6?.peak});
@@ -54,7 +76,7 @@ function fabricate(state,master){
   filename:'Mogusha-worker.js',importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
  });`;
  const worker=new Worker(script,{eval:true,workerData:{
-  url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
+  regions,url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
   input:{s:state,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}
  }});
  return new Promise((resolve,reject)=>{
@@ -127,6 +149,7 @@ for(const [id,mouth,lips] of cases){
   let bytes;
   if(full){
    const r=await fabricate(s,original);
+   if(regions)r.walls.forEach((wall,i)=>reportRegions(id,i?'back':'front',wall));
    assert(!r.blocked&&r.self.complete&&!r.self.potentialPairs);
    assert(r.assembly.every(p=>p.ok&&p.empty));
    assert(r.local.accepted>0&&!r.local.below);
