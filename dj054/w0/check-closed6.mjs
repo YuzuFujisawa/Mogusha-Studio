@@ -1,11 +1,14 @@
 // Run with Node 24: quick shell, coupon and preview checks by default.
 // --print also runs the real W0 worker on each closed preset and a legacy draft, in memory.
 // --regions with --print lists wall warnings by shell region and the lowest sample XYZ.
+// --neck-audit-dir=... saves default-case STL and wall samples to a new/empty external directory.
 // --limits adds two combinations of width, height, bend and thickness limits.
 // --thickness adds opposite slider limits for each of the closed cases.
 // --prefix=... reads previously generated <prefix>-<id>.stl instead.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,realpathSync,readdirSync} from 'node:fs';
+import {isAbsolute,relative,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {Worker} from 'node:worker_threads';
 import {block, read} from '../ashe3018-model.mjs';
 import {editor, legacySweet6} from './mouth-fixture6.mjs';
@@ -34,6 +37,17 @@ const full=process.argv.includes('--print');
 assert(!(full&&prefix));
 const regions=process.argv.includes('--regions');
 assert(!regions||full,'--regions requires --print');
+const auditDirArg=process.argv.find(x=>x.startsWith('--neck-audit-dir='))?.slice('--neck-audit-dir='.length);
+let auditDir;
+if(auditDirArg!==undefined){
+ assert(full&&regions&&process.env.P6_CASE==='100','neck audit requires P6_CASE=100 --print --regions');
+ assert(isAbsolute(auditDirArg),'use an absolute path for an existing empty directory');
+ auditDir=realpathSync(auditDirArg);
+ const root=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
+ const rel=relative(root,auditDir);
+ assert(rel.startsWith('..'+(process.platform==='win32'?'\\':'/'))||isAbsolute(rel),'do not write STL inside the repository');
+ assert.equal(readdirSync(auditDir).length,0,'audit directory must be empty');
+}
 
 function reportRegions(id,shell,wall){
  const rows=Object.entries(wall.regions);
@@ -51,7 +65,7 @@ function reportRegions(id,shell,wall){
 }
 
 // The same production closure and WASM bytes used by the webpage. Set only
-// the worker transport and environment. No STL or user state written to disk.
+// the worker transport and environment. STL is written only by the explicit offline audit option.
 function fabricate(state,master){
  const script=`
  const {workerData:d,parentPort}=require('node:worker_threads'),vm=require('node:vm');
@@ -63,7 +77,9 @@ function fabricate(state,master){
   if(m.phase)return;
   if(!m.out)return parentPort.postMessage(m);
   const r=m.result,front=r.parts.front.result;
-  parentPort.postMessage({bytes:binary(m.out.front),blocked:r.blocked,warning:r.warning,
+  parentPort.postMessage({bytes:binary(m.out.front),neckAudit:d.audit?{
+    back:binary(m.out.back),results:{meta:m.out.ashe,parts:Object.fromEntries(['front','back'].map(key=>[key,{wall:r.parts[key].result.wall}]))}
+  }:null,blocked:r.blocked,warning:r.warning,
     walls:d.regions?['front','back'].map(key=>{
       const {regions,review,belowTarget,accepted}=r.parts[key].result.wall;
       return {regions,review:{totals:review.totals,regions:review.regions},belowTarget,accepted};
@@ -76,7 +92,7 @@ function fabricate(state,master){
   filename:'Mogusha-worker.js',importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
  });`;
  const worker=new Worker(script,{eval:true,workerData:{
-  regions,url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
+  regions,audit:!!auditDir,url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
   input:{s:state,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}
  }});
  return new Promise((resolve,reject)=>{
@@ -157,6 +173,11 @@ for(const [id,mouth,lips] of cases){
    console.log(id,'wall',r.local.minimum,'warning',r.warning,'below (front/back)',r.below,
                'clearance',r.clearance,'extra',r.extra);
    bytes=r.bytes;
+   if(auditDir){
+    writeFileSync(join(auditDir,'front.stl'),bytes,{flag:'wx'});
+    writeFileSync(join(auditDir,'back.stl'),r.neckAudit.back,{flag:'wx'});
+    writeFileSync(join(auditDir,'results.json'),JSON.stringify(r.neckAudit.results),{flag:'wx'});
+   }
   }else bytes=readFileSync(prefix+'-'+id+'.stl');
   console.log(id,'STL',compare(bytes,m));
  }
