@@ -679,14 +679,22 @@ function form4Apply(dest,s){
  for(let i=0;i<Math.min(nv*3,dest.length);i+=3){
   const x=Math.abs(dest[i]),y=dest[i+1],t=-dest[i+2];
   if(y> -72||t<92||t>144||x>m.a+10)continue;
-  const dist=t-m.line(x),h=m.span(x),w=form4Ease((m.a+10-x)/(m.a*.46+10))*form4Gate(t,92,105,129,144);
+  const gate=form4Gate(t,92,105,129,144);
+  if(!m.op){
+   // A single broad cushion. Do not imprint the fine cat arch or the
+   // clamped end of the seam a second time on this coarse surface.
+   const u=x/m.a;
+   const w=1-form4Ease((u-.16)/(.99-.20*m.purse));
+   if(!w)continue;
+   const d=(t-m.cy+.5*m.bend*u*u-.5)/6.8;
+   const volume=amount*(1.10+.18*amount)*Math.min(1,m.a/10);
+   dest[i+1]-=gate*w*volume*Math.exp(-d*d);
+   continue;
+  }
+  const dist=t-m.line(x),h=m.span(x),w=form4Ease((m.a+10-x)/(m.a*.46+10))*gate;
   const lo=(dist-h-3.4)/5.65,hi=(dist+h+3.3)/5.8;
-  // Relief with a gradual shoulder: keep the mouth aperture and seat in XZ.
-  const dy=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
-  // On a pursed mouth keep fullness in the middle, with a soft shoulder
-  // toward the cheeks. The open-mouth seat uses the original field.
-  const taper=m.purse ? 1-.74*m.purse*form4Ease((x/m.a-.14)/.92) : 1;
-  dest[i+1]-=dy*taper;
+  // Keep the open-mouth seat and aperture unchanged.
+  dest[i+1]-=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
  }
 }
 function signature4(s){return [s.face,s.contour,s.nose4,s.lip4[2]?s.lip4:0,s.lip4[2]?s.mouth.slice(0,5):0].join('|')}
@@ -703,7 +711,8 @@ function flow4(a,h,op,params){
  // Derive weights from the sliders, including between presets. Keep the
  // centreline identical for icons, camera, inner support and the lip seam.
  const bow=form4Ease(cat/65),curl=form4Ease(corner/60);
- const purse=form4Ease(-cat/50)*form4Ease(thickness/65);
+ // Thickness only offsets the surface. Keep the same arc through zero.
+ const purse=form4Ease(-cat/50);
  const peak=.76*amp*bow,tip=.76*amp*curl;
  const inset=.27*amp*purse;
  // Give the added upturn zero slope at u=1, where flow is held constant.
@@ -830,13 +839,20 @@ function lipProfile6(m){
   const f=Math.abs(x/A);
   if(f>=1.22||Math.abs(t-m.cy)>=20)return 0;
   const slope=(line(x+.1)-line(x-.1))*5;
-  const r=(t-line(x))/(Math.hypot(1,slope)*scale);
+  // Slope compensation belongs at the seam. Away from it a steep
+  // turning point would project vertical ridges onto the chin.
+  const v=(t-line(x))/scale;
+  const base=(t-m.cy+.55*m.bend*f*f)/scale;
+  // Widen the blend with the offset so r stays monotone in t even
+  // when the seam and the broad arc are several millimetres apart.
+  const offset=v-base;
+  const r=base+offset*bell(v/Math.hypot(3.1,1.25*offset));
   if(Math.abs(r)>=16)return 0;
   const centre=bell(f/.52),shoulder=bell(f/.97)*(1-form4Ease((f-.7)/.52));
   // A fine central arch with two softer lobes, a lifted smile with
   // tapered tips, or a shorter seam with more lower-lip volume.
   const corner=bell((f-.85)/.15);
-  const fold=(1-.28*f*f)*(1-form4Ease((f-.56-.10*smile+.12*purse)/.47))
+  const fold=(1-.28*f*f)*(1-form4Ease((f-.54-.07*smile+.10*purse)/.47))
              *(1-.12*bow*bell(f/.22)-.14*sweet*corner-.07*purse);
   const upper=-(.71+.025*smile)*bell((r+2.55)/6.35);
   const lower=(.34+.17*smile*centre)*bell((r-6.2)/4.6)
@@ -844,7 +860,9 @@ function lipProfile6(m){
              -(.05+.11*smile)*centre*bell((r-1.91)/1.64);
   // Keep broad volume and sharp seam independent. Broad volume falls
   // off sooner on the sides, while the seam finishes in a narrow point.
-  const soft=.5+.5*Math.tanh(r/3.4),sharp=.5+.5*Math.tanh(r/(.365-.13*f*f));
+  const soft=.5+.5*Math.tanh(r/3.4);
+  const normal=v/Math.hypot(1,slope);
+  const sharp=.5+.5*Math.tanh(normal/(.365-.055*f*f));
   const lobes=bow*bell((f*f-.14)/.155);
   const lowerRoll=(.075*lobes+.105*sweet*centre+.135*purse*bell(f/.43))*bell((r-2.25)/1.94);
   const dimple=.075*sweet*corner*bell((r-.26)/1.7)*(1-form4Ease((f-.9)/.32));
@@ -852,7 +870,7 @@ function lipProfile6(m){
              +dimple-shoulder*lowerRoll;
   const fade=(1-form4Ease((Math.abs(r)-9)/7))*(1-form4Ease((Math.abs(t-m.cy)-15)/5));
   if(colors){
-   const ao=.028*fold*bell(r/.43);
+   const ao=.028*fold*bell(normal/.43);
    colors[k*3]=colors[k*3+1]=colors[k*3+2]=1-edge*ao;
   }
   return edge*size*fade*delta;
@@ -5815,14 +5833,22 @@ function form4Apply(dest,s){
  for(let i=0;i<Math.min(nv*3,dest.length);i+=3){
   const x=Math.abs(dest[i]),y=dest[i+1],t=-dest[i+2];
   if(y> -72||t<92||t>144||x>m.a+10)continue;
-  const dist=t-m.line(x),h=m.span(x),w=form4Ease((m.a+10-x)/(m.a*.46+10))*form4Gate(t,92,105,129,144);
+  const gate=form4Gate(t,92,105,129,144);
+  if(!m.op){
+   // A single broad cushion. Do not imprint the fine cat arch or the
+   // clamped end of the seam a second time on this coarse surface.
+   const u=x/m.a;
+   const w=1-form4Ease((u-.16)/(.99-.20*m.purse));
+   if(!w)continue;
+   const d=(t-m.cy+.5*m.bend*u*u-.5)/6.8;
+   const volume=amount*(1.10+.18*amount)*Math.min(1,m.a/10);
+   dest[i+1]-=gate*w*volume*Math.exp(-d*d);
+   continue;
+  }
+  const dist=t-m.line(x),h=m.span(x),w=form4Ease((m.a+10-x)/(m.a*.46+10))*gate;
   const lo=(dist-h-3.4)/5.65,hi=(dist+h+3.3)/5.8;
-  // Relief with a gradual shoulder: keep the mouth aperture and seat in XZ.
-  const dy=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
-  // On a pursed mouth keep fullness in the middle, with a soft shoulder
-  // toward the cheeks. The open-mouth seat uses the original field.
-  const taper=m.purse ? 1-.74*m.purse*form4Ease((x/m.a-.14)/.92) : 1;
-  dest[i+1]-=dy*taper;
+  // Keep the open-mouth seat and aperture unchanged.
+  dest[i+1]-=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
  }
 }
 function signature4(s){return [s.face,s.contour,s.nose4,s.lip4[2]?s.lip4:0,s.lip4[2]?s.mouth.slice(0,5):0].join('|')}
@@ -5839,7 +5865,8 @@ function flow4(a,h,op,params){
  // Derive weights from the sliders, including between presets. Keep the
  // centreline identical for icons, camera, inner support and the lip seam.
  const bow=form4Ease(cat/65),curl=form4Ease(corner/60);
- const purse=form4Ease(-cat/50)*form4Ease(thickness/65);
+ // Thickness only offsets the surface. Keep the same arc through zero.
+ const purse=form4Ease(-cat/50);
  const peak=.76*amp*bow,tip=.76*amp*curl;
  const inset=.27*amp*purse;
  // Give the added upturn zero slope at u=1, where flow is held constant.
@@ -5966,13 +5993,20 @@ function lipProfile6(m){
   const f=Math.abs(x/A);
   if(f>=1.22||Math.abs(t-m.cy)>=20)return 0;
   const slope=(line(x+.1)-line(x-.1))*5;
-  const r=(t-line(x))/(Math.hypot(1,slope)*scale);
+  // Slope compensation belongs at the seam. Away from it a steep
+  // turning point would project vertical ridges onto the chin.
+  const v=(t-line(x))/scale;
+  const base=(t-m.cy+.55*m.bend*f*f)/scale;
+  // Widen the blend with the offset so r stays monotone in t even
+  // when the seam and the broad arc are several millimetres apart.
+  const offset=v-base;
+  const r=base+offset*bell(v/Math.hypot(3.1,1.25*offset));
   if(Math.abs(r)>=16)return 0;
   const centre=bell(f/.52),shoulder=bell(f/.97)*(1-form4Ease((f-.7)/.52));
   // A fine central arch with two softer lobes, a lifted smile with
   // tapered tips, or a shorter seam with more lower-lip volume.
   const corner=bell((f-.85)/.15);
-  const fold=(1-.28*f*f)*(1-form4Ease((f-.56-.10*smile+.12*purse)/.47))
+  const fold=(1-.28*f*f)*(1-form4Ease((f-.54-.07*smile+.10*purse)/.47))
              *(1-.12*bow*bell(f/.22)-.14*sweet*corner-.07*purse);
   const upper=-(.71+.025*smile)*bell((r+2.55)/6.35);
   const lower=(.34+.17*smile*centre)*bell((r-6.2)/4.6)
@@ -5980,7 +6014,9 @@ function lipProfile6(m){
              -(.05+.11*smile)*centre*bell((r-1.91)/1.64);
   // Keep broad volume and sharp seam independent. Broad volume falls
   // off sooner on the sides, while the seam finishes in a narrow point.
-  const soft=.5+.5*Math.tanh(r/3.4),sharp=.5+.5*Math.tanh(r/(.365-.13*f*f));
+  const soft=.5+.5*Math.tanh(r/3.4);
+  const normal=v/Math.hypot(1,slope);
+  const sharp=.5+.5*Math.tanh(normal/(.365-.055*f*f));
   const lobes=bow*bell((f*f-.14)/.155);
   const lowerRoll=(.075*lobes+.105*sweet*centre+.135*purse*bell(f/.43))*bell((r-2.25)/1.94);
   const dimple=.075*sweet*corner*bell((r-.26)/1.7)*(1-form4Ease((f-.9)/.32));
@@ -5988,7 +6024,7 @@ function lipProfile6(m){
              +dimple-shoulder*lowerRoll;
   const fade=(1-form4Ease((Math.abs(r)-9)/7))*(1-form4Ease((Math.abs(t-m.cy)-15)/5));
   if(colors){
-   const ao=.028*fold*bell(r/.43);
+   const ao=.028*fold*bell(normal/.43);
    colors[k*3]=colors[k*3+1]=colors[k*3+2]=1-edge*ao;
   }
   return edge*size*fade*delta;

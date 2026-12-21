@@ -57,13 +57,20 @@ function lipProfile6(m){
   const f=Math.abs(x/A);
   if(f>=1.22||Math.abs(t-m.cy)>=20)return 0;
   const slope=(line(x+.1)-line(x-.1))*5;
-  const r=(t-line(x))/(Math.hypot(1,slope)*scale);
+  // Slope compensation belongs at the seam. Away from it a steep
+  // turning point would project vertical ridges onto the chin.
+  const v=(t-line(x))/scale;
+  const base=(t-m.cy+.55*m.bend*f*f)/scale;
+  // Widen the blend with the offset so r stays monotone in t even
+  // when the seam and the broad arc are several millimetres apart.
+  const offset=v-base;
+  const r=base+offset*bell(v/Math.hypot(3.1,1.25*offset));
   if(Math.abs(r)>=16)return 0;
   const centre=bell(f/.52),shoulder=bell(f/.97)*(1-form4Ease((f-.7)/.52));
   // A fine central arch with two softer lobes, a lifted smile with
   // tapered tips, or a shorter seam with more lower-lip volume.
   const corner=bell((f-.85)/.15);
-  const fold=(1-.28*f*f)*(1-form4Ease((f-.56-.10*smile+.12*purse)/.47))
+  const fold=(1-.28*f*f)*(1-form4Ease((f-.54-.07*smile+.10*purse)/.47))
              *(1-.12*bow*bell(f/.22)-.14*sweet*corner-.07*purse);
   const upper=-(.71+.025*smile)*bell((r+2.55)/6.35);
   const lower=(.34+.17*smile*centre)*bell((r-6.2)/4.6)
@@ -71,7 +78,9 @@ function lipProfile6(m){
              -(.05+.11*smile)*centre*bell((r-1.91)/1.64);
   // Keep broad volume and sharp seam independent. Broad volume falls
   // off sooner on the sides, while the seam finishes in a narrow point.
-  const soft=.5+.5*Math.tanh(r/3.4),sharp=.5+.5*Math.tanh(r/(.365-.13*f*f));
+  const soft=.5+.5*Math.tanh(r/3.4);
+  const normal=v/Math.hypot(1,slope);
+  const sharp=.5+.5*Math.tanh(normal/(.365-.055*f*f));
   const lobes=bow*bell((f*f-.14)/.155);
   const lowerRoll=(.075*lobes+.105*sweet*centre+.135*purse*bell(f/.43))*bell((r-2.25)/1.94);
   const dimple=.075*sweet*corner*bell((r-.26)/1.7)*(1-form4Ease((f-.9)/.32));
@@ -79,7 +88,7 @@ function lipProfile6(m){
              +dimple-shoulder*lowerRoll;
   const fade=(1-form4Ease((Math.abs(r)-9)/7))*(1-form4Ease((Math.abs(t-m.cy)-15)/5));
   if(colors){
-   const ao=.028*fold*bell(r/.43);
+   const ao=.028*fold*bell(normal/.43);
    colors[k*3]=colors[k*3+1]=colors[k*3+2]=1-edge*ao;
   }
   return edge*size*fade*delta;

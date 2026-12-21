@@ -123,3 +123,46 @@ assert(cat(0)-cat(.4)>1 && cat(.8)>cat(0),'missing central cat arch');
 assert(sweet(0)===0 && sweet(.8)>2.8 && sweet(1)>4.3,'sweet corners too flat');
 assert(pout(.45)>pout(0)+.4 && pout(1)>-1.5 && pout(1)<-.8,'pursed arc lost');
 console.log('Fine presets: five seam sections each, expressive arcs and reopening OK');
+
+// Compare the mean forward position in a fixed central strip and at
+// each corner. Use the final surface, including both coarse and fine fields.
+function projection(p,m){
+  const sum=[0,0,0],count=[0,0,0];
+  for(let k=0;k<p.length;k+=3){
+    if(Math.abs(-p[k+2]-m.cy)>3.5)continue;
+    const x=p[k]/m.a,f=Math.abs(x);
+    const zone=f<.10?0:f>=.95&&f<1.06?(x<0?1:2):-1;
+    if(zone<0)continue;
+    sum[zone]-=p[k+1];
+    count[zone]++;
+  }
+  assert(count.every(n=>n>0));
+  return sum.map((v,i)=>v/count[i]);
+}
+const variants=[...mouthPresets.slice(0,2).map(([name,...m])=>[name,m,[0,0,0]]),
+                ...editor.lipExamples4];
+for(const [name,mouth,lip] of variants){
+  const s=empty();
+  s.mouth.splice(0,5,...mouth);
+  s.lip4=lip.slice();
+  const arc=()=>{const m=spec(s);return [0,.25,.55,.75,1].map(f=>m.line(f*m.a))};
+  const expected=arc();
+  const sample=h=>{
+    s.lip4[2]=h;
+    assert.deepEqual(arc(),expected,name+' thickness changed the expression');
+    return projection(preview(s),spec(s));
+  };
+  const zero=sample(0);
+  let previous=-Infinity,minus;
+  for(const h of [-100,-75,-50,-25,-1,0,1,25,50,75,100]){
+    const [centre,left,right]=sample(h).map((v,i)=>v-zero[i]);
+    assert(centre>previous,name+' centre reversed direction');
+    assert(Math.max(Math.abs(left),Math.abs(right))<.07,name+' corner moved too far');
+    if(Math.abs(h)===100)assert(Math.abs(centre)>.75,name+' insufficient thickness range');
+    if(h===1)assert(Math.abs(centre+minus)<.0005,name+' unequal steps around zero');
+    if(h===-1)minus=centre;
+    previous=centre;
+  }
+  assert.deepEqual(sample(0),zero,name+' stale volume on reset');
+}
+console.log('Five closed expressions at 11 thickness values: stable arc, centre and both corners OK');

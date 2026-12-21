@@ -48,14 +48,22 @@ function form4Apply(dest,s){
  for(let i=0;i<Math.min(nv*3,dest.length);i+=3){
   const x=Math.abs(dest[i]),y=dest[i+1],t=-dest[i+2];
   if(y> -72||t<92||t>144||x>m.a+10)continue;
-  const dist=t-m.line(x),h=m.span(x),w=form4Ease((m.a+10-x)/(m.a*.46+10))*form4Gate(t,92,105,129,144);
+  const gate=form4Gate(t,92,105,129,144);
+  if(!m.op){
+   // A single broad cushion. Do not imprint the fine cat arch or the
+   // clamped end of the seam a second time on this coarse surface.
+   const u=x/m.a;
+   const w=1-form4Ease((u-.16)/(.99-.20*m.purse));
+   if(!w)continue;
+   const d=(t-m.cy+.5*m.bend*u*u-.5)/6.8;
+   const volume=amount*(1.10+.18*amount)*Math.min(1,m.a/10);
+   dest[i+1]-=gate*w*volume*Math.exp(-d*d);
+   continue;
+  }
+  const dist=t-m.line(x),h=m.span(x),w=form4Ease((m.a+10-x)/(m.a*.46+10))*gate;
   const lo=(dist-h-3.4)/5.65,hi=(dist+h+3.3)/5.8;
-  // Relief with a gradual shoulder: keep the mouth aperture and seat in XZ.
-  const dy=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
-  // On a pursed mouth keep fullness in the middle, with a soft shoulder
-  // toward the cheeks. The open-mouth seat uses the original field.
-  const taper=m.purse ? 1-.74*m.purse*form4Ease((x/m.a-.14)/.92) : 1;
-  dest[i+1]-=dy*taper;
+  // Keep the open-mouth seat and aperture unchanged.
+  dest[i+1]-=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
  }
 }
 function signature4(s){return [s.face,s.contour,s.nose4,s.lip4[2]?s.lip4:0,s.lip4[2]?s.mouth.slice(0,5):0].join('|')}
@@ -72,7 +80,8 @@ function flow4(a,h,op,params){
  // Derive weights from the sliders, including between presets. Keep the
  // centreline identical for icons, camera, inner support and the lip seam.
  const bow=form4Ease(cat/65),curl=form4Ease(corner/60);
- const purse=form4Ease(-cat/50)*form4Ease(thickness/65);
+ // Thickness only offsets the surface. Keep the same arc through zero.
+ const purse=form4Ease(-cat/50);
  const peak=.76*amp*bow,tip=.76*amp*curl;
  const inset=.27*amp*purse;
  // Give the added upturn zero slope at u=1, where flow is held constant.
