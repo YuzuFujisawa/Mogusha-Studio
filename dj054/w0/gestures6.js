@@ -4,11 +4,24 @@ function pair6(){
  const [a,b]=fingers.values();
  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
 }
-function rebase6(){
- // Both contacts share a single camera snapshot. Accumulating clamped
- // deltas separately made a two-finger pan change zoom at either limit.
- pinch6=fingers.size===2?{...pair6(),zoom,pan,center,units:2*cam.top*zoom/Math.max(1,vp.clientHeight)}:null;
+function viewPoint6(x,y){
+ const rect=cv.getBoundingClientRect();
+ const units=(cam.userData.fullHeight6||2*cam.top*zoom)/Math.max(1,rect.height);
+ return {zoom,pan,center,units,x,y,cx:rect.left+rect.width/2,cy:rect.top+rect.height/2};
 }
+function zoomTo6(start,x,y,scale){
+ // A fixed point under the original pinch centre must project to the new
+ // centre, even if clamping or coalesced events skip the intermediate pose.
+ zoom=clamp(scale,.6,5);
+ const du=start.units/start.zoom,dv=start.units/zoom;
+ pan=clamp(start.pan+(start.x-start.cx)*du-(x-start.cx)*dv,-120,120);
+ center=clamp(start.center-(start.y-start.cy)*du+(y-start.cy)*dv,-165,165);
+}
+function rebase6(){
+ if(fingers.size!==2){pinch6=null;return}
+ const {x,y,span}=pair6();pinch6={...viewPoint6(x,y),span};
+}
+function releasePreview6(){fingers.clear();pinch6=null}
 cv.onpointerdown=e=>{
  try{cv.setPointerCapture(e.pointerId)}catch{}
  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -23,10 +36,7 @@ cv.onpointermove=e=>{
   yaw-=dx*.01;pitch=clamp(pitch+dy*.01,-1.53,1.53);
  }else if(pinch6){
   const start=pinch6,now=pair6();
-  zoom=clamp(start.zoom*now.span/start.span,.6,5);
-  const units=start.units/zoom;
-  pan=clamp(start.pan-(now.x-start.x)*units,-120,120);
-  center=clamp(start.center+(now.y-start.y)*units,-165,165);
+  zoomTo6(start,now.x,now.y,start.zoom*now.span/start.span);
  }else return;
  selectRow('views',split?4:-1);request();
 };

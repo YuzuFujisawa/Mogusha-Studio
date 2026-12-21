@@ -86,7 +86,19 @@ cut('const fingers=new Map();','cv.onwheel=e=>',read('w0/gestures6.js'))
 # Follow the current mouth's height and facial depth in close-up only.
 change('let focusLips5=false;', 'let focusLips5=false;\n'+read('w0/camera6.js'))
 cut(' const eyeY5=focusLips5', 'syncOral(s,gap);paperUpdate(s);', ' aimPreview6(s);')
-change('group===3?-115:-53', 'group===3?0:-53')
+change('center=i===3?(group===3?-115:-53):0;', 'center=0;baseHeight6=i===3&&group!==3?-53:0;focusNose6=i===3&&group===2&&faceBank4===2;')
+change('zoom=1.66;center=-50','zoom=1.66;baseHeight6=-50')
+change('if(i===3&&group===2&&faceBank4===2){center=-74;zoom=2.12;yaw=.90;pan=-116}', 'if(focusNose6){baseHeight6=0;zoom=2.12;yaw=.90}')
+change('function view(i){focusLips5=', 'function view(i){releasePreview6();focusLips5=')
+change('function setSample(k){sampleView=k;', 'function setSample(k){releasePreview6();baseHeight6=0;focusNose6=false;sampleView=k;')
+change('if(i!==3&&focusLips5){focusLips5=false;view(0)}','if((i!==3&&focusLips5)||(i!==2&&focusNose6))view(0);')
+change('faceBank4=j;tab(2)', 'if(focusNose6&&j!==2)view(0);faceBank4=j;tab(2)')
+change('cam.position.set(pan+900*Math.sin(yaw)*Math.cos(pitch),d-900*Math.cos(yaw)*Math.cos(pitch),-m.cy+center+900*Math.sin(pitch));cam.lookAt(pan,d,-m.cy+center)', 'placeCamera6(d,-m.cy)')
+change('fingers.clear();if(drag)', 'releasePreview6();if(drag)')
+change('cv.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0017),.6,5);request()};', '''cv.onwheel=e=>{e.preventDefault();if(fingers.size)return;
+ const x=e.clientX,y=e.clientY;
+ zoomTo6(viewPoint6(x,y),x,y,zoom*Math.exp(-e.deltaY*.0017));request()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePreview6()});''')
 # Live range edits share the preview frame. Keep snapping the mouth input
 # immediately so a release between frames still uses the legal opening.
 change('function refresh(){let o=shape(state),b=o.box;',

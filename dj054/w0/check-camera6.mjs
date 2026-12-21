@@ -17,7 +17,7 @@ const source=[
   section('const lipExamples4=','const groupFace4='),
   `let yaw=0,pitch=0,zoom=1,center=0,pan=0,group=3,compare=false,sampleView=0,
     eyeMode=0,faceBank4=0;
-   const selectRow=()=>{},request=()=>{};`,
+   const selectRow=()=>{},request=()=>{},releasePreview6=()=>{};`,
   section('let focusLips5=false;', "Array.from($('views').children)"),
   `function project(s,w,h,a,b){
     yaw=a;pitch=b;const gap=split?39:0;`,

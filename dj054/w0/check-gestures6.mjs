@@ -6,12 +6,13 @@ const app = block(read('../Mogusha.html'), 'studio-app');
 const handlers = span(app, 'const fingers=new Map()', "$('compare').onpointerdown");
 const setup = new Function('cv', 'cam', 'vp', 'zoom', `
   let yaw=0, pitch=0, pan=0, center=-115, split=false;
+  const document={hidden:false,addEventListener(type,fn){if(type==='visibilitychange')cv.hide=()=>{document.hidden=true;fn()}}};
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), request=()=>{}, selectRow=()=>{};
   ${handlers}
   return ()=>({zoom,pan,center,yaw,pitch});
 `);
 function preview(zoom, redraw) {
-  const cv = {setPointerCapture(){}}, cam = {top:200/zoom};
+  const cv = {setPointerCapture(){},getBoundingClientRect:()=>({left:10,top:0,width:360,height:400})}, cam = {top:200/zoom,userData:{fullHeight6:400}};
   const state = setup(cv,cam,{clientHeight:400},zoom);
   function send(type,pointerId,clientX,clientY) {
     cv['on'+type]({pointerId,clientX,clientY});
