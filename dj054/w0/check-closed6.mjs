@@ -1,6 +1,7 @@
 // Run with Node 24: quick shell, coupon and preview checks by default.
 // --print also runs the real W0 worker on each closed preset and a legacy draft, in memory.
 // --regions with --print lists wall warnings by shell region and the lowest sample XYZ.
+// --fit with --print reports the selected head rings and position comparison as JSON.
 // --rear-fdm with --print uses the 2 mm rear shell only.
 // --neck-audit-dir=... saves default-case STL and wall samples to a new/empty external directory.
 // --limits adds two combinations of width, height, bend and thickness limits.
@@ -92,13 +93,13 @@ function fabricate(state,master){
     }):null,
     local:front.wall.perioral4,self:front.selfIntersection,assembly:r.assembly.pairs,
     below:[front.wall.belowTarget,r.parts.back.result.wall.belowTarget],
-    clearance:r.fit.worst?.distance,extra:m.out.chin?.closed6?.peak});
+    fitReport:d.fitReport?r.fit:null,clearance:r.fit.worst?.distance,extra:m.out.chin?.closed6?.peak});
  };
  const capture=d.audit?'const savedTool6=portTool;globalThis.tools6={};portTool=(...args)=>{const g=savedTool6(...args);globalThis.tools6[args[1]]={v:Array.from(g.v),f:Array.from(g.f)};return g};':'';
  vm.runInThisContext(d.js+'\\n;'+capture+'input6.options=fixture("100").opt;input6.options.rearFdm=d.fdm;job105({data:input6});',{
   filename:'Mogusha-worker.js',importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
  });`;
- const worker=new Worker(script,{eval:true,workerData:{
+ const worker=new Worker(script,{eval:true,workerData:{fitReport:process.argv.includes('--fit'),
   regions,fdm,audit:!!auditDir,url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
   input:{s:state,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}
  }});
@@ -175,6 +176,7 @@ for(const [id,mouth,lips] of cases){
    assert.deepEqual(r.targets,[3,fdm?2:3]);
    assert.equal(r.rear.backTargetMm,fdm?2:3);
    assert.equal(r.rear.id.endsWith('-back-FDM2'),fdm);
+   if(r.fitReport)console.log(id,'fit',JSON.stringify(r.fitReport));
    if(regions)r.walls.forEach((wall,i)=>reportRegions(id,i?'back':'front',wall));
    assert(!r.blocked&&r.self.complete&&!r.self.potentialPairs);
    assert(r.assembly.every(p=>p.ok&&p.empty));
