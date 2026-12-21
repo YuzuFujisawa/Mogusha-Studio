@@ -85,3 +85,41 @@ for(const mouth of [[0,0,0,0,0,12,30],[15,0,68,0,20,17,35],[34,0,46,0,66,12,30]]
 }
 console.log('Closed relief, legacy arrays and switch order OK. Central relief in mm:',
             a.height.toFixed(3),b.height.toFixed(3));
+
+// The three fine presets are continuous combinations of existing sliders.
+// Check the seam on the dense surface as well as the curve used by the UI.
+const expressions=editor.lipExamples4.map(([name,mouth,lip4])=>{
+  const s=empty();
+  s.mouth.splice(0,5,...mouth);
+  s.lip4=lip4.slice();
+  const m=spec(s),up=f=>m.cy-m.line(f*m.a);
+  const {p}=checkClosed(s);
+  for(const f of [-.65,-.35,0,.35,.65]){
+    let slope=-Infinity,offset=Infinity;
+    for(let j=1;j<R;j++){
+      const row=j*C;
+      // Find the closest vertex of this row at the requested mouth width.
+      let i=0;
+      while(i<C-1 && p[3*(row+i)]<f*m.a)i++;
+      if(i && Math.abs(p[3*(row+i-1)]-f*m.a)<Math.abs(p[3*(row+i)]-f*m.a))i--;
+      const k=3*(row+i),prev=k-3*C;
+      const depth=n=>p[n+1]-skin.points[n+1];
+      const rate=(depth(k)-depth(prev))/(p[prev+2]-p[k+2]);
+      if(rate>slope){
+        slope=rate;
+        offset=-(p[prev+2]+p[k+2])/2-m.line((p[prev]+p[k])/2);
+      }
+    }
+    assert(slope>.25 && Math.abs(offset)<.38,name+' crease detached from centreline');
+  }
+  const open=structuredClone(s);
+  open.mouth[1]=32;
+  preview(open);
+  assert.deepEqual(preview(s),p,name+' changed after reopening');
+  return up;
+});
+const [cat,sweet,pout]=expressions;
+assert(cat(0)-cat(.4)>1 && cat(.8)>cat(0),'missing central cat arch');
+assert(sweet(0)===0 && sweet(.8)>2.8 && sweet(1)>4.3,'sweet corners too flat');
+assert(pout(.45)>pout(0)+.4 && pout(1)>-1.5 && pout(1)<-.8,'pursed arc lost');
+console.log('Fine presets: five seam sections each, expressive arcs and reopening OK');

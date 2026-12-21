@@ -52,7 +52,10 @@ function form4Apply(dest,s){
   const lo=(dist-h-3.4)/5.65,hi=(dist+h+3.3)/5.8;
   // Relief with a gradual shoulder: keep the mouth aperture and seat in XZ.
   const dy=w*(amount>0?1.42:.83)*amount*(.80*Math.exp(-hi*hi)+Math.exp(-lo*lo));
-  dest[i+1]-=dy;
+  // On a pursed mouth keep fullness in the middle, with a soft shoulder
+  // toward the cheeks. The open-mouth seat uses the original field.
+  const taper=m.purse ? 1-.74*m.purse*form4Ease((x/m.a-.14)/.92) : 1;
+  dest[i+1]-=dy*taper;
  }
 }
 function signature4(s){return [s.face,s.contour,s.nose4,s.lip4[2]?s.lip4:0,s.lip4[2]?s.mouth.slice(0,5):0].join('|')}
@@ -60,8 +63,25 @@ function flow4(a,h,op,params){
  const [cat,corner,thickness]=params||[0,0,0];
  const amp=Math.min(1,a/16)*(op?Math.min(.65,.22+h*.055):1);
  const wave=cat*.026*amp,tail=corner*.021*amp;
- // A single smooth vertical warp of X. The edge, floor, tongue and jaw
- // reference the same deflection, including beyond the two lip corners.
- const flow=x=>{const u=Math.min(1,Math.abs(x)/a),p=u*u;return wave*6.75*p*(1-p)*(1-p)-tail*form4Ease((u-.49)/.51)};
- return {flow,up:Math.max(0,tail)+Math.max(0,-wave),lift:wave*.55,thickness};
+ // Open rings, wall and tooth root retain their common warp.
+ const waveAt=p=>wave*6.75*p*(1-p)*(1-p);
+ if(op){
+  const flow=x=>{const u=Math.min(1,Math.abs(x)/a);return waveAt(u*u)-tail*form4Ease((u-.49)/.51)};
+  return {flow,up:Math.max(0,tail)+Math.max(0,-wave),lift:wave*.55,thickness};
+ }
+ // Derive weights from the sliders, including between presets. Keep the
+ // centreline identical for icons, camera, inner support and the lip seam.
+ const bow=form4Ease(cat/65),curl=form4Ease(corner/60);
+ const purse=form4Ease(-cat/50)*form4Ease(thickness/65);
+ const peak=.76*amp*bow,tip=.76*amp*curl;
+ const inset=.27*amp*purse;
+ // Give the added upturn zero slope at u=1, where flow is held constant.
+ const flow=x=>{
+  const u=Math.min(1,Math.abs(x)/a),p=u*u;
+  const turn=form4Ease((u-.49+.19*curl)/(.51+.19*curl));
+  const middle=peak ? -peak*Math.exp(-p/.045) : inset ? inset*Math.exp(-p/.048) : 0;
+  return waveAt(p)*(1-.28*purse)-tail*turn*(1-.72*purse)
+         +middle-tip*p*p*p*(4-3*p);
+ };
+ return {flow,up:Math.max(0,tail)+Math.max(0,-wave)+peak+tip,bow,curl,purse,thickness};
 }

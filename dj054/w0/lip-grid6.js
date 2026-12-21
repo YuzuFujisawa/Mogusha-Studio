@@ -50,8 +50,8 @@ function lipTriangles6(W,H,U,V){
 function lipProfile6(m){
  const A=m.a,h=m.thickness*.01,smile=form4Ease(m.bend/3.4);
  const bell=x=>Math.exp(-x*x);
- const gain=clamp(A/10,.65,1),bow=clamp(m.lift/1.43,0,1);
- const line=x=>m.cy-m.bend*(x/A)**2+m.flow(x)-.64*gain*bow*bell(x/(.225*A));
+ const gain=clamp(A/10,.65,1),{bow,purse}=m,sweet=m.curl*smile;
+ const line=x=>m.cy-m.bend*(x/A)**2+m.flow(x);
  const size=gain*(1+.24*h),scale=(1+.14*h)*Math.sqrt(gain);
  return (x,t,edge=1,colors=null,k=0)=>{
   const f=Math.abs(x/A);
@@ -60,7 +60,11 @@ function lipProfile6(m){
   const r=(t-line(x))/(Math.hypot(1,slope)*scale);
   if(Math.abs(r)>=16)return 0;
   const centre=bell(f/.52),shoulder=bell(f/.97)*(1-form4Ease((f-.7)/.52));
-  const fold=(1-.28*f*f)*(1-form4Ease((f-.56-.10*smile)/.47));
+  // A fine central arch with two softer lobes, a lifted smile with
+  // tapered tips, or a shorter seam with more lower-lip volume.
+  const corner=bell((f-.85)/.15);
+  const fold=(1-.28*f*f)*(1-form4Ease((f-.56-.10*smile+.12*purse)/.47))
+             *(1-.12*bow*bell(f/.22)-.14*sweet*corner-.07*purse);
   const upper=-(.71+.025*smile)*bell((r+2.55)/6.35);
   const lower=(.34+.17*smile*centre)*bell((r-6.2)/4.6)
              +(.105+.095*smile)*bell((r-.52)/1.04)
@@ -68,7 +72,11 @@ function lipProfile6(m){
   // Keep broad volume and sharp seam independent. Broad volume falls
   // off sooner on the sides, while the seam finishes in a narrow point.
   const soft=.5+.5*Math.tanh(r/3.4),sharp=.5+.5*Math.tanh(r/(.365-.13*f*f));
-  const delta=shoulder*(upper+(lower-upper)*soft)+fold*(lower-upper)*(sharp-soft);
+  const lobes=bow*bell((f*f-.14)/.155);
+  const lowerRoll=(.075*lobes+.105*sweet*centre+.135*purse*bell(f/.43))*bell((r-2.25)/1.94);
+  const dimple=.075*sweet*corner*bell((r-.26)/1.7)*(1-form4Ease((f-.9)/.32));
+  const delta=shoulder*(upper+(lower-upper)*soft)+fold*(lower-upper)*(sharp-soft)
+             +dimple-shoulder*lowerRoll;
   const fade=(1-form4Ease((Math.abs(r)-9)/7))*(1-form4Ease((Math.abs(t-m.cy)-15)/5));
   if(colors){
    const ao=.028*fold*bell(r/.43);
