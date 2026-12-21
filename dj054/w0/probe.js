@@ -6,6 +6,37 @@
   const flat=[34,96,46,0,66,16,30],shape=[16,32,-46,-92];
   switch(id){
    case '100':break;
+   case 'cat5':s.mouth=[39,0,98,0,0,12,30];s.lip4=[57,-44,0];break;
+   case 'slight5':s.mouth=[-13,27,13,0,-8,12,30];break;
+   case 'grin5':s.mouth=[35,66,78,0,-20,12,30];s.oral=4;break;
+   case 'laugh5':s.mouth=[34,96,46,0,66,12,30];s.oral=4;break;
+   case 'kitten':s.mouth=[-6,0,30,0,0,12,30];s.lip4=[88,28,12];break;
+   case 'kitopen':s.mouth=[-6,32,30,0,0,12,30];s.lip4=[88,28,12];s.oral=1;break;
+   case 'joy4':s.mouth=[21,0,65,0,4,12,30];s.lip4=[0,44,18];break;
+   case 'flat4':s.mouth=flat;s.lip4=[72,50,80];s.oral=4;s.index=4;s.nose4=[20,34,50];break;
+   case 'fang4':s.mouth=flat;s.lip4=[-70,-45,-56];s.oral=3;s.contour=[8,83,-20,20];break;
+   case 'warm4':s.contour=[35,83,52,40];s.nose4=[-40,-32,57];s.lip4=[88,28,12];s.mouth=[-6,0,30,0,0,12,30];s.index=3;break;
+   case 'cool4':s.contour=[-55,-52,-65,-35];s.nose4=[62,42,-28];s.lip4=[0,44,18];s.mouth=[21,0,65,0,4,12,30];s.index=3;break;
+   case 'thin4':s.face=[-100,-51,0,0];s.index=3;s.mouth=[-13,27,13,0,-8,12,30];s.contour=[-35,56,-29,18];s.nose4=[-15,8,20];s.lip4=[30,-50,42];break;
+   case 'allPlus4':s.contour.fill(100);s.nose4.fill(100);s.lip4.fill(100);break;
+   case 'allMinus4':s.contour.fill(-100);s.nose4.fill(-100);s.lip4.fill(-100);break;
+   case 'plus4':s.face.fill(100);s.contour.fill(100);s.nose4.fill(100);s.lip4.fill(100);break;
+   case 'minus4':s.face.fill(-100);s.contour.fill(-100);s.nose4.fill(-100);s.lip4.fill(-100);s.index=5;break;
+   case 'open4':s.contour.fill(-100);s.nose4=[100,-100,100];s.mouth=[-13,27,13,0,-8,12,30];s.lip4=[100,100,100];break;
+   case 'opposed4':s.face=[100,-100,0,100];s.contour=[-100,100,-100,100];s.nose4=[-100,100,-100];s.lip4=[100,-100,-100];break;
+   case 'high4':s.nose4=[100,100,-100];break;
+   case 'low4':s.nose4=[-100,-100,100];break;
+   case 'tip4':s.nose4=[0,100,0];break;
+   case 'small4':s.nose4=[0,-100,0];break;
+   case 'tilt4':s.nose4=[0,0,100];break;
+   case 'bridge4':s.nose4=[100,0,0];break;
+   case 'pout4':s.mouth=[-23,0,-25,10,0,12,30];s.lip4=[-40,-31,70];break;
+   case 'cross4':s.mouth=[-61,64,41,0,62,15,30];s.lip4=[-60,33,60];s.nose4=[28,-20,55];s.oral=2;break;
+   case 'p50':s.port[0]=50;break;
+   case 'p80':s.port[0]=80;break;
+   case 'p80slim':s.port[0]=80;s.face.fill(-100);s.index=5;break;
+   case 'cheek51':s.face=[-100,-51,0,0];s.index=3;s.mouth=[-13,27,13,0,-8,12,30];break;
+   case 'cheek51closed':s.face=[-100,-51,0,0];s.index=3;break;
    case '101':s.face.fill(100);break;
    case '106':s.face.fill(-100);s.index=5;break;
    case '103':s.index=3;s.mouth=flat;s.oral=2;break;
@@ -102,7 +133,13 @@
   const send=postMessage.bind(self);
   try{
    const {state,opt}=fixture(String(id)),start=Date.now();Object.assign(opt,{rearW0:!paired,rimLab:rim!==false});
-   const delta=motion(state);
+   const master=base.slice();
+   for(let i=0;i<4;i++)if(state.face[i]){
+    const scale=state.face[i]*.00001,keys=faceKeys();
+    for(let j=0;j<master.length;j++)master[j]+=keys[i*L+j]*scale;
+   }
+   form4Apply(master,state);
+   const delta={vertices:master.length/3,contour:state.contour,nose:state.nose4,lip:state.lip4,mouth:state.mouth};delete opt.rearW0;
    self.postMessage=m=>{
     if(!m.out){send(m);return}
     const {out,result:r}=m,parts={};
@@ -110,9 +147,9 @@
      const p=val.result;
      parts[k]={tri:p.triangles,vol:p.signedVolume,sha256:hash(binary(out[k])),low:p.wall.belowTarget,accepted:p.wall.accepted,self:p.selfIntersection.potentialPairs,complete:p.selfIntersection.complete,edges:p.edges.boundary+p.edges.nonManifold,zero:p.faces.zeroArea,components:p.components.count};
     }
-    send({done:true,id,eye:state.index+1,face:state.face,ms:Date.now()-start,mode:out.ashe.rearW0?.id||'paired',parts,delta,...measure(out),blocked:r.blocked,warning:r.warning,assembly:r.assembly.pairs,fit:r.fit.worst?.distance,rods:r.hardwareFit?.stacks.map(x=>x.minimum),couponCount:out.coupons?Object.keys(fflate.unzipSync(out.coupons)).filter(n=>n.endsWith('.stl')).length:0,support:out.ashe.supportedSmile,coupons:!!out.coupons,couponError:out.couponError});
+    send({done:true,id,probe4:{measured:r.parts.front.result.wall.perioral4,nose:out.nose?.after,arch:out.archSteps,socket:out.socketWeld,slots:r.audit4.slots.length,minMargin:r.audit4.margin,bores:r.audit4.bores.length,stock:r.audit4.minWall,watched:r.audit4.sight.eyes.map(e=>[e.passed,e.rays]),sample:out.brow4},brow:out.viewport.style,browPoints:out.qaLoops.port.length,portGap:out.viewport.projectedGap,vents:out.ashe.portCenters.length,ventSteps:out.ashe.ventArcSteps,eye:state.index+1,face:state.face,ms:Date.now()-start,mode:out.ashe.rearW0?.id||'paired',parts,delta,...measure(out),blocked:r.blocked,warning:r.warning,assembly:r.assembly.pairs,fit:r.fit.worst?.distance,rods:r.hardwareFit?.stacks.map(x=>x.minimum),couponCount:out.coupons?Object.keys(fflate.unzipSync(out.coupons)).filter(n=>n.endsWith('.stl')).length:0,support:out.ashe.supportedSmile,coupons:!!out.coupons,couponError:out.couponError});
    };
-   await job105({data:{s:state,options:opt,wasm,fit:{width:null,length:null,dy:0,lining:null}}});
+   await job105({data:{s:state,master,options:opt,wasm,fit:{width:null,length:null,dy:0,lining:null}}});
   }catch(e){send({error:e.message||String(e)})}
  }
  function source(get){

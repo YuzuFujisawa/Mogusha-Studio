@@ -1,0 +1,989 @@
+[
+ {
+  "id": 100,
+  "done": true,
+  "probe4": {
+   "measured": {
+    "examined": 27574,
+    "accepted": 25745,
+    "minimum": 3.047910936780003,
+    "location": [
+     6.111258665720622,
+     -111.58590189615886,
+     -97.93601481119792
+    ],
+    "below": 0,
+    "paired": 0,
+    "returnMinimum": null,
+    "cutoff": 0.95,
+    "method": "front |x|<=48, y<=-68, z=-146..-56; every valid triangle centroid; skip shared vertices; normal chord. Not global minimum."
+   },
+   "nose": {
+    "min": 3.0447503544421655,
+    "below": 0
+   },
+   "arch": null,
+   "socket": null,
+   "slots": 6,
+   "minMargin": 0.19999726667551643,
+   "bores": 8,
+   "stock": 3.2487044164911114,
+   "watched": [
+    [
+     474,
+     514
+    ],
+    [
+     474,
+     514
+    ]
+   ],
+   "sample": {
+    "genus": 2,
+    "dimensions": [
+     95.19144439697266,
+     19.457107543945312,
+     16.182659149169922
+    ],
+    "checks": {
+     "vertexWelding": "exact",
+     "closedOrientedEdges": true,
+     "selfIntersection": "not-tested",
+     "vertexManifold": "not-tested",
+     "minimumWall": "not-tested",
+     "assembly": "not-tested",
+     "wearClearance": "not-tested"
+    },
+    "verticesProjectedDeviation": 1.940924825939343e-06,
+    "purpose": "aperture coupon, not wearable",
+    "trim": 0
+   }
+  },
+  "brow": "AS1",
+  "browPoints": 72,
+  "portGap": 15.960679814356451,
+  "vents": 58,
+  "ventSteps": 9,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 8622,
+  "mode": "Ashe-3018-W0-P5-AS1-R12",
+  "parts": {
+   "front": {
+    "tri": 174594,
+    "vol": 347805.4595601195,
+    "sha256": "b1e6ca1a50cc1a31cf403c66c77e137543f38a45a9711fe91aeffeec45afd380",
+    "low": 60,
+    "accepted": 7725,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135710,
+    "vol": 406528.9335350304,
+    "sha256": "5e75c0d770fad456b22f153c44c6e90be55ab1ae5b77b198c35eba4e80be2c3b",
+    "low": 33,
+    "accepted": 7600,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "vertices": 77540,
+   "contour": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "nose": [
+    0,
+    0,
+    0
+   ],
+   "lip": [
+    0,
+    0,
+    0
+   ],
+   "mouth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    30
+   ]
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "4cb8ff62a4ee408f18f89dd173d28f8102032c9b95872829c7f5ed05714b0ad7",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "d8e87cd95727a1024ef2b389b8162ff8d574f90e91eb3a8d9e30d7ad5a522827",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 11,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "cat5",
+  "done": true,
+  "probe4": {
+   "measured": {
+    "examined": 27174,
+    "accepted": 25352,
+    "minimum": 3.047910936780003,
+    "location": [
+     6.111258665720622,
+     -111.58590189615886,
+     -97.93601481119792
+    ],
+    "below": 0,
+    "paired": 0,
+    "returnMinimum": null,
+    "cutoff": 0.95,
+    "method": "front |x|<=48, y<=-68, z=-146..-56; every valid triangle centroid; skip shared vertices; normal chord. Not global minimum."
+   },
+   "nose": {
+    "min": 3.0447503544421655,
+    "below": 0
+   },
+   "arch": null,
+   "socket": null,
+   "slots": 6,
+   "minMargin": 0.19999726667551643,
+   "bores": 8,
+   "stock": 3.2487044164911114,
+   "watched": [
+    [
+     474,
+     514
+    ],
+    [
+     474,
+     514
+    ]
+   ],
+   "sample": {
+    "genus": 2,
+    "dimensions": [
+     95.19144439697266,
+     19.457107543945312,
+     16.182659149169922
+    ],
+    "checks": {
+     "vertexWelding": "exact",
+     "closedOrientedEdges": true,
+     "selfIntersection": "not-tested",
+     "vertexManifold": "not-tested",
+     "minimumWall": "not-tested",
+     "assembly": "not-tested",
+     "wearClearance": "not-tested"
+    },
+    "verticesProjectedDeviation": 1.940924825939343e-06,
+    "purpose": "aperture coupon, not wearable",
+    "trim": 0
+   }
+  },
+  "brow": "AS1",
+  "browPoints": 72,
+  "portGap": 15.960679814356451,
+  "vents": 58,
+  "ventSteps": 9,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 8956,
+  "mode": "Ashe-3018-W0-P5-AS1-R12",
+  "parts": {
+   "front": {
+    "tri": 174194,
+    "vol": 347831.3638956312,
+    "sha256": "e2e3ddf4aa9f85c2b919abb45724b617e227c5b4170cd00d56161537b492e5fd",
+    "low": 59,
+    "accepted": 7726,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135710,
+    "vol": 406528.9335350304,
+    "sha256": "5e75c0d770fad456b22f153c44c6e90be55ab1ae5b77b198c35eba4e80be2c3b",
+    "low": 33,
+    "accepted": 7600,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "vertices": 77540,
+   "contour": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "nose": [
+    0,
+    0,
+    0
+   ],
+   "lip": [
+    57,
+    -44,
+    0
+   ],
+   "mouth": [
+    39,
+    0,
+    98,
+    0,
+    0,
+    12,
+    30
+   ]
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "4cb8ff62a4ee408f18f89dd173d28f8102032c9b95872829c7f5ed05714b0ad7",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "d8e87cd95727a1024ef2b389b8162ff8d574f90e91eb3a8d9e30d7ad5a522827",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 11,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "slight5",
+  "done": true,
+  "probe4": {
+   "measured": {
+    "examined": 38036,
+    "accepted": 31382,
+    "minimum": 3.047989725710997,
+    "location": [
+     6.111262480417888,
+     -111.58603159586589,
+     -97.93606313069661
+    ],
+    "below": 0,
+    "paired": 0,
+    "returnMinimum": null,
+    "cutoff": 0.95,
+    "method": "front |x|<=48, y<=-68, z=-146..-56; every valid triangle centroid; skip shared vertices; normal chord. Not global minimum."
+   },
+   "nose": {
+    "min": 3.0447503544421655,
+    "below": 0
+   },
+   "arch": null,
+   "socket": {
+    "shift": 1.5786203023498047e-06,
+    "steps": 1
+   },
+   "slots": 6,
+   "minMargin": 0.19999726667551643,
+   "bores": 8,
+   "stock": 3.2487044164911114,
+   "watched": [
+    [
+     474,
+     514
+    ],
+    [
+     474,
+     514
+    ]
+   ],
+   "sample": {
+    "genus": 2,
+    "dimensions": [
+     95.19144439697266,
+     19.457107543945312,
+     16.182659149169922
+    ],
+    "checks": {
+     "vertexWelding": "exact",
+     "closedOrientedEdges": true,
+     "selfIntersection": "not-tested",
+     "vertexManifold": "not-tested",
+     "minimumWall": "not-tested",
+     "assembly": "not-tested",
+     "wearClearance": "not-tested"
+    },
+    "verticesProjectedDeviation": 1.940924825939343e-06,
+    "purpose": "aperture coupon, not wearable",
+    "trim": 0
+   }
+  },
+  "brow": "AS1",
+  "browPoints": 72,
+  "portGap": 15.960679814356451,
+  "vents": 58,
+  "ventSteps": 9,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 12572,
+  "mode": "Ashe-3018-W0-P5-AS1-R12",
+  "parts": {
+   "front": {
+    "tri": 185056,
+    "vol": 349404.3182578602,
+    "sha256": "7e8a93d42a51c04496aa6e28c25b90ef00eb2601d502d5041a9fc3c4e99d7638",
+    "low": 48,
+    "accepted": 7706,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135710,
+    "vol": 406528.9335350304,
+    "sha256": "5e75c0d770fad456b22f153c44c6e90be55ab1ae5b77b198c35eba4e80be2c3b",
+    "low": 33,
+    "accepted": 7600,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 59136,
+    "vol": 2661.356393655505,
+    "sha256": "00eb66f8965fa5a36ddcefc3b36b284e15ab1dedef24eb697b1a659edbff91a1",
+    "low": 3004,
+    "accepted": 6910,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "vertices": 77540,
+   "contour": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "nose": [
+    0,
+    0,
+    0
+   ],
+   "lip": [
+    0,
+    0,
+    0
+   ],
+   "mouth": [
+    -13,
+    27,
+    13,
+    0,
+    -8,
+    12,
+    30
+   ]
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "4cb8ff62a4ee408f18f89dd173d28f8102032c9b95872829c7f5ed05714b0ad7",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "d8e87cd95727a1024ef2b389b8162ff8d574f90e91eb3a8d9e30d7ad5a522827",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 11,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "grin5",
+  "done": true,
+  "probe4": {
+   "measured": {
+    "examined": 35992,
+    "accepted": 29228,
+    "minimum": 3.006873171911081,
+    "location": [
+     -12.223145802815756,
+     -101.11306254069011,
+     -109.90645853678386
+    ],
+    "below": 0,
+    "paired": 0,
+    "returnMinimum": null,
+    "cutoff": 0.95,
+    "method": "front |x|<=48, y<=-68, z=-146..-56; every valid triangle centroid; skip shared vertices; normal chord. Not global minimum."
+   },
+   "nose": {
+    "min": 3.0449978068543224,
+    "below": 0
+   },
+   "arch": {
+    "steps": 224,
+    "extra": 0
+   },
+   "socket": {
+    "steps": 2,
+    "shift": 1.000966339190827e-06,
+    "retry5": 10
+   },
+   "slots": 6,
+   "minMargin": 0.19999726667551643,
+   "bores": 8,
+   "stock": 3.2487044164911114,
+   "watched": [
+    [
+     474,
+     514
+    ],
+    [
+     474,
+     514
+    ]
+   ],
+   "sample": {
+    "genus": 2,
+    "dimensions": [
+     95.19144439697266,
+     19.457107543945312,
+     16.182659149169922
+    ],
+    "checks": {
+     "vertexWelding": "exact",
+     "closedOrientedEdges": true,
+     "selfIntersection": "not-tested",
+     "vertexManifold": "not-tested",
+     "minimumWall": "not-tested",
+     "assembly": "not-tested",
+     "wearClearance": "not-tested"
+    },
+    "verticesProjectedDeviation": 1.940924825939343e-06,
+    "purpose": "aperture coupon, not wearable",
+    "trim": 0
+   }
+  },
+  "brow": "AS1",
+  "browPoints": 72,
+  "portGap": 15.960679814356451,
+  "vents": 58,
+  "ventSteps": 9,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 15333,
+  "mode": "Ashe-3018-W0-P5-AS1-R12",
+  "parts": {
+   "front": {
+    "tri": 183012,
+    "vol": 349099.4912079005,
+    "sha256": "5bf13db4132ed6eed2eaf74c65ca3204db141ac4834a97d7a5bd1b1f9bafc7df",
+    "low": 56,
+    "accepted": 7702,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135710,
+    "vol": 406528.9335350304,
+    "sha256": "5e75c0d770fad456b22f153c44c6e90be55ab1ae5b77b198c35eba4e80be2c3b",
+    "low": 33,
+    "accepted": 7600,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 95418,
+    "vol": 4915.728503214724,
+    "sha256": "b4a30f19765a219ccd35ced3700972ab003548693e22fd53e0ad4f5aac2e4f25",
+    "low": 1995,
+    "accepted": 7118,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "vertices": 77540,
+   "contour": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "nose": [
+    0,
+    0,
+    0
+   ],
+   "lip": [
+    0,
+    0,
+    0
+   ],
+   "mouth": [
+    35,
+    66,
+    78,
+    0,
+    -20,
+    12,
+    30
+   ]
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "4cb8ff62a4ee408f18f89dd173d28f8102032c9b95872829c7f5ed05714b0ad7",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "d8e87cd95727a1024ef2b389b8162ff8d574f90e91eb3a8d9e30d7ad5a522827",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 11,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ },
+ {
+  "id": "laugh5",
+  "done": true,
+  "probe4": {
+   "measured": {
+    "examined": 34704,
+    "accepted": 27853,
+    "minimum": 3.024855037775111,
+    "location": [
+     -0.23950413862864176,
+     -114.71807607014973,
+     -96.54892476399739
+    ],
+    "below": 0,
+    "paired": 0,
+    "returnMinimum": null,
+    "cutoff": 0.95,
+    "method": "front |x|<=48, y<=-68, z=-146..-56; every valid triangle centroid; skip shared vertices; normal chord. Not global minimum."
+   },
+   "nose": {
+    "min": 3.0135356479999724,
+    "below": 0
+   },
+   "arch": {
+    "steps": 224,
+    "extra": 0
+   },
+   "socket": null,
+   "slots": 6,
+   "minMargin": 0.19999726667551643,
+   "bores": 8,
+   "stock": 3.2487044164911114,
+   "watched": [
+    [
+     474,
+     514
+    ],
+    [
+     474,
+     514
+    ]
+   ],
+   "sample": {
+    "genus": 2,
+    "dimensions": [
+     95.19144439697266,
+     19.457107543945312,
+     16.182659149169922
+    ],
+    "checks": {
+     "vertexWelding": "exact",
+     "closedOrientedEdges": true,
+     "selfIntersection": "not-tested",
+     "vertexManifold": "not-tested",
+     "minimumWall": "not-tested",
+     "assembly": "not-tested",
+     "wearClearance": "not-tested"
+    },
+    "verticesProjectedDeviation": 1.940924825939343e-06,
+    "purpose": "aperture coupon, not wearable",
+    "trim": 0
+   }
+  },
+  "brow": "AS1",
+  "browPoints": 72,
+  "portGap": 15.960679814356451,
+  "vents": 58,
+  "ventSteps": 9,
+  "eye": 1,
+  "face": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ms": 12056,
+  "mode": "Ashe-3018-W0-P5-AS1-R12",
+  "parts": {
+   "front": {
+    "tri": 181724,
+    "vol": 348478.00649494847,
+    "sha256": "e2c91c8c69baf5813205893d79f88106b4a4e2a3f6c70595c81a6d391541666a",
+    "low": 64,
+    "accepted": 7704,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "back": {
+    "tri": 135710,
+    "vol": 406528.9335350304,
+    "sha256": "5e75c0d770fad456b22f153c44c6e90be55ab1ae5b77b198c35eba4e80be2c3b",
+    "low": 33,
+    "accepted": 7600,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   },
+   "insert": {
+    "tri": 95886,
+    "vol": 5604.855731806947,
+    "sha256": "5ecad386184225c1c47345ff4b830630ad727ae54b3348d43154099269c00e87",
+    "low": 2257,
+    "accepted": 7248,
+    "self": 0,
+    "complete": true,
+    "edges": 0,
+    "zero": 0,
+    "components": 1
+   }
+  },
+  "delta": {
+   "vertices": 77540,
+   "contour": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "nose": [
+    0,
+    0,
+    0
+   ],
+   "lip": [
+    0,
+    0,
+    0
+   ],
+   "mouth": [
+    34,
+    96,
+    46,
+    0,
+    66,
+    12,
+    30
+   ]
+  },
+  "boreMax": 3.1056606235560248e-06,
+  "ringMin": 3.5199967801111525,
+  "ringMax": 3.520003439779878,
+  "stockMin": 3.248711141775001,
+  "stockMax": 3.24871783346575,
+  "pitches": [
+   21.000000159170774,
+   21.000000065878254,
+   19.50000013845078,
+   19.49999994138569,
+   21.000000040298566,
+   21.000000097300294,
+   19.500000059804375,
+   19.500000045277638
+  ],
+  "cornerMax": 7.541677874265908e-06,
+  "cornerCount": 48,
+  "seamN": 1431,
+  "seamHash": "4cb8ff62a4ee408f18f89dd173d28f8102032c9b95872829c7f5ed05714b0ad7",
+  "centerHash": "d34b90afe6c26214bde8d2df1a0309fa3746d19e1385810d6a128b46d062e5bf",
+  "fixtureHash": "d8e87cd95727a1024ef2b389b8162ff8d574f90e91eb3a8d9e30d7ad5a522827",
+  "blocked": false,
+  "warning": true,
+  "assembly": [
+   {
+    "a": "front",
+    "b": "back",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "front",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   },
+   {
+    "a": "back",
+    "b": "insert",
+    "status": "NoError",
+    "empty": true,
+    "volume": 0,
+    "ok": true
+   }
+  ],
+  "fit": 16.587773467841433,
+  "rods": [
+   12.759529718781552,
+   13.753617637547716,
+   14.747705556313885
+  ],
+  "couponCount": 11,
+  "support": false,
+  "coupons": true,
+  "sameDefault": {
+   "back": true,
+   "fixture": true,
+   "seam": true,
+   "bores": true
+  },
+  "matches": true
+ }
+]

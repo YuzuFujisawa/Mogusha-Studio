@@ -1,0 +1,15 @@
+#panel .p4Bank{display:flex;gap:5px;margin:5px 0 7px}
+#panel .p4Bank button{flex:1;min-width:0;border:1px solid #3d5363;background:#233541;color:#cedae1;min-height:40px;line-height:1.12;white-space:nowrap;font-size:13px;letter-spacing:.02em}
+#panel .p4Bank .on{background:#1d4644;border-color:#63c5b0;color:#aeffdf}
+#panel #lipPicks4 button{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 3px}
+#panel #lipPicks4 svg{width:36px;max-width:42%;height:21px}
+#panel #rows .step{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#panel #rows .step:active{background:#276055;color:#a7ffe7}
+#panel input[type=range],#panel button{touch-action:manipulation}#panel input[type=range]{touch-action:pan-y}
+#panel .p4Bank[hidden],#panel #mouthPicks[hidden]{display:none!important}
+#panel #mouthPicks svg{max-width:100%}
+#panel #measure{font-size:12px;letter-spacing:.01em}
+#panel #reset{white-space:nowrap}
+#panel .row button,#panel .p4Bank button{transition:background-color .12s}
+@media(max-width:370px){#panel #lipPicks4 button{gap:3px}#panel .p4Bank button{padding-inline:3px;font-size:12px}#panel .row{gap:3px}#panel .row label{width:59px;flex-basis:59px;font-size:12px}#panel #mouthPicks{gap:3px}#panel #mouthPicks button{padding-inline:1px}}
+@media(max-height:700px) and (orientation:portrait){#panel .p4Bank{margin-block:3px}#panel .p4Bank button{min-height:37px}}

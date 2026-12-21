@@ -70,13 +70,18 @@ change('wireMouth();\nif([', 'paperWire();wireMouth();\nif([')
 change('view(eyeMode?3:0)}', '''view(eyeMode?3:0)}
 if(paper.id)restorePaper(paper);
 if(PAPER_SAMPLE&&!paper.id&&!new URLSearchParams(location.search).has('flat')&&!localStoragePaperSeen()){
- paper=paperInit('demo','pair');historyList[cursor]=J(paperSnapshot());restorePaper(paper);
+ paper=paperInit('demo','auto');historyList[cursor]=J(paperSnapshot());restorePaper(paper);
 }
 function localStoragePaperSeen(){try{return !!localStorage.getItem(autosave)}catch{return false}}
 window.addEventListener('pagehide',()=>{if(!working4)collectPaper()});''')
 change("'隐藏眼型与视窗':'显示眼型与视窗'", "'隐藏眼型':'显示眼型'")
 from w0.merge import integrate
-s=integrate(s,w)
+from w0.p3 import integrate as p3
+from w0.p4 import integrate as p4
+from w0.ui4 import integrate as ui4
+from w0.print4 import integrate as print4
+from w0.p5 import integrate as p5
+s=p5(print4(ui4(p4(p3(integrate(s,w),w),w),w),w),w)
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)

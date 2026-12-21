@@ -61,8 +61,7 @@ async function paperLoad(key,format,src,action){
   if(action==='import'){
    paperMessage='';if(key!=='demo')paperRemember(key,src);
    paper={...paperInit(key,format),line:paper.line};
-  }else if(action==='format'){paper.format=format;paperMessage=''}
-  else if(paper.id!==key||paper.format!==format)return;
+  }else if(paper.id!==key||paper.format!==format)return;
   paperImage=decoded;paperReady=key+':'+format;paperFrame='';lastInk='';paperRecent='';
   if(action){state.show=true;filled=true;commit();collectPaper()}else refresh();
  }catch(e){if(ticket===paperTicket){paperRecent='';paperMessage=e.message;syncPaper();if(action)flash(e.message)}}
@@ -145,20 +144,47 @@ function paperUpdate(s){
  }
 }
 function drawPaperInk(pts,box){
- // Green is an internal aperture mask, never exported or drawn to the visible canvas.
- brush.save();brush.fillStyle='#00ff00';brush.fill();
+ // Preview only. Keep a copy of the exact aperture; all makeup stays outside it.
+ const g=brush,N=pts.length,scale=clamp(box.w/51,.67,1.22);
+ const loop=a=>{g.beginPath();g.moveTo(...a[0]);for(let i=1;i<a.length;i++)g.lineTo(...a[i]);g.closePath()};
+ g.save();
  if(paper.line){
-  const edge=[];for(let i=0;i<160;i++){
-   const [x,t]=pts[i],p=pts[(i+159)%160],q=pts[(i+1)%160];
-   const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;
-   const w=(i<=80?.42+1.45*Math.sin(i*Math.PI/80)**.68+.64*Math.exp(-(((i-63)/15)**2)):.4+.2*Math.sin((i-80)*Math.PI/80))*Math.min(1.16,box.w/49);
-   edge.push([x+w*dy/L,t-w*dx/L]);
+  // The eight anchors keep their semantic order even after sculpting.
+  // Arc coordinates run from the inner corner (0) out to the temple (80).
+  const side=pts.map(([x,y],i)=>{
+   const a=pts[(i+N-3)%N],b=pts[(i+3)%N],u=b[0]-a[0],v=b[1]-a[1],d=Math.hypot(u,v)||1;
+   return (height,along=0)=>[x+scale*(v*height+u*along)/d,y+scale*(v*along-u*height)/d];
+  });
+  const smooth=(i,a,b)=>{const t=clamp((i-a)/(b-a),0,1);return t*t*(3-2*t)};
+  const width=i=>i<=80? .17+4.92*smooth(i,2,42)+.68*smooth(i,41,64)-2.5*smooth(i,65,80)
+                      : .17+3.1*(1-smooth(i,80,99))+.43*smooth(i,99,118)*(1-smooth(i,129,150));
+  const edge=side.map((pt,i)=>pt(width(i)));
+  const color=g.createLinearGradient(box.x,0,box.x+box.w,0);
+  color.addColorStop(0,'#200d09');color.addColorStop(.31,'#090405');color.addColorStop(.67,'#070405');color.addColorStop(1,'#160706');
+  g.fillStyle=color;
+  // Rounded joins without mitres at steep corners. The inner path is cut out last.
+  g.beginPath();g.moveTo(...edge[0]);
+  for(let i=1;i<=N;i++){
+   const a=edge[i%N],b=edge[(i+1)%N];g.quadraticCurveTo(...a,(a[0]+b[0])*.5,(a[1]+b[1])*.5);
   }
-  const path=arr=>{brush.moveTo(...arr[0]);for(const p of arr.slice(1))brush.lineTo(...p);brush.closePath()};
-  brush.beginPath();path(edge);path(pts);brush.fillStyle='#100906';brush.fill('evenodd');
-  const p=edge[72],q=pts[80],r=edge[63];brush.beginPath();brush.moveTo(...r);brush.quadraticCurveTo(p[0],p[1]+.2,q[0]+2.3,q[1]-2.7);brush.lineTo(...q);brush.lineTo(...p);brush.fill();
+  g.closePath();g.fill();
+  // Small swept accents on the lash line, not a uniform stroke around the iris.
+  function flick(i,dir,len,h){
+   const a=i-6*dir,b=i+2*dir;
+   g.beginPath();g.moveTo(...side[a](width(a)-.7));
+   g.quadraticCurveTo(...side[i](width(i)-.05),...side[i](width(i)+h,dir*len));
+   g.quadraticCurveTo(...side[i](width(i)-.1,dir*len*.45),...side[b](width(b)-1.9));
+   g.lineTo(...pts[i]);g.closePath();g.fill();
+  }
+  flick(34,-1,3.4,1.5);flick(48,1,5.9,2.45);flick(59,1,5.1,1.85);
+  const tip=side[73](8.4,2.25);
+  g.beginPath();g.moveTo(...side[60](width(60)-.55));
+  g.bezierCurveTo(...side[65](width(65)+.03),...side[70](width(70)+.85),...tip);
+  g.bezierCurveTo(...side[78](3.9),...side[87](2.9),...side[97](.14));
+  g.lineTo(...pts[80]);g.lineTo(...pts[67]);g.closePath();g.fill();
  }
- brush.restore();
+ // Internal aperture signal consumed by the preview shader, never an STL contour.
+ loop(pts);g.fillStyle='#00ff00';g.fill();g.restore();
 }
 const paperSliders=[['大小','size',50,170,1,100,' %'],['间距','spacing',-32,32,.5,0,' mm'],['上下','level',-16,16,.5,0,' mm']];
 function paperWire(){
@@ -186,9 +212,8 @@ function paperWire(){
    const src=c.toDataURL('image/png');await paperLoad(paperKey(),'auto',src,'import');
   }catch(e){paperMessage=e.message;syncPaper()}
  };
- $('paperDemo').onclick=()=>paperLoad('demo','pair',PAPER_SAMPLE,'import');
+ $('paperDemo').onclick=()=>paperLoad('demo','auto',PAPER_SAMPLE,'import');
  $('paperRemove').onclick=()=>{++paperTicket;paper=paperInit();paperImage=null;paperReady='';paperRecent='';paperMessage='';clearPaperMeshes();commit()};
- $('paperFormat').onclick=()=>paperLoad(paper.id,paperImage?.pair?'single':'pair',getPaperData(paper.id),'format');
 }
 let lastPaperMini=null;
 function syncPaper(){
@@ -196,9 +221,8 @@ function syncPaper(){
  $('paper').hidden=!active;$('measure').parentElement.hidden=active;
  if(!active)return;
  $('paperPick').querySelector('span').textContent=has?'换眼片':'＋ 导入眼片';
- $('paperRemove').hidden=$('paperFormat').hidden=$('paperMini').hidden=!has;
+ $('paperRemove').hidden=$('paperMini').hidden=!has;
  $('paperDemo').hidden=!PAPER_SAMPLE||has;
- $('paperFormat').textContent=paperImage?.pair?'双眼图 ⇄':'单眼图 ⇄';
  if(has&&lastPaperMini!==paperImage){const g=$('paperMini').getContext('2d');g.clearRect(0,0,124,62);for(let i=0;i<2;i++){let a=paperImage.images[paperImage.pair?i:0],z=Math.min(56/a.width,56/a.height);g.save();g.translate(31+62*i,31);if(!paperImage.pair&&i===1)g.scale(-1,1);g.drawImage(a,-a.width*z/2,-a.height*z/2,a.width*z,a.height*z);g.restore()}lastPaperMini=paperImage}
  $('paperHint').textContent=paperMessage||(!has?'单眼或左右成对，建议透明底 PNG。只在本机处理。':!filled||!state.show?'已隐藏试戴，点上方「显示」或切回实色。':(paperImage.pair?'双眼保留原高光':'单眼左右镜像')+' · 间距正值向外，上下正值向下');
  $('paperLine').checked=paper.line;$('paperLine').disabled=$('paperZero').disabled=!has;

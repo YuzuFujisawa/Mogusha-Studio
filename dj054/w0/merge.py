@@ -2,9 +2,9 @@ from pathlib import Path
 import subprocess
 
 def integrate(s,w):
-    # Use the same mask for the preview sculpt and the generated parts.
+    # No shared-rear deformation in either path. Only a copy of the user's full
+    # sculpt is handed to the fabrication worker. Never re-fit to a generic head.
     d=w/'w0'
-    s=subprocess.run(['node','-e',"const fs=require('fs');process.stdout.write(require('./rear.cjs').patchPage(fs.readFileSync(0,'utf8'),{mode:'always'}))"],cwd=d,input=s.encode(),stdout=subprocess.PIPE,check=True).stdout.decode()
     def one(a,b,n=1):
         nonlocal s
         if s.count(a)!=n:raise RuntimeError((s.count(a),a[:92]))
@@ -51,4 +51,39 @@ def integrate(s,w):
     one("'Ashe-3018-W0.zip'", "'Mogusha-'+meshOutput.ashe.rearW0.id+'.zip'")
     one("'Ashe-3018-W0-'+key+'.stl'", "'Mogusha-'+meshOutput.ashe.rearW0.id+'-'+key+'.stl'")
     one("'Ashe-3018-W0-hardware-samples.zip'", "'Mogusha-'+meshOutput.ashe.rearW0.id+'-coupons.zip'")
+    one('W0-Studio-3018-S1','W0-Studio-3018-P2',2)
+    one('58 孔固定后壳','58 孔配套后壳')
+    one('后颈内缘固定修边 1.2 mm，统一使用同一原宽后壳。四项脸型在耳根与接缝附近逐渐减弱。','出件时根据当前完整母模自动分壳，后颈内缘修边 1.2 mm。不同脸型请配套使用。')
+    one('原宽共壳试配 · ','原宽配套拆件 · ')
+    one('数字共壳编号 ','出件编号 ')
+    one('固定接口会限制极端侧脸变化，未验证跨包实物互换。','按本次完整母模加工，请勿跨包混装。')
+    one('a.supportedSmile=!!supportLab;',"a.rearW0={id:'Ashe-3018-W0-P2-R12',physicalFit:'unverified',perSculpt:true};a.supportedSmile=!!supportLab;")
+    one('   arm();w.postMessage({s,options,fit,wasm:', '''   const master=base.slice();sculpt104(master,s,0);
+   arm();w.postMessage({s,master,options,fit,wasm:''')
+    one("$('studio-wasm').textContent});", "$('studio-wasm').textContent},[master.buffer]);")
+    one('async function job105({data:{s,options:o,fit,wasm}})', 'async function job105({data:{s,master,options:o,fit,wasm}})')
+    one('const out=buildAshe3018(K,s,progress,o);', 'const out=buildAshe3018(K,s,progress,o,master);')
+    one('function buildAshe3018(K,state,progress,o){','function buildAshe3018(K,state,progress,o,master){')
+    one(' sculpt104(pos,s);\n const out=headBuild', ''' progress('校对本次完整母模…');
+ if(!(master instanceof Float32Array)||master.length!==pos.length)throw Error('未收到母模快照');
+ sculpt104(pos,s,0);
+ for(let j=0;j<pos.length;j++)if(!Number.isFinite(master[j])||master[j]!==pos[j])throw Error('母模与出件参数不一致，未拆件');
+ pos.set(master);
+ const out=headBuild''')
+    one('  if(eyeLoop&&!eyeWeld){', '''  if(eyeLoop&&socketWeld&&lower&&s.mouth[1]){
+   const fixed=finishSocketCenter(g,spec(s));
+   if(fixed){g=fixed.mesh;audit(g);socketWeld.centerShift=fixed.shift}
+  }
+  if(eyeLoop&&!eyeWeld){''',2)
+    one('function weldCut91(g,outline,socketLoop=null){',(d/'socket-center.js').read_text()+'function weldCut91(g,outline,socketLoop=null){',2)
+    one('蘑菇莎捏脸屋 · 封孔母模','完整母模 · 导出时拆件')
+    one('单侧目标 20 mm，已包含内衬。留空时用三种同头围的椭圆试算。极窄脸型可能不足。','20 mm 是含海绵的设计参考，并非佩戴合格线。可填写头宽、头长和受压后海绵厚度复核，不改变出件。')
+    one('未计螺母和眼镜。单侧 20 mm 已含内衬，试算不等于真人适配。','20 mm 为含海绵的设计参考。未计螺母、眼镜和动作，须实测。')
+    one('function bevelRear111(K,g,meta){','function bevelRear111(K,g,meta,steps=144){')
+    one('for(let deg=-72;deg<=72;deg++){','for(let sample=0;sample<=steps;sample++){const deg=-72+144*sample/steps;')
+    one('meta.rearRim={offset:1.2,removedMm3:loss,flips};','meta.rearRim={offset:1.2,removedMm3:loss,flips,steps};')
+    one('out.back=bevelRear111(K,out.back,out.ashe)', '''try{out.back=bevelRear111(K,out.back,out.ashe)}catch(e){
+   if(!String(e.message).includes('网格体积或退化面异常'))throw e;
+   progress('按原深度重采样后颈切缘…');out.back=bevelRear111(K,out.back,out.ashe,160);
+  }''')
     return s
