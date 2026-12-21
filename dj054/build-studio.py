@@ -82,6 +82,7 @@ from w0.ui4 import integrate as ui4
 from w0.print4 import integrate as print4
 from w0.p5 import integrate as p5
 s=p5(print4(ui4(p4(p3(integrate(s,w),w),w),w),w),w)
+cut('const fingers=new Map();','cv.onwheel=e=>',read('w0/gestures6.js'))
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)
