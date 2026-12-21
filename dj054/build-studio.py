@@ -106,6 +106,18 @@ change('function refresh(){let o=shape(state),b=o.box;',
 change('if(group===0)state.show=true;refresh()};el.oninput=',
        'if(group===0)state.show=true;queueSlider6()};el.oninput=')
 change('values()[j]=x;refresh()', 'values()[j]=x;if(+el.value!==x)el.value=x;queueSlider6()')
+# P6 mobile acceptance: user-selected defaults for eyes 1, 2, 3 and 6.
+# Only the interactive editor starts with these values. Saved numeric
+# styles (including DJ01's original neutral geometry) are not migrated,
+# and the print worker continues to consume the exported explicit styles.
+first('const emptyPoints=()=>Array.from({length:8},()=>[0,0]),fresh=()=>({v:[0,0,0,0,0],p:emptyPoints()});', '''const emptyPoints=()=>Array.from({length:8},()=>[0,0]),fresh=()=>({v:[0,0,0,0,0],p:emptyPoints()});
+// eye width, height, spacing, vertical position, outer tilt
+const eyeDefaults6=[[16,15,-43,0,0],[32,19,0,0,0],[17,-17,-14,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,-21,0]];
+const freshEye6=i=>({v:eyeDefaults6[i].slice(),p:emptyPoints()});''')
+first("const empty=()=>({version:'DJ05'", "const empty=(useEyeDefaults6=true)=>({version:'DJ05'")
+first('styles:presets.map(fresh),show:true', 'styles:presets.map((_,i)=>useEyeDefaults6?freshEye6(i):fresh()),show:true')
+first("if(a?.version==='DJ01'&&ok(a.values,24)){let s=empty();", "if(a?.version==='DJ01'&&ok(a.values,24)){let s=empty(false);")
+change('else state.styles[state.index]=fresh();fit=null;commit()', 'else state.styles[state.index]=freshEye6(state.index);fit=null;commit()')
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)

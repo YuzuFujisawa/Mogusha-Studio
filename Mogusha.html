@@ -600,8 +600,11 @@ scene.add(cam);scene.add(new T.HemisphereLight(0xfff7ef,0xd7ddeb,1.22));function
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), presets=D.eyes;
 const aids=[0,24,40,56,80,104,120,136], labels=['内眼角','上睑 · 内','上睑 · 中','上睑 · 外','外眼角','下睑 · 外','下睑 · 中','下睑 · 内'];
 const emptyPoints=()=>Array.from({length:8},()=>[0,0]),fresh=()=>({v:[0,0,0,0,0],p:emptyPoints()});
+// eye width, height, spacing, vertical position, outer tilt
+const eyeDefaults6=[[16,15,-43,0,0],[32,19,0,0,0],[17,-17,-14,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,-21,0]];
+const freshEye6=i=>({v:eyeDefaults6[i].slice(),p:emptyPoints()});
 const portDefault=()=>[60,23.5,25.76,2.85,16.56];
-const empty=()=>({version:'DJ05',side104:0,oral:0,toothGauge:0,dent:[0,0,0,0,0,0],dentalRev:54,portStyle:'AS1',port:portDefault(),mouth:mouthDefault(),basis5:23,face:[0,0,0,0],formRev:4,contour:[0,0,0,0],nose4:[0,0,0],lip4:[0,0,0],index:0,styles:presets.map(fresh),show:true});
+const empty=(useEyeDefaults6=true)=>({version:'DJ05',side104:0,oral:0,toothGauge:0,dent:[0,0,0,0,0,0],dentalRev:54,portStyle:'AS1',port:portDefault(),mouth:mouthDefault(),basis5:23,face:[0,0,0,0],formRev:4,contour:[0,0,0,0],nose4:[0,0,0],lip4:[0,0,0],index:0,styles:presets.map((_,i)=>useEyeDefaults6?freshEye6(i):fresh()),show:true});
 const extent=p=>{const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}};
 // Offsets are interpolated along each lid, with zero end slopes at the shared corners.
 const basis=Array.from({length:160},(_,i)=>{
@@ -715,7 +718,7 @@ function sculpt104(dest,s,mm=s.side104){
  widen104(dest,mm);form4Apply(dest,s);
 }
 function clean(a){let ok=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(x=>Number.isInteger(x)&&Math.abs(x)<=100);
- if(a?.version==='DJ01'&&ok(a.values,24)){let s=empty();s.face=[0,1,4,5].map(i=>a.values[i]);return s}
+ if(a?.version==='DJ01'&&ok(a.values,24)){let s=empty(false);s.face=[0,1,4,5].map(i=>a.values[i]);return s}
  if(!['DJ02','DJ03','DJ04','DJ05'].includes(a?.version)||!ok(a.face,4)||!Number.isInteger(a.index)||a.index<0||a.index>=6||!Array.isArray(a.styles)||a.styles.length!==6)throw Error('格式错误');
  let s=empty();s.face=a.face.slice();
  for(const k of form4Keys)if(a[k]!==undefined){
@@ -1867,7 +1870,7 @@ function tab(i){group=i;$('rows').hidden=i===1;$('detail').hidden=i!==1;$('prese
 [...$('eyeModes').children].forEach((b,i)=>b.onclick=()=>{eyeMode=i;setTab(i===1?1:0);if(i===2||i===3){if(i===3){filled=true;refresh()}if(!state.show){state.show=true;commit()}view(3)}});
 presets.forEach((r,i)=>{let b=document.createElement('button');b.innerHTML=`<svg viewBox="-30 -21 60 42"><path d="${pathData(r.p)}"/></svg>${r.name}`;b.onclick=()=>{state.index=i;state.show=true;fit=null;commit()};$('presets').append(b)});
 $('mark').onclick=()=>{filled=!filled;state.show=true;commit()};$('show').onclick=()=>{state.show=!state.show;commit()};
-$('reset').onclick=()=>{if(group===2){groupFace4().fill(0);state.side104=0}else if(group===1)current().p=emptyPoints();else state.styles[state.index]=fresh();fit=null;commit()};
+$('reset').onclick=()=>{if(group===2){groupFace4().fill(0);state.side104=0}else if(group===1)current().p=emptyPoints();else state.styles[state.index]=freshEye6(state.index);fit=null;commit()};
 const pad=$('pad'),dots=labels.map((label,i)=>{let node=document.createElementNS('http://www.w3.org/2000/svg','circle');node.setAttribute('aria-label',label);node.setAttribute('fill',i%4===0?'#ffbd6f':'#bc99ff');node.setAttribute('stroke-width',2);node.setAttribute('tabindex',0);node.onkeydown=e=>{let k=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].indexOf(e.key);if(k>=0){e.preventDefault();selected=i;nudge(k)}};$('dots').append(node);return node});
 function diagram(o){let b=o.box,ref=shape({...state,styles:state.styles.map(r=>({v:r.v,p:emptyPoints()}))});
  if(!fit){let e=extent(o.pts.concat(ref.pts)),sc=Math.min(292/(e.w+6),144/(e.h+4));fit={sc,x:180-sc*(e.x+e.w/2),y:98-sc*(e.y+e.h/2)}}
@@ -3716,7 +3719,7 @@ const portSpecs=portRanges(empty());
 function syncPorts(){
  const mm=portGap(state).mm,el=$('portNote');
  el.style.color=mm<3||!state.show?'#ffad86':'#95e3d3';
- el.textContent=(migratedPort?'已迁移旧视窗 · ':'')+'艾希细眉窗 · '+(!state.show?'请先显示眼型':(mm<3?'橙色视窗 · '+(mm===0?'与眼眶重叠':'不足 3 mm')+'，请调整':'薄荷色为投影，导出时开孔')+' · 含扩口投影净距 '+(Math.floor(mm*100)/100).toFixed(2)+' mm');
+ el.textContent=(migratedPort?'已迁移旧视窗 · ':'')+(!state.show?'请先显示眼型':(mm<3?'橙色视窗 · '+(mm===0?'与眼眶重叠':'不足 3 mm')+'，请调整':'薄荷色为投影，导出时开孔')+' · 含扩口投影净距 '+(Math.floor(mm*100)/100).toFixed(2)+' mm');
  // Enlarged orthographic outline from the identical cutter coordinates.
  const loop=sightLoop(state),box=extent(loop),pad=1.3;
  $('portOutline').setAttribute('viewBox',[box.x-pad,box.y-pad,box.w+2*pad,box.h+2*pad].join(' '));

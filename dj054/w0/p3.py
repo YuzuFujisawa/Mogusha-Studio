@@ -48,7 +48,7 @@ def integrate(s,w):
   const prevLib=JSON.parse(localStorage.getItem(previous+':library'))||[];
   const live=new Set([...keepOld,...prevLib.map(x=>x.data?.paper?.id),paper.id,''')
     one('旧视窗转为 B 型','视窗已换为艾希原形')
-    one('B 型 · 弧顶 77% · 平底 100% · 圆滑扩口 · ', '艾希细眉窗 · ')
+    one("+'B 型 · 弧顶 77% · 平底 100% · 圆滑扩口 · '", '')
     one('请点「显示眼型与视窗」查看视窗','请先显示眼型')
     one('薄荷色为视窗投影（非实际切孔）','薄荷色为投影，导出时开孔')
     one("v.style==='B'?'B 型平底圆弧 · 内侧扩口 '","v.style==='AS1'?'艾希细眉窗 · 内侧扩口 '")
