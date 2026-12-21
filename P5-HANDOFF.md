@@ -181,3 +181,43 @@ node dj054/w0/check-closed6.mjs --limits --print
   P6_CASE=100 node dj054/w0/check-closed6.mjs --print --regions --rear-fdm --neck-audit-dir="$OUT"
   OPENBLAS_NUM_THREADS=1 python3 dj054/w0/check-neck6.py "$OUT"
   ```
+
+## 2026-12-21 · 2C-2A 完成 · 左右颈口接缝
+
+从 `7c7a3d4` 备份并重新构建唯一入口，页面无差异。用编辑器默认闭口 `P6_CASE=100` 实际生成两套前后壳，四份 STL 与上一阶段分别逐字节一致。仅修改离线检查和记录，未动母模、生成页、工艺参数和任何几何，未提交 STL。
+
+**结论**　两个后壳在颈口接合处都保留了约 3.15 mm 的局部壁厚。2C-1 所见 ±75° 的短读数来自截面与分壳面的交会。实测两端分别落在分壳面和外壁，内壁未被穿过。无需据此补厚，保留原接合形状。
+
+[实际 STL 局部投影](handoff/p5/neck-joint-2c2a.png) · [各模式原始面号、坐标及结果](handoff/p5/neck-joint-2c2a.json)
+
+| 局部量，单位 mm | −X 侧 | +X 侧 |
+|---|---:|---:|
+| 后壳 ±75° 径向截到的切缘长度 | 0.55265 | 0.55222 |
+| 后壳分壳面底边完整 X 向宽度 | 3.58124 | 3.58319 |
+| 前壳分壳面底边完整 X 向宽度 | 3.57813 | 3.57548 |
+| 前壳局部内外壁三维最短距离 | 3.14988 | 3.14985 |
+| 后壳局部内外壁三维最短距离 | 3.14981 | 3.14972 |
+| 局部前后壳三维最小间隙 | 0.48000 | 0.48000 |
+| 接合面投影 X 向重合宽度最小抽样 | 3.45552 | 3.45534 |
+| 后壳下缘低于前壳的 Z 高差 | 0.19173 | 0.19173 |
+
+两套网格在表中精度下数据相同。保护区之外后壳仍分别按光固化 3 mm、FDM 2 mm 检测。注意下缘高差和壳间间隙方向不同。两件之间留有间隙，两个底边高度不同，试装应检查接缝触感和打磨余量。本轮没有实物数据判断强度、收缩、耐久及佩戴效果。
+
+- 取每件分壳面底边为 Y/Z 基准，检查包围盒触及 |X| 78–100、Y ±4、Z ±7 mm 范围的整三角面，边界三角面可延伸到框外。按分壳平面、切缘曲线和实际三角面法线分离表面。比较内外壁与跨壳三角形的顶点到面、边到边和穿越情形。间隙另与 Y 方向坐标界限交叉验证。共同底边起上方 0.001–5 mm 取 101 个等高位置计算投影重合。以上只代表这个造型及局部区域。
+- 旧切缘判断在曲线分段点可能把三个顶点都在切线上的细长侧壁面归为切缘。补充检查切削面法线 X 分量，重新验证原颈口低读数。光固化前后 53 / 33、FDM 配套前后 55 / 15，均仍只有一个端点位于切缘面。没有放宽网页预检、屏蔽警告或更改实体。
+- 复测如下。两个目录须在仓库外，使用 Node 24、Python 3 和 NumPy。可选的图使用 Matplotlib 和中文字体。五项距离算法测试及三项站点测试通过。
+
+```sh
+python3 -B dj054/build-studio.py
+git diff --exit-code -- Mogusha.html
+python3 -B -m unittest dj054.w0.test_neck_joint6 dj054.test_site
+A=$(mktemp -d)
+B=$(mktemp -d)
+P6_CASE=100 node dj054/w0/check-closed6.mjs --print --regions --neck-audit-dir="$A"
+P6_CASE=100 node dj054/w0/check-closed6.mjs --print --regions --rear-fdm --neck-audit-dir="$B"
+python3 -B dj054/w0/check-neck6.py "$A"
+python3 -B dj054/w0/check-neck6.py "$B"
+python3 -B dj054/w0/check-neck-joint6.py "$A" "$B" --plot "$A/joint.png" > "$A/joint.json"
+```
+
+下一步 2C-2B 复核默认前壳 6 个眉窗和 5 个眼眶警告，确认内外壁、孔壁和扩口关系。仅在确认实际结构缺陷后进入局部修复。

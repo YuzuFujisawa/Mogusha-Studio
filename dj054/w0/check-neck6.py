@@ -7,7 +7,9 @@ r=json.load(open('results.json')); profile=np.array(r['meta']['neckProfile']); p
 def load(key):
  a=np.fromfile(key+'.stl',offset=84,dtype=[('n','<f4',(3,)),('p','<f4',(3,3)),('a','<u2')]); t=a['p'].astype(float); n=a['n'].astype(float)
  off=t[:,:,2]-np.interp(t[:,:,1],*profile.T)
- cap=np.max(abs(off),axis=1)<.0001
+ # The cutter is extruded along X. At a profile knot a skinny wall
+ # triangle can have three rim vertices without lying on the cut.
+ cap=(np.max(abs(off),axis=1)<.0001)&(abs(n[:,0])<.05)
  use=(off.min(1)<25)&(off.max(1)>-.01)&(t[:,:,2].min(1)<-65)
  return t,n,cap,use
 def slice_at(t,n,cap,use,angle):
