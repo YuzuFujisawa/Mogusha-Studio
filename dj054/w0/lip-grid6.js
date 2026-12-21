@@ -43,19 +43,17 @@ function lipTriangles6(W,H,U,V){
  for(let j=1;j<R-2;j++)for(let i=1;i<C-2;i++){const a=j*C+i;tri.push(a,a+C,a+C+1,a,a+C+1,a+1)}
  return new Uint32Array(tri);
 }
-function closedLips6(grid,m,positions,colors){
- const {U,V,C,R,points}=grid,A=m.a;
+function lipProfile6(m){
+ const A=m.a;
  const bell=x=>Math.exp(-x*x),smooth=(x,a,b)=>form4Ease((x-a)/(b-a));
  const h=m.thickness*.01,volume=1+.45*h,rs=1+.24*h;
  const gain=clamp(m.a/14,.58,1);
  const bow=clamp(m.lift/1.43,0,1),smile=clamp(m.bend/4.6,0,1);
  const fullness=clamp(h,0,1)*(1-smile);
  const line=x=>m.cy-m.bend*(x/m.a)**2+m.flow(x)-.64*gain*bow*bell(x/(.225*A));
- positions.set(points);
- for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
-  const x=points[k*3],y=points[k*3+1],t=-points[k*3+2],f=Math.abs(x/A);
-  if(f>1.22||Math.abs(t-m.cy)>20)continue;
-  const edge=smooth(Math.min(i,C-1-i),0,2*U)*smooth(Math.min(j,R-1-j),0,2*V);
+ return (x,t,edge=1,colors=null,k=0)=>{
+  const f=Math.abs(x/A);
+  if(f>1.22||Math.abs(t-m.cy)>20)return 0;
   // Follow the local normal to the smile, continuing its slope past the
   // corner while the relief tapers out. Never clamp the centreline there.
   const slope=(line(x+.1)-line(x-.1))*5,r=(t-line(x))/Math.hypot(1,slope);
@@ -68,10 +66,20 @@ function closedLips6(grid,m,positions,colors){
   const lower=(.42+.33*fullness)*core*bell((r-2.34*w)/(1.82*w));
   const pocket=(.16+.14*smile)*end*bell(r/(1.56*rs))*(1-smooth(f,1,1.22));
   const delta=turn+dip+pocket-size*(upper+lower)*(1-smooth(f,.67,1.02));
-  positions[k*3+1]=y+edge*delta;
   if(colors){
    const ao=.19*fold*bell(q*.79)+.04*end*bell(r/1.6)*(1-smooth(f,1,1.22));
    colors[k*3]=colors[k*3+1]=colors[k*3+2]=1-edge*ao;
   }
+  return edge*delta;
+ };
+}
+function closedLips6(grid,m,positions,colors){
+ const {U,V,C,R,points}=grid,profile=lipProfile6(m);
+ positions.set(points);
+ for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
+  const x=points[k*3],t=-points[k*3+2];
+  if(Math.abs(x)>m.a*1.22||Math.abs(t-m.cy)>20)continue;
+  const edge=form4Ease(Math.min(i,C-1-i)/(2*U))*form4Ease(Math.min(j,R-1-j)/(2*V));
+  positions[k*3+1]+=profile(x,t,edge,colors,k);
  }
 }

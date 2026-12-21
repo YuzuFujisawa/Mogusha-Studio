@@ -791,19 +791,17 @@ function lipTriangles6(W,H,U,V){
  for(let j=1;j<R-2;j++)for(let i=1;i<C-2;i++){const a=j*C+i;tri.push(a,a+C,a+C+1,a,a+C+1,a+1)}
  return new Uint32Array(tri);
 }
-function closedLips6(grid,m,positions,colors){
- const {U,V,C,R,points}=grid,A=m.a;
+function lipProfile6(m){
+ const A=m.a;
  const bell=x=>Math.exp(-x*x),smooth=(x,a,b)=>form4Ease((x-a)/(b-a));
  const h=m.thickness*.01,volume=1+.45*h,rs=1+.24*h;
  const gain=clamp(m.a/14,.58,1);
  const bow=clamp(m.lift/1.43,0,1),smile=clamp(m.bend/4.6,0,1);
  const fullness=clamp(h,0,1)*(1-smile);
  const line=x=>m.cy-m.bend*(x/m.a)**2+m.flow(x)-.64*gain*bow*bell(x/(.225*A));
- positions.set(points);
- for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
-  const x=points[k*3],y=points[k*3+1],t=-points[k*3+2],f=Math.abs(x/A);
-  if(f>1.22||Math.abs(t-m.cy)>20)continue;
-  const edge=smooth(Math.min(i,C-1-i),0,2*U)*smooth(Math.min(j,R-1-j),0,2*V);
+ return (x,t,edge=1,colors=null,k=0)=>{
+  const f=Math.abs(x/A);
+  if(f>1.22||Math.abs(t-m.cy)>20)return 0;
   // Follow the local normal to the smile, continuing its slope past the
   // corner while the relief tapers out. Never clamp the centreline there.
   const slope=(line(x+.1)-line(x-.1))*5,r=(t-line(x))/Math.hypot(1,slope);
@@ -816,11 +814,21 @@ function closedLips6(grid,m,positions,colors){
   const lower=(.42+.33*fullness)*core*bell((r-2.34*w)/(1.82*w));
   const pocket=(.16+.14*smile)*end*bell(r/(1.56*rs))*(1-smooth(f,1,1.22));
   const delta=turn+dip+pocket-size*(upper+lower)*(1-smooth(f,.67,1.02));
-  positions[k*3+1]=y+edge*delta;
   if(colors){
    const ao=.19*fold*bell(q*.79)+.04*end*bell(r/1.6)*(1-smooth(f,1,1.22));
    colors[k*3]=colors[k*3+1]=colors[k*3+2]=1-edge*ao;
   }
+  return edge*delta;
+ };
+}
+function closedLips6(grid,m,positions,colors){
+ const {U,V,C,R,points}=grid,profile=lipProfile6(m);
+ positions.set(points);
+ for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
+  const x=points[k*3],t=-points[k*3+2];
+  if(Math.abs(x)>m.a*1.22||Math.abs(t-m.cy)>20)continue;
+  const edge=form4Ease(Math.min(i,C-1-i)/(2*U))*form4Ease(Math.min(j,R-1-j)/(2*V));
+  positions[k*3+1]+=profile(x,t,edge,colors,k);
  }
 }
 
@@ -988,8 +996,12 @@ function shutPanel(s,quick){
  const m=spec(s),F=field(s);F.unsafe=false;
  const {a,cy,bend,line}=m,limit=a+5.5,B=6.5,mat=solid(F),n=quick?60:112;
  const xs=[...Array.from({length:8},(_,i)=>-a-5.5*(8-i)/8),...Array.from({length:n+1},(_,i)=>-a*Math.cos(i*Math.PI/n)),...Array.from({length:8},(_,i)=>a+5.5*(i+1)/8)];
- let rs=[0,.21,.5,.8,1.2,1.8,2.5,3.2,4,4.8,5.6,6.5];rs=rs.slice(1).reverse().map(v=>-v).concat(rs);
- mat.strip(xs,rs,(x,r)=>[line(x)+r,.34*Math.exp(-Math.pow(r/(.44*(1+.0029*m.thickness)),2))*Math.max(0,1-Math.pow(x/a,6)),3.4],()=>0);
+ const profile=lipProfile6(m);
+ const rs=Array.from({length:53},(_,i)=>(i-26)*.25);
+ mat.strip(xs,rs,(x,r)=>{
+  const t=line(x)+r;
+  return [t,profile(x,t),4.35];
+ },()=>0);
  return {plate:mat.finish(),bowl:null,m,unsafe:!!F.unsafe,B,limit};
 }
 // Highlight only contact lands in the rear and detached views; no colours exported to STL.
@@ -1913,16 +1925,16 @@ function setTab(i){if((i!==3&&focusLips5)||(i!==2&&focusNose6))view(0);if(i===1)
 function mRefresh(){selectRow('oralSet',state.oral);for(let b of $('oralSet').children)b.disabled=!state.mouth[1];let m=spec(state),open=!!m.op;
  sync53(m,open);
  selectRow('mouthPicks',state.lip4.some(Boolean)?-1:mouthPresets.findIndex(r=>r.slice(1).every((n,i)=>n===state.mouth[i])));
- $('measure').textContent=open?`宽 ${(m.a*2).toFixed(1)} · 中央开口 ${(m.h*2).toFixed(1)} mm`:`闭口 · 宽 ${(m.a*2).toFixed(1)} mm`;
+ $('measure').textContent=open?`宽 ${(m.a*2).toFixed(1)} · 中央开口 ${(m.h*2).toFixed(1)} mm`:`立体闭口 · 宽 ${(m.a*2).toFixed(1)} mm`;
  $('reset').textContent=group===3?(lipBank4?'还原唇形':'还原基础'):['还原牙排','还原舌深','笑口示例','还原配合'][bank53];if(group===4){if(!open&&sampleView>2)setSample(1);[...$('fitViews').children].forEach((b,i)=>b.disabled=!open&&i>1);
-$('exportParts').textContent=open?'导出嘴部试件 · 2 件 STL':'导出浅嘴线 · 1 件 STL'}
+$('exportParts').textContent=open?'导出嘴部试件 · 2 件 STL':'导出立体闭口试片 · 1 件 STL'}
  request()}
 function wireMouth(){[...$('oralSet').children].forEach((b,i)=>b.onclick=()=>{state.oral=i;if(i===4){bank53=0;rows53()}commit();if(sampleView===2)setSample(1);if(i===1&&bank53===0)change53(1);if(i>1&&i<4&&bank53===1)change53(0)});[...$('tabs').children].forEach((b,i)=>b.onclick=()=>setTab(i===0?0:i+1));mouthPresets.forEach((r,i)=>{let b=document.createElement('button');let m=spec({mouth:[...r.slice(1),12,30],face:[0,0,0,0]});b.innerHTML=`<svg viewBox="-24 104 48 24"><path d="${pathData(lipXY(m))}" fill="${m.op?'currentColor':'none'}" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>${r[0]}`;b.onclick=()=>{state.mouth.splice(0,5,...r.slice(1));state.lip4.fill(0);commit()};$('mouthPicks').append(b)});
  [...$('fitViews').children].forEach((b,i)=>b.onclick=()=>setSample(i+1));let resetOld=$('reset').onclick;$('reset').onclick=()=>{if(group===0&&eyeMode===2){state.port=empty().port;state.portStyle='AS1';commit();return}if(group<3)return resetOld();if(group===3){if(!lipBank4)state.mouth.splice(0,5,...mouthDefault().slice(0,5));else state.lip4.fill(0)}else reset53();commit()};$('exportParts').onclick=emitMouth;
  setTab(3);$('note').hidden=true;view(0)}
 function exportMouth(K){updateMesh(state);let p=fusedArch(K,state,makeParts(state));if(p.unsafe)throw Error('试片超出下巴，请缩窄嘴型或上移。');const [wideRim,insertBack]=oralOptions106();let stats={wideRim,insertBack,plate:audit(p.plate)};if(p.bowl)stats.bowl=audit(p.bowl);
  const data=exportState(),info=fflate.strToU8;let files={'01-lip.stl':binary(p.plate),'DJ054.json':info(J(data))};if(p.bowl)files['02-insert.stl']=binary(p.bowl);
- files['Readme.txt']=info('DJ05.4 / 蘑菇莎捏脸屋 · 局部配合试片，非整头。单位 mm，100% 导入，保留共同装配坐标。请分别排版切片。\n'+(p.bowl?`台阶外圈 ${wideRim?3.25:1.9} mm · 口腔背面补厚${insertBack?'开':'关'}。01 嘴周试片及内侧随形台阶；02 是原色一体口腔。请检查牙后清洗空间、排液和支撑。按当前嘴型自动限长。边缘单侧名义间隙 ${p.m.clear.toFixed(2)} mm，前后方向试算胶缝 0.15 mm，贴边宽约 4.2 mm。深度参数是中心相对外表面的前后距离 ${p.m.depth} mm。沿 -Y 方向从内侧干装确认方向。沿口腔外圈少量点胶，不要涂在嘴洞内壁，夹持至完全固化。`:'01 只有浅嘴线，未穿孔。')+'\n树脂清洗和固化后再试配，别在台阶、贴合面或嘴沿布置支撑。检查支撑、排液与薄壁，不要强压。仅做网格边界和体积初检，未代替机器切片和实物测试。\n'+J(stats));return fflate.zipSync(files,{level:2})}
+ files['Readme.txt']=info('DJ05.4 / 蘑菇莎捏脸屋 · 局部配合试片，非整头。单位 mm，100% 导入，保留共同装配坐标。请分别排版切片。\n'+(p.bowl?`台阶外圈 ${wideRim?3.25:1.9} mm · 口腔背面补厚${insertBack?'开':'关'}。01 嘴周试片及内侧随形台阶；02 是原色一体口腔。请检查牙后清洗空间、排液和支撑。按当前嘴型自动限长。边缘单侧名义间隙 ${p.m.clear.toFixed(2)} mm，前后方向试算胶缝 0.15 mm，贴边宽约 4.2 mm。深度参数是中心相对外表面的前后距离 ${p.m.depth} mm。沿 -Y 方向从内侧干装确认方向。沿口腔外圈少量点胶，不要涂在嘴洞内壁，夹持至完全固化。`:'01 为立体闭口试片，未穿孔。试片背面不代表头壳内壁。')+'\n树脂清洗和固化后再试配，别在台阶、贴合面或嘴沿布置支撑。检查支撑、排液与薄壁，不要强压。仅做网格边界和体积初检，未代替机器切片和实物测试。\n'+J(stats));return fflate.zipSync(files,{level:2})}
 async function emitMouth(){const b=$('exportParts');b.disabled=true;try{let K=state.oral>1&&state.mouth[1]?await solidKernel04():null;let zip=exportMouth(K);download('DJ054-mouth-test.zip',zip);flash('已生成嘴部试片 ZIP · 非整头')}catch(e){flash(e.message||'生成失败')}finally{b.disabled=false}}
 
 const statusText=s=>$('status').textContent=s;
@@ -2754,7 +2766,110 @@ function gap2D(A,B){
  return {p,q,mm:inside(A[0],B)||inside(B[0],A)?0:Math.sqrt(best)}
 }
 // Export-only interpolation. The inner shell and all draft vertices stay fixed.
-function refineFace04(v,s,detail=true){
+// Re-evaluate the lip on the verified master. The editor's display buffers,
+// lighting and cut indices never enter the shell. Keep one undivided master
+// edge at the perimeter. Interior grid vertices are shared by both triangles.
+function closedPatch6(v,m){
+ const grid=mouthGrid6(),{W,H,U,V,C,R,N,id,points}=grid;
+ grid.prepare(v);
+ const surface=new Float32Array(3*N);
+ closedLips6(grid,m,surface);
+ // Crop to the active relief plus an undisturbed band of coarse cells.
+ let cols=0,top=H,bottom=0;
+ for(let j=1;j<R-1;j++)for(let i=1;i<C-1;i++){
+  const k=3*(j*C+i)+1;
+  if(Math.abs(surface[k]-points[k])<.0001)continue;
+  cols=Math.max(cols,Math.abs(i/U-W));
+  top=Math.min(top,j/V);bottom=Math.max(bottom,j/V);
+ }
+ if(!cols||top>=bottom)throw Error('闭口起伏采样异常');
+ cols=Math.min(W,Math.ceil(cols)+1);
+ top=Math.max(0,Math.floor(top)-1);bottom=Math.min(H,Math.ceil(bottom)+1);
+ const wide=2*cols*U,high=(bottom-top)*V,stride=wide+1;
+ const mask=new Uint8Array(v.length/3),tri=lipTriangles6(cols,bottom-top,U,V);
+ const start=top*V*C+(W-cols)*U;
+ const sample=(i,j)=>3*(start+j*C+i);
+ for(let j=top;j<=bottom;j++)for(let i=-cols;i<=cols;i++){
+  const k=id(i,j);
+  if(k>=mask.length||mask[k])throw Error('口周母模行表不匹配');
+  mask[k]=1;
+ }
+ // Reuse the original vertex numbers on the master lattice. At the outer
+ // band fade the spline into the straight boundary edges to avoid a ridge.
+ function append(vertices,faces){
+  const ids=new Uint32Array(stride*(high+1));
+  for(let j=0;j<=high;j++)for(let i=0;i<=wide;i++){
+   const coarse=!(i%U||j%V),outer=!i||!j||i===wide||j===high;
+   if(outer&&!coarse)continue;
+   const n=coarse?id(i/U-cols,j/V+top):vertices.length/3;
+   ids[j*stride+i]=n;
+   if(outer)continue;
+   const p=sample(i,j),fade=form4Ease(Math.min(i/U,(wide-i)/U,j/V,(high-j)/V));
+   for(let d=0;d<3;d++){
+    let x=surface[p+d];
+    if(fade<1){
+     const a=i%U/U,b=j%V/V,o=sample(i-i%U,j-j%V)+d;
+     const bilinear=(1-b)*((1-a)*points[o]+a*points[o+3*U])+b*((1-a)*points[o+3*C*V]+a*points[o+3*C*V+3*U]);
+     x=bilinear+(x-bilinear)*fade;
+    }
+    vertices[3*n+d]=x;
+   }
+  }
+  for(const index of tri)faces.push(ids[index]);
+ }
+ return {mask,append,quads:2*cols*(bottom-top),triangles:tri.length/3,
+         surface,points,start,wide,high,C};
+}
+
+// Reserve material on the inner wall only under the closed relief. For each
+// inner triangle test nearby outer surface samples against its actual plane
+// and edges. Accumulate the required Y displacement before applying it.
+function supportClosed6(w,patch){
+ const {surface,points,start,wide,high,C}=patch;
+ const radius=3.10,cap=1.6,cell=(x,z)=>Math.floor(x/4)*128+Math.floor(z/4);
+ const bins=new Map(),extra=new Float32Array(w.length/3);
+ for(let j=1;j<high;j++)for(let i=1;i<wide;i++){
+  const k=3*(start+j*C+i);
+  if(surface[k+1]-points[k+1]<.002)continue;
+  const key=cell(surface[k],surface[k+2]);
+  if(!bins.has(key))bins.set(key,[]);
+  bins.get(key).push(k);
+ }
+ const t=new THREE.Triangle(),p=new THREE.Vector3(),near=new THREE.Vector3();
+ for(let i=0;i<body.length;i+=3){
+  const a=body[i],b=body[i+1],c=body[i+2];
+  if(Math.abs(w[3*a])>48||w[3*a+1]>-56||w[3*a+2]>-78||w[3*a+2]<-157)continue;
+  t.a.fromArray(w,3*a);t.b.fromArray(w,3*b);t.c.fromArray(w,3*c);
+  const x0=Math.floor((Math.min(t.a.x,t.b.x,t.c.x)-radius)/4),x1=Math.floor((Math.max(t.a.x,t.b.x,t.c.x)+radius)/4);
+  const z0=Math.floor((Math.min(t.a.z,t.b.z,t.c.z)-radius)/4),z1=Math.floor((Math.max(t.a.z,t.b.z,t.c.z)+radius)/4);
+  let push=0;
+  for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){
+   const list=bins.get(x*128+z);if(!list)continue;
+   for(const k of list){
+    p.fromArray(surface,k);t.closestPointToPoint(p,near);
+    const d2=p.distanceToSquared(near);if(d2>=radius*radius)continue;
+    const d=Math.sqrt(d2),ny=(near.y-p.y)/d;
+    if(!(ny>.25))throw Error('闭口内壁朝向异常，请调整嘴型');
+    push=Math.max(push,(radius-d)/ny);
+   }
+  }
+  if(push)for(const k of [a,b,c])extra[k]=Math.max(extra[k],push);
+ }
+ // Spread the shoulder one ring. Never reduce a required correction.
+ const spread=extra.slice();
+ for(let i=0;i<body.length;i+=3){
+  const a=body[i],b=body[i+1],c=body[i+2],v=.48*Math.max(extra[a],extra[b],extra[c]);
+  if(v)for(const k of [a,b,c])spread[k]=Math.max(spread[k],v);
+ }
+ let peak=0,count=0;
+ for(let i=0;i<spread.length;i++)if(spread[i]){
+  if(spread[i]>cap)throw Error('闭口补厚超出局部限值，请减小嘴唇厚度或调整嘴型');
+  w[3*i+1]+=spread[i];peak=Math.max(peak,spread[i]);count++;
+ }
+ return {peak,count,cap};
+}
+
+function refineFace04(v,s,detail=true,closed=null,smooth=true){
  const m=spec(s),N=detail?6:3,weight=new Float32Array(nv),selected=new Uint8Array(q.length/4);
  // Bicubic patches require regular quad topology, even at extreme face settings.
  const valence=new Uint8Array(nv);
@@ -2767,7 +2882,7 @@ function refineFace04(v,s,detail=true){
  for(let i=0;i<nv;i++){
   const x=Math.abs(v[3*i]),t=-v[3*i+2],y=v[3*i+1];
   let d=Math.min(80-x,t-47,129-t,-58-y);
-  if(d<=0||valence[i]!==4)continue;
+  if(!smooth||closed?.mask[i]||d<=0||valence[i]!==4)continue;
   for(const [l,r,u,b] of boxes)d=Math.min(d,Math.max(l-x,x-r,u-t,t-b)-5);
   d=Math.min(d,Math.max(x-m.a-10,Math.abs(t-m.line(x))-m.h-8));
   weight[i]=ramp(d);
@@ -2860,16 +2975,23 @@ function refineFace04(v,s,detail=true){
    else rim.forEach((a,k)=>faces.push(grid[p+S+1],a,rim[(k+1)%rim.length]));
   }
  }
+ let removed6=0;
  // Retriangulate only the immediate neighbors in their original triangle planes.
  for(let i=0;i<body.length;i+=3)if(!selected[Math.floor(i/6)]){
   const a=body[i],b=body[i+1],c=body[i+2];
+  if(closed&&closed.mask[a]&&closed.mask[b]&&closed.mask[c]){removed6++;continue}
   const ab=edges.get(key(a,b)),bc=edges.get(key(b,c)),ca=edges.get(key(c,a));
   if(!ab&&!bc&&!ca){faces.push(a,b,c);continue}
   const loop=[a,...(ab||[]),b,...(bc||[]),c,...(ca||[])],o=vertices.length/3;
   for(let k=0;k<3;k++)vertices.push((v[3*a+k]+v[3*b+k]+v[3*c+k])/3);
   loop.forEach((id,j)=>faces.push(o,id,loop[(j+1)%loop.length]));
  }
- return {v:vertices,f:faces,stats:{quads:count,segments:3,fineQuads,maxOffset}};
+ if(closed){
+  if(removed6!==2*closed.quads)throw Error('闭口区域母模拓扑不同，已停止出件');
+  closed.append(vertices,faces);
+ }
+ return {v:vertices,f:faces,stats:{quads:count,segments:3,fineQuads,maxOffset,
+   ...(closed?{closedLipTriangles:closed.triangles}:{})}};
 }
 // Move only the nasal inner wall towards +Y. Keep X/Z, the outer mesh and
 // mouth interfaces fixed. Distances are to the deformed, pre-cut exterior.
@@ -3314,9 +3436,11 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
   }
  }
  for(let i=0;i<v.length;i+=3){let blend=Math.max(0,Math.min(1,(54-Math.abs(v[i]))/14,(-v[i+2]-88)/12,(144+v[i+2])/12,(-v[i+1]-62)/11));blend*=blend*(3-2*blend);for(let j=0;j<3;j++)w[i+j]=v[i+j]-3.15*nrm[i+j]*(1-blend)+(j===1?3.38*blend:0)}
- const refined=smooth?refineFace04(v,s,detail):null;
+ const closed6=s.mouth[1]?null:closedPatch6(v,spec(s));
+ const refined=smooth||closed6?refineFace04(v,s,detail,closed6,smooth):null;
  const nose=reinforce?noseWall05(w,refined||{v,f:body},s):null;
  const chin=lower?chinWall91(w,v,nrm,s):null;
+ if(closed6&&lower)chin.closed6=supportClosed6(w,closed6);
  let outer=refined?mesh(refined.v,refined.f):mesh(v,body),inner=mesh(w,body);verify(outer,'外表面');verify(inner,'内表面');let neck;
  const kit=ashe?asheFixture():null;
  if(a2){stage('随形颈缘 · 下颌与耳后过渡');neck=kit.prepare111()}else if(bevel){
@@ -3656,29 +3780,7 @@ function vents111(steps=9){
  let step=verify(mesh(p.socket.v,p.socket.f),'随形台阶');
  let g=front.genus();front=verify(add(front,step),'前脸一体台阶');if(front.genus()!==g)throw Error('台阶与前脸衔接异常，请调整嘴部');
  ins=verify(mesh(p.bowl.v,p.bowl.f),'口腔');checkGap(front,ins,'口腔');
- }else{
-  // Preserve the original groove when possible. A nearly coincident Boolean
-  // intersection can leave a microscopic triangle on the shallow mouth line.
-  const uncut=front,half=.74*(1+.0029*m.thickness),ts=Array.from({length:13},(_,i)=>half*(i/6-1));
-  function tinyGrooveFace(mm){
-   const v=mm.vertProperties,f=mm.triVerts;
-   for(let i=0;i<f.length;i+=3){
-    const a=3*f[i],b=3*f[i+1],c=3*f[i+2];
-    if(Math.abs(v[a])>m.a+1||v[a+1]>-62||Math.abs(-v[a+2]-m.line(v[a]))>half+1)continue;
-    const u=v[b]-v[a],d=v[b+1]-v[a+1],w=v[b+2]-v[a+2];
-    const x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2];
-    if((d*z-w*y)**2+(w*x-u*z)**2+(u*y-d*x)**2<=1e-16)return true;
-   }
-   return false;
-  }
-  for(const spans of [96,100,104,108]){
-   const tool=solid(F),xvals=Array.from({length:spans+1},(_,i)=>m.a*(2*i/spans-1));
-   tool.strip(xvals,ts,(x,t)=>[m.line(x)+t,-2,.35-1.04*(t/half)**2-.85*(x/m.a)**8],()=>0);
-   const g=tool.finish(),candidate=verify(sub(uncut,mesh(g.v,g.f)),'浅嘴线 '+spans);
-   if(candidate.genus()!==uncut.genus())throw Error('浅嘴线改变了壳体孔数，请调整嘴型');
-   if(!tinyGrooveFace(candidate.getMesh())){front=candidate;break}
-  }
-  if(front===uncut)throw Error('浅嘴线多次采样仍产生极小面，请调整嘴宽或嘴角后重试');
+
  }
  if(kit){
    front=kit.install(front,0);back=kit.install(back,1);
@@ -3774,7 +3876,7 @@ function fullFiles04(s,out,settings,report){let files={},txt=fflate.strToU8;let 
   files['hardware.json']=txt(J(out.ashe.hardware));
  }
  if(settings){
-  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P5-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
+  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P6-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
   info.push('台阶加宽与下巴补厚 '+(settings.chin?'开':'关')+' · 口腔背面补厚 '+(settings.insertBack?'开':'关')+' · 分区减面 '+(settings.reduce?'开':'关'));
  }
  for(let k of ['front','back','insert'])if(out[k]){let g=out[k];files[k+'.stl']=binary(g);info.push(k+'   '+g.f.length/3+' triangles')}
@@ -4694,7 +4796,7 @@ function showFit103(f){
 }
 
 function reportFor(status,result,error=''){
- return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P5-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:3,samplesPerPart:8000},results:result||null};
+ return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P6-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:3,samplesPerPart:8000},results:result||null};
 }
 function setupExports(out,s){
  meshOutput=out;modelState=s;exportsBox.replaceChildren();
@@ -5488,8 +5590,7 @@ $('run4').onclick=async()=>{
   msg.textContent='准备生成前后壳…';
   const {out,result}=await generate105(s,options,fitSettings,phase=>{msg.textContent=phase;});
   if(result.fit.positions.some(r=>r.crossings||r.below20||r.afterLining<0))result.warning=true;
-  const groove=(out.log||[]).filter(r=>r[0].startsWith('浅嘴线 '));
-  result.grooveSegments=groove.map(r=>Number(r[0].split(' ')[1]));
+  result.grooveSegments=[];
   result.smoothing=out.smoothing||null;
   result.nose=out.nose||null;
   result.chin=out.chin||null;
@@ -5565,10 +5666,16 @@ $('run4').onclick=async()=>{
     '内壁向佩戴者方向最多移动 '+fmt(maxShift)+' mm。请试配鼻部和内衬，实际出件仍需复核。'
    ],after.below?'warn':'good');
   }else row('鼻部补厚已关闭',['保留原内壁，请复核鼻下厚度。'],'warn');
-  if(out.smoothing&&options.detail)row('鼻尖局部细分',['细分为 6 × 6 的曲面块共 '+out.smoothing.fineQuads+' 块。请结合实际切片复核。'],'good');
-  if(out.smoothing)row('鼻部与脸颊光顺',['细分 '+out.smoothing.quads+' 个四边面 · 新增点相对原三角面的最大插值位移 '+fmt(out.smoothing.maxOffset)+' mm'],'good');
-  else row('光顺已关闭',['使用原始外表面网格。'],'good');
-  if(groove.length>1)row('嘴线局部重采样',['检测到极小三角面，已重算嘴线并重新检查。采样段数 '+result.grooveSegments.join(' → ')+'。'],'good');
+  if(out.smoothing&&options.smooth&&options.detail)row('鼻尖局部细分',['细分为 6 × 6 的曲面块共 '+out.smoothing.fineQuads+' 块。请结合实际切片复核。'],'good');
+  if(out.smoothing&&options.smooth)row('鼻部与脸颊光顺',['细分 '+out.smoothing.quads+' 个四边面 · 新增点相对原三角面的最大插值位移 '+fmt(out.smoothing.maxOffset)+' mm'],'good');
+  else row('光顺已关闭',['鼻部和脸颊保留母模网格。'],'good');
+  if(out.smoothing?.closedLipTriangles){
+   const gain=result.chin?.closed6;
+   row('立体闭口 · 前壳',[
+    '上下唇和嘴角已生成在前壳上。预览阴影不参与打印。',
+    gain?'闭口额外补厚最多 '+fmt(gain.peak,3)+' mm，请核对内衬净空。':'下巴补厚已关闭，请检查唇部薄壁。'
+   ],gain?'good':'warn');
+  }
   report=reportFor(result.blocked?'blocked':result.warning?'review-required':'preflight-completed',result);
   if(result.blocked){msg.textContent='几何预检阻止导出 · 先修复或重新检测';return}
   setupExports(out,s);if(out.ashe)showAshe(out);$('get4').textContent='下载整套 STL（ZIP）';
@@ -5783,19 +5890,17 @@ function lipTriangles6(W,H,U,V){
  for(let j=1;j<R-2;j++)for(let i=1;i<C-2;i++){const a=j*C+i;tri.push(a,a+C,a+C+1,a,a+C+1,a+1)}
  return new Uint32Array(tri);
 }
-function closedLips6(grid,m,positions,colors){
- const {U,V,C,R,points}=grid,A=m.a;
+function lipProfile6(m){
+ const A=m.a;
  const bell=x=>Math.exp(-x*x),smooth=(x,a,b)=>form4Ease((x-a)/(b-a));
  const h=m.thickness*.01,volume=1+.45*h,rs=1+.24*h;
  const gain=clamp(m.a/14,.58,1);
  const bow=clamp(m.lift/1.43,0,1),smile=clamp(m.bend/4.6,0,1);
  const fullness=clamp(h,0,1)*(1-smile);
  const line=x=>m.cy-m.bend*(x/m.a)**2+m.flow(x)-.64*gain*bow*bell(x/(.225*A));
- positions.set(points);
- for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
-  const x=points[k*3],y=points[k*3+1],t=-points[k*3+2],f=Math.abs(x/A);
-  if(f>1.22||Math.abs(t-m.cy)>20)continue;
-  const edge=smooth(Math.min(i,C-1-i),0,2*U)*smooth(Math.min(j,R-1-j),0,2*V);
+ return (x,t,edge=1,colors=null,k=0)=>{
+  const f=Math.abs(x/A);
+  if(f>1.22||Math.abs(t-m.cy)>20)return 0;
   // Follow the local normal to the smile, continuing its slope past the
   // corner while the relief tapers out. Never clamp the centreline there.
   const slope=(line(x+.1)-line(x-.1))*5,r=(t-line(x))/Math.hypot(1,slope);
@@ -5808,11 +5913,21 @@ function closedLips6(grid,m,positions,colors){
   const lower=(.42+.33*fullness)*core*bell((r-2.34*w)/(1.82*w));
   const pocket=(.16+.14*smile)*end*bell(r/(1.56*rs))*(1-smooth(f,1,1.22));
   const delta=turn+dip+pocket-size*(upper+lower)*(1-smooth(f,.67,1.02));
-  positions[k*3+1]=y+edge*delta;
   if(colors){
    const ao=.19*fold*bell(q*.79)+.04*end*bell(r/1.6)*(1-smooth(f,1,1.22));
    colors[k*3]=colors[k*3+1]=colors[k*3+2]=1-edge*ao;
   }
+  return edge*delta;
+ };
+}
+function closedLips6(grid,m,positions,colors){
+ const {U,V,C,R,points}=grid,profile=lipProfile6(m);
+ positions.set(points);
+ for(let j=0,k=0;j<R;j++)for(let i=0;i<C;i++,k++){
+  const x=points[k*3],t=-points[k*3+2];
+  if(Math.abs(x)>m.a*1.22||Math.abs(t-m.cy)>20)continue;
+  const edge=form4Ease(Math.min(i,C-1-i)/(2*U))*form4Ease(Math.min(j,R-1-j)/(2*V));
+  positions[k*3+1]+=profile(x,t,edge,colors,k);
  }
 }
 
@@ -5980,8 +6095,12 @@ function shutPanel(s,quick){
  const m=spec(s),F=field(s);F.unsafe=false;
  const {a,cy,bend,line}=m,limit=a+5.5,B=6.5,mat=solid(F),n=quick?60:112;
  const xs=[...Array.from({length:8},(_,i)=>-a-5.5*(8-i)/8),...Array.from({length:n+1},(_,i)=>-a*Math.cos(i*Math.PI/n)),...Array.from({length:8},(_,i)=>a+5.5*(i+1)/8)];
- let rs=[0,.21,.5,.8,1.2,1.8,2.5,3.2,4,4.8,5.6,6.5];rs=rs.slice(1).reverse().map(v=>-v).concat(rs);
- mat.strip(xs,rs,(x,r)=>[line(x)+r,.34*Math.exp(-Math.pow(r/(.44*(1+.0029*m.thickness)),2))*Math.max(0,1-Math.pow(x/a,6)),3.4],()=>0);
+ const profile=lipProfile6(m);
+ const rs=Array.from({length:53},(_,i)=>(i-26)*.25);
+ mat.strip(xs,rs,(x,r)=>{
+  const t=line(x)+r;
+  return [t,profile(x,t),4.35];
+ },()=>0);
  return {plate:mat.finish(),bowl:null,m,unsafe:!!F.unsafe,B,limit};
 }
 
@@ -6518,7 +6637,110 @@ function gap2D(A,B){
  return {p,q,mm:inside(A[0],B)||inside(B[0],A)?0:Math.sqrt(best)}
 }
 // Export-only interpolation. The inner shell and all draft vertices stay fixed.
-function refineFace04(v,s,detail=true){
+// Re-evaluate the lip on the verified master. The editor's display buffers,
+// lighting and cut indices never enter the shell. Keep one undivided master
+// edge at the perimeter. Interior grid vertices are shared by both triangles.
+function closedPatch6(v,m){
+ const grid=mouthGrid6(),{W,H,U,V,C,R,N,id,points}=grid;
+ grid.prepare(v);
+ const surface=new Float32Array(3*N);
+ closedLips6(grid,m,surface);
+ // Crop to the active relief plus an undisturbed band of coarse cells.
+ let cols=0,top=H,bottom=0;
+ for(let j=1;j<R-1;j++)for(let i=1;i<C-1;i++){
+  const k=3*(j*C+i)+1;
+  if(Math.abs(surface[k]-points[k])<.0001)continue;
+  cols=Math.max(cols,Math.abs(i/U-W));
+  top=Math.min(top,j/V);bottom=Math.max(bottom,j/V);
+ }
+ if(!cols||top>=bottom)throw Error('闭口起伏采样异常');
+ cols=Math.min(W,Math.ceil(cols)+1);
+ top=Math.max(0,Math.floor(top)-1);bottom=Math.min(H,Math.ceil(bottom)+1);
+ const wide=2*cols*U,high=(bottom-top)*V,stride=wide+1;
+ const mask=new Uint8Array(v.length/3),tri=lipTriangles6(cols,bottom-top,U,V);
+ const start=top*V*C+(W-cols)*U;
+ const sample=(i,j)=>3*(start+j*C+i);
+ for(let j=top;j<=bottom;j++)for(let i=-cols;i<=cols;i++){
+  const k=id(i,j);
+  if(k>=mask.length||mask[k])throw Error('口周母模行表不匹配');
+  mask[k]=1;
+ }
+ // Reuse the original vertex numbers on the master lattice. At the outer
+ // band fade the spline into the straight boundary edges to avoid a ridge.
+ function append(vertices,faces){
+  const ids=new Uint32Array(stride*(high+1));
+  for(let j=0;j<=high;j++)for(let i=0;i<=wide;i++){
+   const coarse=!(i%U||j%V),outer=!i||!j||i===wide||j===high;
+   if(outer&&!coarse)continue;
+   const n=coarse?id(i/U-cols,j/V+top):vertices.length/3;
+   ids[j*stride+i]=n;
+   if(outer)continue;
+   const p=sample(i,j),fade=form4Ease(Math.min(i/U,(wide-i)/U,j/V,(high-j)/V));
+   for(let d=0;d<3;d++){
+    let x=surface[p+d];
+    if(fade<1){
+     const a=i%U/U,b=j%V/V,o=sample(i-i%U,j-j%V)+d;
+     const bilinear=(1-b)*((1-a)*points[o]+a*points[o+3*U])+b*((1-a)*points[o+3*C*V]+a*points[o+3*C*V+3*U]);
+     x=bilinear+(x-bilinear)*fade;
+    }
+    vertices[3*n+d]=x;
+   }
+  }
+  for(const index of tri)faces.push(ids[index]);
+ }
+ return {mask,append,quads:2*cols*(bottom-top),triangles:tri.length/3,
+         surface,points,start,wide,high,C};
+}
+
+// Reserve material on the inner wall only under the closed relief. For each
+// inner triangle test nearby outer surface samples against its actual plane
+// and edges. Accumulate the required Y displacement before applying it.
+function supportClosed6(w,patch){
+ const {surface,points,start,wide,high,C}=patch;
+ const radius=3.10,cap=1.6,cell=(x,z)=>Math.floor(x/4)*128+Math.floor(z/4);
+ const bins=new Map(),extra=new Float32Array(w.length/3);
+ for(let j=1;j<high;j++)for(let i=1;i<wide;i++){
+  const k=3*(start+j*C+i);
+  if(surface[k+1]-points[k+1]<.002)continue;
+  const key=cell(surface[k],surface[k+2]);
+  if(!bins.has(key))bins.set(key,[]);
+  bins.get(key).push(k);
+ }
+ const t=new THREE.Triangle(),p=new THREE.Vector3(),near=new THREE.Vector3();
+ for(let i=0;i<body.length;i+=3){
+  const a=body[i],b=body[i+1],c=body[i+2];
+  if(Math.abs(w[3*a])>48||w[3*a+1]>-56||w[3*a+2]>-78||w[3*a+2]<-157)continue;
+  t.a.fromArray(w,3*a);t.b.fromArray(w,3*b);t.c.fromArray(w,3*c);
+  const x0=Math.floor((Math.min(t.a.x,t.b.x,t.c.x)-radius)/4),x1=Math.floor((Math.max(t.a.x,t.b.x,t.c.x)+radius)/4);
+  const z0=Math.floor((Math.min(t.a.z,t.b.z,t.c.z)-radius)/4),z1=Math.floor((Math.max(t.a.z,t.b.z,t.c.z)+radius)/4);
+  let push=0;
+  for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){
+   const list=bins.get(x*128+z);if(!list)continue;
+   for(const k of list){
+    p.fromArray(surface,k);t.closestPointToPoint(p,near);
+    const d2=p.distanceToSquared(near);if(d2>=radius*radius)continue;
+    const d=Math.sqrt(d2),ny=(near.y-p.y)/d;
+    if(!(ny>.25))throw Error('闭口内壁朝向异常，请调整嘴型');
+    push=Math.max(push,(radius-d)/ny);
+   }
+  }
+  if(push)for(const k of [a,b,c])extra[k]=Math.max(extra[k],push);
+ }
+ // Spread the shoulder one ring. Never reduce a required correction.
+ const spread=extra.slice();
+ for(let i=0;i<body.length;i+=3){
+  const a=body[i],b=body[i+1],c=body[i+2],v=.48*Math.max(extra[a],extra[b],extra[c]);
+  if(v)for(const k of [a,b,c])spread[k]=Math.max(spread[k],v);
+ }
+ let peak=0,count=0;
+ for(let i=0;i<spread.length;i++)if(spread[i]){
+  if(spread[i]>cap)throw Error('闭口补厚超出局部限值，请减小嘴唇厚度或调整嘴型');
+  w[3*i+1]+=spread[i];peak=Math.max(peak,spread[i]);count++;
+ }
+ return {peak,count,cap};
+}
+
+function refineFace04(v,s,detail=true,closed=null,smooth=true){
  const m=spec(s),N=detail?6:3,weight=new Float32Array(nv),selected=new Uint8Array(q.length/4);
  // Bicubic patches require regular quad topology, even at extreme face settings.
  const valence=new Uint8Array(nv);
@@ -6531,7 +6753,7 @@ function refineFace04(v,s,detail=true){
  for(let i=0;i<nv;i++){
   const x=Math.abs(v[3*i]),t=-v[3*i+2],y=v[3*i+1];
   let d=Math.min(80-x,t-47,129-t,-58-y);
-  if(d<=0||valence[i]!==4)continue;
+  if(!smooth||closed?.mask[i]||d<=0||valence[i]!==4)continue;
   for(const [l,r,u,b] of boxes)d=Math.min(d,Math.max(l-x,x-r,u-t,t-b)-5);
   d=Math.min(d,Math.max(x-m.a-10,Math.abs(t-m.line(x))-m.h-8));
   weight[i]=ramp(d);
@@ -6624,16 +6846,23 @@ function refineFace04(v,s,detail=true){
    else rim.forEach((a,k)=>faces.push(grid[p+S+1],a,rim[(k+1)%rim.length]));
   }
  }
+ let removed6=0;
  // Retriangulate only the immediate neighbors in their original triangle planes.
  for(let i=0;i<body.length;i+=3)if(!selected[Math.floor(i/6)]){
   const a=body[i],b=body[i+1],c=body[i+2];
+  if(closed&&closed.mask[a]&&closed.mask[b]&&closed.mask[c]){removed6++;continue}
   const ab=edges.get(key(a,b)),bc=edges.get(key(b,c)),ca=edges.get(key(c,a));
   if(!ab&&!bc&&!ca){faces.push(a,b,c);continue}
   const loop=[a,...(ab||[]),b,...(bc||[]),c,...(ca||[])],o=vertices.length/3;
   for(let k=0;k<3;k++)vertices.push((v[3*a+k]+v[3*b+k]+v[3*c+k])/3);
   loop.forEach((id,j)=>faces.push(o,id,loop[(j+1)%loop.length]));
  }
- return {v:vertices,f:faces,stats:{quads:count,segments:3,fineQuads,maxOffset}};
+ if(closed){
+  if(removed6!==2*closed.quads)throw Error('闭口区域母模拓扑不同，已停止出件');
+  closed.append(vertices,faces);
+ }
+ return {v:vertices,f:faces,stats:{quads:count,segments:3,fineQuads,maxOffset,
+   ...(closed?{closedLipTriangles:closed.triangles}:{})}};
 }
 // Move only the nasal inner wall towards +Y. Keep X/Z, the outer mesh and
 // mouth interfaces fixed. Distances are to the deformed, pre-cut exterior.
@@ -7090,7 +7319,8 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
   }
  }
  for(let i=0;i<v.length;i+=3){let blend=Math.max(0,Math.min(1,(54-Math.abs(v[i]))/14,(-v[i+2]-88)/12,(144+v[i+2])/12,(-v[i+1]-62)/11));blend*=blend*(3-2*blend);for(let j=0;j<3;j++)w[i+j]=v[i+j]-3.15*nrm[i+j]*(1-blend)+(j===1?3.38*blend:0)}
- const refined=smooth?refineFace04(v,s,detail):null;
+ const closed6=s.mouth[1]?null:closedPatch6(v,spec(s));
+ const refined=smooth||closed6?refineFace04(v,s,detail,closed6,smooth):null;
  const nose=reinforce?noseWall05(w,refined||{v,f:body},s):null;
  const chin=lower?chinWall91(w,v,nrm,s):null;
  if(lower&&!s.mouth[1]&&s.lip4.some(Boolean)&&nose?.after.below){
@@ -7124,6 +7354,7 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
    if(extra>0)w[i+1]+=Math.max(0,Math.min(extra,fieldTrial(x,t)+4.95-w[i+1]));
  }
  }
+ if(closed6&&lower)chin.closed6=supportClosed6(w,closed6);
  let outer=refined?mesh(refined.v,refined.f):mesh(v,body),inner=mesh(w,body);verify(outer,'外表面');verify(inner,'内表面');let neck;
  const kit=ashe?asheFixture():null;
  if(a2){stage('随形颈缘 · 下颌与耳后过渡');neck=kit.prepare111()}else if(bevel){
@@ -7463,29 +7694,7 @@ function vents111(steps=9){
  let step=verify(mesh(p.socket.v,p.socket.f),'随形台阶');
  let g=front.genus();front=verify(add(front,step),'前脸一体台阶');if(front.genus()!==g)throw Error('台阶与前脸衔接异常，请调整嘴部');
  ins=verify(mesh(p.bowl.v,p.bowl.f),'口腔');checkGap(front,ins,'口腔');
- }else{
-  // Preserve the original groove when possible. A nearly coincident Boolean
-  // intersection can leave a microscopic triangle on the shallow mouth line.
-  const uncut=front,half=.74*(1+.0029*m.thickness),ts=Array.from({length:13},(_,i)=>half*(i/6-1));
-  function tinyGrooveFace(mm){
-   const v=mm.vertProperties,f=mm.triVerts;
-   for(let i=0;i<f.length;i+=3){
-    const a=3*f[i],b=3*f[i+1],c=3*f[i+2];
-    if(Math.abs(v[a])>m.a+1||v[a+1]>-62||Math.abs(-v[a+2]-m.line(v[a]))>half+1)continue;
-    const u=v[b]-v[a],d=v[b+1]-v[a+1],w=v[b+2]-v[a+2];
-    const x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2];
-    if((d*z-w*y)**2+(w*x-u*z)**2+(u*y-d*x)**2<=1e-16)return true;
-   }
-   return false;
-  }
-  for(const spans of [96,100,104,108]){
-   const tool=solid(F),xvals=Array.from({length:spans+1},(_,i)=>m.a*(2*i/spans-1));
-   tool.strip(xvals,ts,(x,t)=>[m.line(x)+t,-2,.35-1.04*(t/half)**2-.85*(x/m.a)**8],()=>0);
-   const g=tool.finish(),candidate=verify(sub(uncut,mesh(g.v,g.f)),'浅嘴线 '+spans);
-   if(candidate.genus()!==uncut.genus())throw Error('浅嘴线改变了壳体孔数，请调整嘴型');
-   if(!tinyGrooveFace(candidate.getMesh())){front=candidate;break}
-  }
-  if(front===uncut)throw Error('浅嘴线多次采样仍产生极小面，请调整嘴宽或嘴角后重试');
+
  }
  if(kit){
    front=kit.install(front,0);back=kit.install(back,1);
@@ -7738,7 +7947,7 @@ function buildAshe3018(K,state,progress,o,master){
  const a=out.ashe;
  if(a.sideWidth!==0||a.mounts.length!==2||a.holes.length!==8||a.slots.length!==3||a.portCenters.length!==58)
   throw Error('拆件接口不完整，已停止导出');
- a.rearW0={id:'Ashe-3018-W0-P5-AS1-R12',physicalFit:'unverified',perSculpt:true};a.supportedSmile=!!supportLab;
+ a.rearW0={id:'Ashe-3018-W0-P6-AS1-R12',physicalFit:'unverified',perSculpt:true};a.supportedSmile=!!supportLab;
  return out;
 }
 </script></body></html>
