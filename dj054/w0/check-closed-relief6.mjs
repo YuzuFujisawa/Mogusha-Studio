@@ -2,7 +2,7 @@
 // patch, never on the sparse master (which may also drive an open mouth).
 import assert from 'node:assert/strict';
 import {block,read} from '../ashe3018-model.mjs';
-import {editor} from './mouth-fixture6.mjs';
+import {editor, closedExamples6, legacySweet6} from './mouth-fixture6.mjs';
 const page=read('../Mogusha.html');
 const worker=new Function('self',[
   ...['studio-three','studio-compress','studio-model-data','print105-model'].map(id=>block(page,id)),
@@ -86,9 +86,13 @@ for(const mouth of [[0,0,0,0,0,12,30],[15,0,68,0,20,17,35],[34,0,46,0,66,12,30]]
 console.log('Closed relief, legacy arrays and switch order OK. Central relief in mm:',
             a.height.toFixed(3),b.height.toFixed(3));
 
-// The three fine presets are continuous combinations of existing sliders.
+// The two fine presets and one legacy draft use existing sliders.
 // Check the seam on the dense surface as well as the curve used by the UI.
-const expressions=editor.lipExamples4.map(([name,mouth,lip4])=>{
+const oldDraft=worker.clean({...worker.empty(),mouth:[...legacySweet6[1],12,30],lip4:legacySweet6[2]});
+assert.deepEqual(oldDraft.mouth,[...legacySweet6[1],12,30]);
+assert.deepEqual(oldDraft.lip4,legacySweet6[2]);
+checkClosed(oldDraft);
+const expressions=closedExamples6.map(([name,mouth,lip4])=>{
   const s=empty();
   s.mouth.splice(0,5,...mouth);
   s.lip4=lip4.slice();
@@ -118,11 +122,11 @@ const expressions=editor.lipExamples4.map(([name,mouth,lip4])=>{
   assert.deepEqual(preview(s),p,name+' changed after reopening');
   return up;
 });
-const [cat,sweet,pout]=expressions;
+const [cat,pout,sweet]=expressions;
 assert(cat(0)-cat(.4)>1 && cat(.8)>cat(0),'missing central cat arch');
 assert(sweet(0)===0 && sweet(.8)>2.8 && sweet(1)>4.3,'sweet corners too flat');
 assert(pout(.45)>pout(0)+.4 && pout(1)>-1.5 && pout(1)<-.8,'pursed arc lost');
-console.log('Fine presets: five seam sections each, expressive arcs and reopening OK');
+console.log('Fine presets and legacy draft: five seam sections each, expressive arcs and reopening OK');
 
 // Compare the mean forward position in a fixed central strip and at
 // each corner. Use the final surface, including both coarse and fine fields.
@@ -140,7 +144,7 @@ function projection(p,m){
   return sum.map((v,i)=>v/count[i]);
 }
 const variants=[...mouthPresets.slice(0,2).map(([name,...m])=>[name,m,[0,0,0]]),
-                ...editor.lipExamples4];
+                ...closedExamples6];
 for(const [name,mouth,lip] of variants){
   const s=empty();
   s.mouth.splice(0,5,...mouth);
@@ -165,4 +169,4 @@ for(const [name,mouth,lip] of variants){
   }
   assert.deepEqual(sample(0),zero,name+' stale volume on reset');
 }
-console.log('Five closed expressions at 11 thickness values: stable arc, centre and both corners OK');
+console.log('Four closed presets and one legacy draft at 11 thickness values: stable arc, centre and both corners OK');

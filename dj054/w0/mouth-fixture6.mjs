@@ -21,3 +21,7 @@ const source = [
     previewArch, showWell, oralGroup, disposeGroup, pos, base, body, q, updateMesh};`
 ].join('\n;\n');
 export const editor = new Function('self', source)(globalThis);
+
+// Legacy numerical state retained for regression tests after removing the preset.
+export const legacySweet6=['旧闭口存档',[21,0,65,0,4],[0,44,18]];
+export const closedExamples6=[...editor.lipExamples4,legacySweet6];

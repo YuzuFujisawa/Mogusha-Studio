@@ -1,13 +1,13 @@
 // Run with Node 24: quick shell, coupon and preview checks by default.
-// --print also runs the real W0 worker on each closed preset, in memory.
+// --print also runs the real W0 worker on each closed preset and a legacy draft, in memory.
 // --limits adds two combinations of width, height, bend and thickness limits.
-// --thickness adds opposite slider limits for each of the five presets.
+// --thickness adds opposite slider limits for each of the closed cases.
 // --prefix=... reads previously generated <prefix>-<id>.stl instead.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
 import {block, read} from '../ashe3018-model.mjs';
-import {editor} from './mouth-fixture6.mjs';
+import {editor, legacySweet6} from './mouth-fixture6.mjs';
 import probe from './probe.js';
 
 const page=read('../Mogusha.html'), get=id=>block(page,id);
@@ -17,7 +17,8 @@ const api=new Function('self',[
 ].join('\n;\n'))(globalThis);
 const {empty,lipSkin5:skin,mouthPresets,lipExamples4}=editor;
 const cases=[['100',mouthPresets[0].slice(1)],['smile',mouthPresets[1].slice(1)],
-  ...lipExamples4.map(([,m,l],i)=>[['cat5','joy4','pout4'][i],m,l])];
+  ...lipExamples4.map(([name,m,l])=>[{'猫嘴':'cat5','嘟嘴':'pout4'}[name],m,l]),
+  ['joy4',legacySweet6[1],legacySweet6[2]]];
 if(process.argv.includes('--thickness')){
  for(const [id,m,l=[0,0,0]] of cases.slice()){
   cases.push([id+'-thin',m,[l[0],l[1],-100]],[id+'-thick',m,[l[0],l[1],100]]);

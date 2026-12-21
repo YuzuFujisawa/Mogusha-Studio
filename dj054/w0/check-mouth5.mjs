@@ -2,13 +2,13 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {editor} from './mouth-fixture6.mjs';
+import {editor, closedExamples6} from './mouth-fixture6.mjs';
 const {empty, mouthPresets, lipExamples4, lipSkin5: skin, spec, field, lipRing, lipRoll, relief,
     previewArch, showWell, oralGroup, disposeGroup, pos, base, body, q, updateMesh} = editor;
 const {W, H, U, V, C, N, geo} = skin;
 assert.equal(base.length / 3, 77540, 'unexpected P5 master');
 assert.equal(mouthPresets.length, 6);
-assert.equal(lipExamples4.length, 3);
+assert.deepEqual(lipExamples4.map(([name])=>name),['猫嘴','嘟嘴']);
 const original = [base, body, q].map(a => a.slice());
 const stress = process.argv.includes('--stress');
 function sampler(seed) {
@@ -100,7 +100,7 @@ function check(s, full = true) {
 }
 
 const cases = mouthPresets.map(([name,...m]) => [name, m, [0,0,0]]);
-for (const [name,m,lip] of lipExamples4) {
+for (const [name,m,lip] of closedExamples6) {
   cases.push([name,m,lip], [name+' open',[m[0],32,...m.slice(2)],lip]);
 }
 for (const x of [-100,100]) for (const y of [-100,100]) for (const open of [0,18,100]) {
