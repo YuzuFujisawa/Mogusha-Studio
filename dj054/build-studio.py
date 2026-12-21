@@ -83,6 +83,10 @@ from w0.print4 import integrate as print4
 from w0.p5 import integrate as p5
 s=p5(print4(ui4(p4(p3(integrate(s,w),w),w),w),w),w)
 cut('const fingers=new Map();','cv.onwheel=e=>',read('w0/gestures6.js'))
+# Follow the current mouth's height and facial depth in close-up only.
+change('let focusLips5=false;', 'let focusLips5=false;\n'+read('w0/camera6.js'))
+cut(' const eyeY5=focusLips5', 'syncOral(s,gap);paperUpdate(s);', ' aimPreview6(s);')
+change('group===3?-115:-53', 'group===3?0:-53')
 # Live range edits share the preview frame. Keep snapping the mouth input
 # immediately so a release between frames still uses the legal opening.
 change('function refresh(){let o=shape(state),b=o.box;',

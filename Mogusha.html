@@ -1285,8 +1285,7 @@ function draw(){pending=false;const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h
  if(group!==2){s.face=state.face.slice();s.contour=state.contour;s.nose4=state.nose4;s.side104=state.side104}if(group>=2)s.styles=state.styles;if(group<=2){s.mouth=state.mouth.slice();s.oral=state.oral;s.dent=state.dent.slice();s.toothGauge=state.toothGauge}else if(group===4){s.mouth=state.mouth.slice();s.oral=state.oral}}
  updateMesh(s);paint(s);let gap=split?39:0;face.visible=rear.visible=split;head.visible=!split;ears.position.y=face.position.y=-gap/2;rear.position.y=gap/2;
  const ratio=w/h,scale=Math.max(337/Math.max(.45,1-88/h),(321+gap)/ratio)/zoom;cam.left=-scale*ratio/2;cam.right=-cam.left;cam.top=scale/2;cam.bottom=-cam.top;cam.updateProjectionMatrix();cam.up.set(0,0,1);
- const eyeY5=focusLips5&&group===3?-102:21;
- cam.position.set(pan+900*Math.sin(yaw)*Math.cos(pitch),eyeY5-900*Math.cos(yaw)*Math.cos(pitch),center+900*Math.sin(pitch));cam.lookAt(pan,eyeY5,center);syncOral(s,gap);paperUpdate(s);rend.render(scene,cam);frameId++;
+ aimPreview6(s);syncOral(s,gap);paperUpdate(s);rend.render(scene,cam);frameId++;
  if(!rend.getContext().isContextLost()&&rend.info.render.triangles>0)globalThis.studioBoot?.frame()
 }
 function request(){
@@ -1319,7 +1318,29 @@ else window.addEventListener('resize',resizePreview);
 resizePreview();
 function selectRow(id,i){[...$(id).children].forEach((b,k)=>b.classList.toggle('on',k===i))}
 let focusLips5=false;
-function view(i){focusLips5=i===3&&group===3;sampleView=0;if(i===4&&split)i=0;split=i===4;selectRow('views',i);yaw=[0,.72,Math.PI/2,0,1.41][i];pitch=pan=0;zoom=i===3?(group===3?4.22:1.59):1;center=i===3?(group===3?-115:-53):0;if(i===3&&group<2&&eyeMode===3){zoom=1.66;center=-50}if(i===3&&group===2&&faceBank4===2){center=-74;zoom=2.12;yaw=.90;pan=-116}request()}
+// Orthographic close-up follows the opening, or the closed lip's centreline.
+// Keep the user's pan/height offsets relative to that focus.
+let mouthAnchor6=null;
+function aimPreview6(s){
+ let targetY=21,targetZ=center;
+ if(focusLips5&&group===3){
+  // Holding Compare changes the sculpt. Keep the same camera so the
+  // difference in expression is visible without a second camera jump.
+  if(!compare||!mouthAnchor6){
+   const m=spec(s),rim=lipRing(m,0,64);
+   let low=Infinity,high=-Infinity;
+   for(const [,t] of rim){low=Math.min(low,t);high=Math.max(high,t)}
+   const t=(low+high)/2;
+   mouthAnchor6=[field(s)(0,t),-t];
+  }
+  targetY=mouthAnchor6[0];targetZ+=mouthAnchor6[1];
+ }else mouthAnchor6=null;
+ cam.position.set(pan+900*Math.sin(yaw)*Math.cos(pitch),
+  targetY-900*Math.cos(yaw)*Math.cos(pitch),targetZ+900*Math.sin(pitch));
+ cam.lookAt(pan,targetY,targetZ);
+}
+
+function view(i){focusLips5=i===3&&group===3;sampleView=0;if(i===4&&split)i=0;split=i===4;selectRow('views',i);yaw=[0,.72,Math.PI/2,0,1.41][i];pitch=pan=0;zoom=i===3?(group===3?4.22:1.59):1;center=i===3?(group===3?0:-53):0;if(i===3&&group<2&&eyeMode===3){zoom=1.66;center=-50}if(i===3&&group===2&&faceBank4===2){center=-74;zoom=2.12;yaw=.90;pan=-116}request()}
 Array.from($('views').children).slice(0,4).forEach((b,i)=>b.onclick=()=>view(i));
 const fingers=new Map();
 let pinch6=null;
