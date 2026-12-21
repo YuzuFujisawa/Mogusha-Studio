@@ -5,7 +5,10 @@ src=Path(__file__).resolve().parents[1]/'Mogusha.html'
 class Studio(BaseHTTPRequestHandler):
  def do_HEAD(self):self.do_GET(True)
  def do_GET(self,head=False):
-  if self.headers.get('Host') not in ('127.0.0.1:8053','localhost:8053') or urlsplit(self.path).path!='/':return self.send_error(404)
+  if self.headers.get('Host') not in ('127.0.0.1:8053','localhost:8053'):
+   return self.send_error(404)
+  if urlsplit(self.path).path not in ('/', '/'+src.name):
+   return self.send_error(404)
   page=src.read_bytes()
   self.send_response(200)
   self.send_header('Content-Type','text/html; charset=utf-8')
@@ -15,4 +18,5 @@ class Studio(BaseHTTPRequestHandler):
   self.send_header('Referrer-Policy','no-referrer')
   self.end_headers()
   if not head:self.wfile.write(page)
-ThreadingHTTPServer(('127.0.0.1',8053),Studio).serve_forever()
+if __name__=='__main__':
+ ThreadingHTTPServer(('127.0.0.1',8053),Studio).serve_forever()
