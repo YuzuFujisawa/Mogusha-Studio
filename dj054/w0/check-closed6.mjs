@@ -1,0 +1,129 @@
+// Run with Node 24: quick shell, coupon and preview checks by default.
+// --print also runs the real W0 worker on each closed preset, in memory.
+// --limits adds two combinations of width, height, bend and thickness limits.
+// --prefix=... reads previously generated <prefix>-<id>.stl instead.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Worker} from 'node:worker_threads';
+import {block, read} from '../ashe3018-model.mjs';
+import {editor} from './mouth-fixture6.mjs';
+import probe from './probe.js';
+
+const page=read('../Mogusha.html'), get=id=>block(page,id);
+const api=new Function('self',[
+  ...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
+  'return {pos,nv,sculpt104,refineFace04,closedPatch6,spec,shutPanel,audit,binary};'
+].join('\n;\n'))(globalThis);
+const {empty,lipSkin5:skin,mouthPresets,lipExamples4}=editor;
+const cases=[['100',mouthPresets[0].slice(1)],['smile',mouthPresets[1].slice(1)],
+  ...lipExamples4.map(([,m,l],i)=>[['cat5','joy4','pout4'][i],m,l])];
+if(process.argv.includes('--limits'))cases.push(
+ ['tiny',[-100,0,100,100,0],[100,100,-100]],
+ ['wide6',[100,0,-100,-100,0],[100,-100,100]]
+);
+const prefix=process.argv.find(x=>x.startsWith('--prefix='))?.slice(9);
+const full=process.argv.includes('--print');
+assert(!(full&&prefix));
+
+// The same production closure and WASM bytes used by the webpage. Set only
+// the worker transport and environment. No STL or user state written to disk.
+function fabricate(state,master){
+ const script=`
+ const {workerData:d,parentPort}=require('node:worker_threads'),vm=require('node:vm');
+ globalThis.self=globalThis;
+ globalThis.location={href:d.url};
+ globalThis.module=globalThis.exports=undefined;
+ globalThis.input6=d.input;
+ globalThis.postMessage=m=>{
+  if(m.phase)return;
+  if(!m.out)return parentPort.postMessage(m);
+  const r=m.result,front=r.parts.front.result;
+  parentPort.postMessage({bytes:binary(m.out.front),blocked:r.blocked,warning:r.warning,
+    local:front.wall.perioral4,self:front.selfIntersection,assembly:r.assembly.pairs});
+ };
+ vm.runInThisContext(d.js+'\\n;input6.options=fixture("100").opt;job105({data:input6});',{
+  filename:'Mogusha-worker.js',importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
+ });`;
+ const worker=new Worker(script,{eval:true,workerData:{
+  url:new URL('../../Mogusha.html',import.meta.url).href,js:probe.source(get),
+  input:{s:state,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}
+ }});
+ return new Promise((resolve,reject)=>{
+  worker.once('error',reject);
+  worker.once('message',r=>{worker.terminate();r.error?reject(Error(r.error)):resolve(r)});
+ });
+}
+
+// Intersect rays parallel to Y through actual preview vertices. Use the
+// outermost hit, including any duplicate layer that covers the lips.
+function compare(stl,m){
+ const bytes=new DataView(stl.buffer,stl.byteOffset,stl.byteLength);
+ const nf=bytes.getUint32(80,true);
+ assert.equal(bytes.byteLength,84+50*nf);
+ const p=skin.geo.attributes.position.array, bins=new Map(), hits=new Map();
+ const bin=(x,z)=>Math.floor(x)*512+Math.floor(z);
+ let inward=0,outward=0;
+ for(let k=0;k<skin.N*3;k+=3){
+  const delta=p[k+1]-skin.points[k+1];
+  if(Math.abs(delta)<.002)continue;
+  const b=bin(p[k],p[k+2]);
+  if(!bins.has(b))bins.set(b,[]);
+  bins.get(b).push(k);hits.set(k,Infinity);
+  inward=Math.max(inward,delta);outward=Math.max(outward,-delta);
+ }
+ const f=i=>bytes.getFloat32(i,true);
+ for(let i=96;i<bytes.byteLength;i+=50){
+  const x=f(i),y=f(i+4),z=f(i+8);
+  if(y>-50||Math.abs(x)>m.a+20||Math.abs(z+m.cy)>38)continue;
+  const u=f(i+12),v=f(i+16),w=f(i+20),r=f(i+24),s=f(i+28),t=f(i+32);
+  const det=(u-x)*(t-z)-(r-x)*(w-z);
+  if(Math.abs(det)<1e-10)continue;
+  for(let a=Math.floor(Math.min(x,u,r));a<=Math.max(x,u,r);a++)
+  for(let b=Math.floor(Math.min(z,w,t));b<=Math.max(z,w,t);b++){
+   const pts=bins.get(bin(a,b));if(!pts)continue;
+   for(const k of pts){
+    const dx=p[k]-x,dz=p[k+2]-z;
+    const h=(dx*(t-z)-dz*(r-x))/det,j=((u-x)*dz-(w-z)*dx)/det;
+    if(h>=-1e-7&&j>=-1e-7&&h+j<=1.0000001)
+     hits.set(k,Math.min(hits.get(k),y+h*(v-y)+j*(s-y)));
+   }
+  }
+ }
+ let error=0;
+ for(const [k,y] of hits)error=Math.max(error,Math.abs(p[k+1]-y));
+ assert(inward>.1&&outward>.1&&hits.size>100);
+ assert(error<.005,'outer lip mismatch (mm) '+error);
+ return {samples:hits.size,error,inward,outward};
+}
+
+const only=process.env.P6_CASE;
+if(only)assert(cases.some(([id])=>id===only),'unknown P6_CASE');
+for(const [id,mouth,lips] of cases){
+ if(only && id!==only)continue;
+ const s=empty();s.mouth.splice(0,5,...mouth);if(lips)s.lip4=lips.slice();
+ editor.updateMesh(s);skin.refresh(s,0);
+ api.sculpt104(api.pos,s,0);assert.deepEqual(api.pos,editor.pos);
+ const original=api.pos.slice(),m=api.spec(s),v=api.pos.slice(0,3*api.nv);
+ const patch=api.closedPatch6(v,m);
+ const coupon=api.shutPanel(s,false);
+ assert(!coupon.unsafe);api.audit(coupon.plate);
+ for(const smooth of [true,false]){
+  const outer=api.refineFace04(v,s,true,patch,smooth);
+  api.audit(outer);
+  const match=compare(api.binary(outer),m);
+  if(smooth)console.log(id,'uncut',match);
+ }
+ assert.deepEqual(original,api.pos);
+ if(full||prefix){
+  let bytes;
+  if(full){
+   const r=await fabricate(s,original);
+   assert(!r.blocked&&r.self.complete&&!r.self.potentialPairs);
+   assert(r.assembly.every(p=>p.ok&&p.empty));
+   assert(r.local.accepted>0&&!r.local.below);
+   console.log(id,'wall',r.local.minimum,'warning',r.warning);
+   bytes=r.bytes;
+  }else bytes=readFileSync(prefix+'-'+id+'.stl');
+  console.log(id,'STL',compare(bytes,m));
+ }
+}
