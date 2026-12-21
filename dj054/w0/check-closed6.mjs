@@ -68,7 +68,8 @@ function reportRegions(id,shell,wall){
 }
 
 // The same production closure and WASM bytes used by the webpage. Set only
-// the worker transport and environment. STL is written only by the explicit offline audit option.
+// the worker transport and environment for normal tests. Explicit offline
+// audits also record the generated cutter surfaces without altering them.
 function fabricate(state,master){
  const script=`
  const {workerData:d,parentPort}=require('node:worker_threads'),vm=require('node:vm');
@@ -81,7 +82,8 @@ function fabricate(state,master){
   if(!m.out)return parentPort.postMessage(m);
   const r=m.result,front=r.parts.front.result;
   parentPort.postMessage({bytes:binary(m.out.front),neckAudit:d.audit?{
-    back:binary(m.out.back),results:{meta:m.out.ashe,parts:Object.fromEntries(['front','back'].map(key=>[key,{wall:r.parts[key].result.wall}]))}
+    back:binary(m.out.back),results:{meta:m.out.ashe,loops:m.out.qaLoops,viewport:m.out.viewport,
+      portTools:globalThis.tools6,parts:Object.fromEntries(['front','back'].map(key=>[key,{wall:r.parts[key].result.wall}]))}
   }:null,targets:[front.wall.target,r.parts.back.result.wall.target],rear:m.out.ashe.rearW0,
     blocked:r.blocked,warning:r.warning,
     walls:d.regions?['front','back'].map(key=>{
@@ -92,7 +94,8 @@ function fabricate(state,master){
     below:[front.wall.belowTarget,r.parts.back.result.wall.belowTarget],
     clearance:r.fit.worst?.distance,extra:m.out.chin?.closed6?.peak});
  };
- vm.runInThisContext(d.js+'\\n;input6.options=fixture("100").opt;input6.options.rearFdm=d.fdm;job105({data:input6});',{
+ const capture=d.audit?'const savedTool6=portTool;globalThis.tools6={};portTool=(...args)=>{const g=savedTool6(...args);globalThis.tools6[args[1]]={v:Array.from(g.v),f:Array.from(g.f)};return g};':'';
+ vm.runInThisContext(d.js+'\\n;'+capture+'input6.options=fixture("100").opt;input6.options.rearFdm=d.fdm;job105({data:input6});',{
   filename:'Mogusha-worker.js',importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
  });`;
  const worker=new Worker(script,{eval:true,workerData:{
