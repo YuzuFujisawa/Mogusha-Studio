@@ -41,8 +41,33 @@ function form4Apply(dest,s){
   const {loc,offset}=shapeField4(j),k=keys[j]*.01;
   for(let i=0;i<loc.length;i++)if(loc[i]<dest.length)dest[loc[i]]+=offset[i]*k;
  }
- if(!s.lip4[2])return;
  const m=spec(s),amount=s.lip4[2]*.01;
+ // Keep the closed-mouth relief from the editor on the printable face.
+ // This is deliberately a shallow, local deformation. It follows the same
+ // curved mouth line and fades before the cheeks, chin and seam land.
+ if(!m.op&&(s.mouth.slice(0,5).some(Boolean)||s.lip4[2])){
+  const h=m.thickness*.01,volume=1+.45*h,rs=1+.24*h;
+  const gain=clamp(m.a/14,.58,1),bow=clamp(m.lift/1.43,0,1);
+  const smile=clamp(m.bend/4.6,0,1),fullness=clamp(h,0,1)*(1-smile);
+  const line=x=>m.line(x)-.64*gain*bow*Math.exp(-((x/(.225*m.a))**2));
+  const slope=(x=>line(x+.1)-line(x-.1));
+  for(let i=0;i<Math.min(nv*3,dest.length);i+=3){
+   const x=dest[i],ax=Math.abs(x),y=dest[i+1],t=-dest[i+2];
+   if(y>-72||t<92||t>144||ax>m.a+10)continue;
+   const f=ax/m.a,edge=form4Ease((m.a+10-ax)/(m.a*.46+10))*form4Gate(t,92,105,129,144);
+   const r=(t-line(x))/Math.hypot(1,slope(x)*5),fold=1-form4Ease((f-.52)/.55);
+   const end=Math.exp(-(((f-.92)/.115)**2)),core=Math.exp(-((f/.55)**2));
+   const w=gain*rs*(1-.23*form4Ease((f-.32)/.68)),q=r/(.63*w),size=volume*gain;
+   const turn=.83*size*fold*Math.tanh(q)*Math.exp(-((r/(3.9*w))**2));
+   const dip=.19*size*fold*Math.exp(-(((r-.23*w)/(.69*w))**2));
+   const upper=(.10+.19*bow+.16*fullness)*core*Math.exp(-(((r+1.48*w)/(1.65*w))**2));
+   const lower=(.42+.33*fullness)*core*Math.exp(-(((r-2.34*w)/(1.82*w))**2));
+   const pocket=(.16+.14*smile)*end*Math.exp(-((r/(1.56*rs))**2))*(1-form4Ease((f-1)/.22));
+   const delta=turn+dip+pocket-size*(upper+lower)*(1-form4Ease((f-.67)/.35));
+   dest[i+1]+=edge*delta;
+  }
+ }
+ if(!s.lip4[2])return;
  for(let i=0;i<Math.min(nv*3,dest.length);i+=3){
   const x=Math.abs(dest[i]),y=dest[i+1],t=-dest[i+2];
   if(y> -72||t<92||t>144||x>m.a+10)continue;
