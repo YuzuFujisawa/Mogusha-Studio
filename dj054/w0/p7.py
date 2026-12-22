@@ -132,4 +132,5 @@ def integrate(s,w):
     e('const live=new Set([JSON.parse(localStorage.getItem(p4key))', '''const p7key='mogusha:w0:studio:p7';
   const live=new Set([JSON.parse(localStorage.getItem(p7key))?.paper?.id,...(JSON.parse(localStorage.getItem(p7key+':library'))||[]).map(x=>x.data?.paper?.id),JSON.parse(localStorage.getItem(p4key))''')
     from w0.orbitbuild71 import add71
-    return add71(s,d).replace('W0-P7-AS1','W0-P75G-AS1').replace('3018-P7-AS1','3018-P75G-AS1')
+    from w0.p76 import integrate as add76
+    return add76(add71(s,d),d)
