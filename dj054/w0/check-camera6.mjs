@@ -14,6 +14,7 @@ const source=[
   section('const mouthPresets=','// Highlight only contact'),
   section('const smooth53=','function fusedArch('),
   section('let earFrame4=','function draw()'),
+  section('const orbitView71=', 'function flatTeeth5('),
   section('const lipExamples4=','const groupFace4='),
   `let yaw=0,pitch=0,zoom=1,center=0,pan=0,group=3,compare=false,sampleView=0,
     eyeMode=0,faceBank4=0;
@@ -21,7 +22,7 @@ const source=[
   section('let focusLips5=false;', "Array.from($('views').children)"),
   `function project(s,w,h,a,b){
     yaw=a;pitch=b;const gap=split?39:0;`,
-  section(' const ratio=w/h,scale=Math.max(337/', ' aimPreview6(s);'),
+  section(' const ratio=w/h,scale=Math.max(337/', ' orbitView71.visible(gap);'),
   `aimPreview6(s);
     cam.updateMatrixWorld();
    }

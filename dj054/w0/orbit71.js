@@ -37,7 +37,7 @@ function track73(p,j,t){
 function bridge74(upper,span,raw,E){
  const cols=Math.ceil(span)+41,xMin=-20,zMin=Math.floor(Math.min(...upper.map(p=>p[1])))-40;
  const rows=Math.ceil(Math.max(...upper.map(p=>p[1])))-zMin+7,N=cols*rows;
- const field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
+ const shoulder=new Float64Array(N),field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
  for(let i=0;i<cols;i++){
   // Smooth upper envelope avoids following the near-vertical turn down
   // into a corner. Isolated point drags must not crease the forehead.
@@ -47,6 +47,9 @@ function bridge74(upper,span,raw,E){
   for(let j=0;j<rows;j++){
    const h=j+zMin,k=j*cols+i,d=m-h;
    if(x>=-9&&x<=span+10)field[k]=raw(x,h,1,1,0);
+   // Begin above the lid. The inner corner turns more sharply and needs
+   // a wider lateral blend. Keep the lower platform and outer tip intact.
+   shoulder[k]=E((d-1.85)/4.15)*E((span-x-2)/11)*E((x+9)/9);
    level[k]=E((d-6.15)/7.6);
    soft[k]=E((d-6.8)/10)*edge;
   }
@@ -63,7 +66,8 @@ function bridge74(upper,span,raw,E){
   }
   axis(p,q,cols,rows,1,cols,sx);axis(q,r,rows,cols,cols,1,sy);return r;
  };
- const mix=blur(field,3.15,1.85),m=blur(level,1.26,1.06),broad=blur(field,5.3,3.34);
+ const crest=blur(field,1.35,.85);
+ const mix=blur(field,3.32,2.08),m=blur(level,1.26,1.06),broad=blur(field,5.3,3.34);
  for(let i=0;i<N;i++)mix[i]+=soft[i]*(broad[i]-mix[i]);
  function lookup(p,i,j,x,z){
   const k=j*cols+i;
@@ -73,9 +77,12 @@ function bridge74(upper,span,raw,E){
   x-=xMin;z-=zMin;const i=Math.floor(x),j=Math.floor(z);
   if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
   const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
-  if(weight<.000001)return old;
-  const value=lookup(mix,i,j,a,b);
-  return old+(value-old)*weight*E((x-1)/9)*E((cols-2-x)/9)*E((z-1)/7)*E((rows-2-z)/6);
+  const inner=1-E((x+xMin-5)/14);
+  const blend=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  if(weight<.000001&&blend<.000001)return old;
+  const local=old+(lookup(crest,i,j,a,b)-old)*blend;
+  const value=local+(lookup(mix,i,j,a,b)-local)*weight;
+  return old+(value-old)*E((x-1)/9)*E((cols-2-x)/9)*E((z-1)/7)*E((rows-2-z)/6);
  };
 }
 

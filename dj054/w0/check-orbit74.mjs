@@ -10,11 +10,24 @@ const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
 const editor=new Function([get('studio-model-data'),span(app,'const clamp=','// Coordinates: x right'),
  span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
- 'return {empty,clean,shape,valid,changePoint};'].join('\n;\n'))();
+ 'return {empty,clean,shape,valid,changePoint,orbit71};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,orbit71,base,sculpt104,audit,separateBore74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,orbit71,base,sculpt104,separateBore74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
+// A new point next to a straight segment may slide along its mesh edge,
+// never an original vertex, the cutter, a distant sample or a point without a transverse edge.
+{
+ const loop=[[20,45],[30,45],[30,55],[20,55]],before=structuredClone(loop);
+ const v=[25,-80,-45.0001, 27,-80,-46, 26,-80,-46, 27,-80,-45.0001];
+ const f=[3,1,2],initial=v.slice();
+ assert.equal(model.separateBore74(v,f,3,loop),1);
+ assert.deepEqual(v.slice(0,9),initial.slice(0,9));
+ assert(Math.hypot(...v.slice(9).map((x,k)=>x-initial[k+9]))<=.006);
+ assert(v[11]<initial[11]);
+ assert.deepEqual(loop,before);
+ assert.equal(model.separateBore74(v,f,3,loop),0);
+}
 function print(s){
  const master=model.base.slice();
  model.sculpt104(master,s,0);
@@ -53,6 +66,7 @@ for(let i=1;i<=6;i++){
  assert.deepEqual(s.finish7,[0,0,0,0]);
  if(args.includes('--finish'))s.finish7=editor.empty().finish7;
  const initial=editor.shape(s).pts;
+ let rest;
  for(let j=-1;j<8;j++){
   const copy=structuredClone(s);
   if(j>=0)editor.changePoint(copy,j,[1.5,j%2?2:-2]);
@@ -61,8 +75,15 @@ for(let i=1;i<=6;i++){
   if(j>=0)assert.notDeepEqual(eye.pts,initial);
   assert.deepEqual(eye.pts,model.shape(model.clean(copy)).pts);
   const field=model.orbit71(eye.pts,eye.c,eye.sn);
-  for(const [x,t] of eye.pts.slice(0,81))for(let h=0;h<=32;h+=2)
-   assert(Number.isFinite(field(x,t-h,-90)));
+  const screen=editor.orbit71(eye.pts,eye.c,eye.sn),samples=[];
+  for(const [x,t] of initial.slice(0,81))for(let h=0;h<=32;h+=2){
+   const value=field(x,t-h,-90);
+   assert(Number.isFinite(value));
+   assert.equal(value,screen(x,t-h,-90));
+   samples.push(value);
+  }
+  if(j===-1)rest=samples;
+  else if(j<=4)assert.notDeepEqual(samples,rest,'orbit did not follow upper control '+j);
   assert.deepEqual(eye.pts,editor.shape(copy).pts);
  }
  if(!args.includes('--print')||(!only&&i<5&&!args.includes('--all')))continue;
