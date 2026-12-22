@@ -248,12 +248,12 @@ function orbit71(loop,c,s){
   // to fade the return across the crest, never the projected eye box.
   const v=clamp(u/h,0,n),j=Math.min(n-1,Math.floor(v));
   const distance=track73(track,j,v-j)-height;
-  const mid=central*E((u/span-.095)/.32)*E((.88-u/span)/.24);
-  const z=height+.80*central-.95*mid;
-  const roll=.62*mid*E((distance+6)/6)*E((10-distance)/7);
+  const mid=E((u/span-.05)/.42)*E((1-u/span)/.42)*E(-height/8);
+  const z=height+.80*central-.92*mid;
+  const roll=.605*mid*E((distance+6)/6)*E((10-distance)/7);
   // Roll the outer shelf along the same track. Keep the canthus fixed.
-  const wing=E((u/span-.63)/.24)*E((span-u)/7)*E(-height/6);
-  const tail=.88*wing*E((distance+6)/7)*E((9-distance)/7);
+  const wing=E((u/span-.56)/.38)*E((span-u)/9)*E(-height/6);
+  const tail=1.24*wing*E((distance+6)/7)*E((8.20-distance)/7.6);
   return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail);
  };
 }
