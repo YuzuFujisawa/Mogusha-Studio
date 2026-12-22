@@ -70,7 +70,7 @@ def integrate(s,w):
   if(i)progress('重采样开口曲面 · '+i);
   try{
    out=headBuild(K,{...s,retryLip7,retryRim7},progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true,o.rearFdm===true);
-   out.viewport.sampling7={retry:i,eyeSteps:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
+   out.viewport.sampling7={retry:i,eyeSteps:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
   }catch(e){if(i+1===retry7.length||!String(e.message).includes('网格体积或退化面异常'))throw e}
  }''')
     e("if(result.viewport){const v=result.viewport;row('眉部视窗',", """if(result.viewport){const v=result.viewport;

@@ -15,7 +15,7 @@ const editor=new Function([get('studio-model-data'),span(app,'const clamp=','// 
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
  'return {empty,clean,shape,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,eyeProfile7,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -95,7 +95,7 @@ function print(s){
   const r=m.result,f=r.parts.front.result;
   const stl=binary(m.out.front);
   parentPort.postMessage({auditData:d.save?{stl,loops:m.out.qaLoops,wall:f.wall,backLow:r.parts.back.result.wall.belowTarget}:null,
-   blocked:r.blocked,warning:r.warning,loop:m.out.qaLoops.eye,
+   sampling:m.out.viewport.sampling7,blocked:r.blocked,warning:r.warning,loop:m.out.qaLoops.eye,
    bytes:stl.byteLength,triangles:audit(m.out.front).triangles,self:f.selfIntersection,
    back:r.parts.back.result.selfIntersection,assembly:r.assembly.pairs,
    target:f.wall.target,eye:f.wall.regions['眼眶附近'],low:f.wall.belowTarget,
@@ -119,6 +119,18 @@ for(let i=1;i<=6;i++){
  assert.deepEqual(s.finish7,[0,0,0,0]);
  if(args.includes('--finish'))s.finish7=editor.empty().finish7;
  const initial=editor.shape(s).pts;
+ // Each permitted recut samples the same endpoints and middle of the
+ // circular arc, independently of the current eight handles.
+ const profile=retryRim7=>model.eyeProfile7({...s,finish7:[80,0,0,0],retryRim7},initial);
+ const first=profile(false);
+ assert(first&&first.rows.length===7);
+ for(const [choice,n] of [[true,8],[10,10]]){
+  const other=profile(choice);
+  assert.equal(other.rows.length,n+1);
+  assert.equal(other.radius,first.radius);
+  assert.deepEqual(other.rim,first.rim);
+  for(const f of [0,.5,1])assert.deepEqual(other.rows[n*f],first.rows[6*f]);
+ }
  let lowerRest;
  let rest;
  for(let j=-1;j<8;j++){
@@ -154,10 +166,16 @@ for(let i=1;i<=6;i++){
  const r=await print(s);
  assert.deepEqual(r.loop,initial);
  assert.equal(r.bytes,84+50*r.triangles);
+ if(r.blocked||!r.assembly.every(p=>p.ok&&p.empty))
+  console.error(JSON.stringify({eye:i,blocked:r.blocked,sampling:r.sampling,front:r.self,back:r.back,assembly:r.assembly}));
  assert(!r.blocked&&r.assembly.length&&r.assembly.every(p=>p.ok&&p.empty));
  for(const a of [r.self,r.back])assert(a.complete&&a.potentialPairs===0);
  assert(r.target===3&&r.eye.accepted>0);
  if(!s.finish7[0])assert.equal(r.roll,0);
+ if(r.sampling.eyeSteps===10){
+  assert(r.sampling.firstContacts>0&&r.sampling.retry>=2);
+  assert(r.roll>0);
+ }
  if(dir){
   const name=join(dir,'eye'+i+(args.includes('--finish')?'-finish':'-zero'));
   const {stl,...data}=r.auditData;
@@ -165,6 +183,6 @@ for(let i=1;i<=6;i++){
   writeFileSync(name+'.json',JSON.stringify(data),{flag:'wx'});
  }
  console.log('eye',i,'triangles',r.triangles,'warning',r.warning,'front low',r.low,
-             'eye low/opposing',r.eye.below,r.eye.opposing,'resampled',r.samples);
+             'eye low/opposing',r.eye.below,r.eye.opposing,'resampled',r.samples,'fillet rows',r.sampling.eyeSteps,'retries',r.sampling.retry);
 }
 console.log('Eye projection and eight control point checks passed');

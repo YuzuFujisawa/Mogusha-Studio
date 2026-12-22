@@ -21,7 +21,7 @@ function eyeProfile7(s,pts=shape(s).pts){
   return [x+(x-cx)*k,t+(t-ct)*k];
  });
  const depth=j=>level*(1.22+.27*Math.sin(2*Math.PI*j/n));
- const rows=[],steps=s.retryRim7?8:6;
+ const rows=[],steps=s.retryRim7===10?10:s.retryRim7?8:6;
  for(let k=0;k<=steps;k++){
   const a=Math.PI*.5*k/steps,r=1-Math.sin(a),h=1-Math.cos(a);
   rows.push(pts.map(([x,t],j)=>[x+(rim[j][0]-x)*r,t+(rim[j][1]-t)*r,depth(j)*h]));

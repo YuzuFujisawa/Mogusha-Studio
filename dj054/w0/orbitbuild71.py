@@ -57,17 +57,20 @@ def add71(s,d):
     once('lidGroup7.position.y=-gap/2;', 'orbitView71.visible(gap);lidGroup7.position.y=-gap/2;')
     # Non-adjacent contacts strictly at the rounded eye wall can be caused by
     # tangency with the refined surface. Retry the cutter once, never the audit.
-    once('const retry7=[[false,false]];', 'const retry7=o.recrop71?[[false,true]]:[[false,false]];')
+    once('const retry7=[[false,false]];', 'const retry7=o.recrop71?[[o.keepLip71===true,o.recrop71]]:[[false,false]];')
     once('if(s.finish7.some(Boolean)){\n  if(s.mouth[1])retry7', 'if(!o.recrop71&&s.finish7.some(Boolean)){\n  if(s.mouth[1])retry7')
     once('const out=buildAshe3018(K,s,progress,o,master);', 'let out=buildAshe3018(K,s,progress,o,master);')
     once('  const self5=result.parts.front.result.selfIntersection;', '''  const first71=result.parts.front.result.selfIntersection;
-  if(result.blocked && out.viewport.lidRollMm && out.viewport.sampling7.eyeSteps===6 &&
+  // A failed solid may already have selected eight rows after a degenerate
+  // triangle at six. Allow one recut of the same fillet, then rerun all QA.
+  const previous71=out.viewport.sampling7;
+  if(result.blocked && out.viewport.lidRollMm && [6,8].includes(previous71.eyeSteps) &&
     first71.complete && first71.potentialPairs && first71.examples.length===first71.potentialPairs &&
     first71.examples.every(({center:[x,y,z]})=>y< -40&&shape(s).pts.some(([u,t])=>Math.hypot(Math.abs(x)-u,z+t)<1.7))){
     progress('沿原眼型复切倒圆并完整复检…');
-    const fresh=buildAshe3018(K,s,progress,{...o,recrop71:true},master);
+    const fresh=buildAshe3018(K,s,progress,{...o,keepLip71:previous71.lipSteps===240,recrop71:previous71.eyeSteps===8?10:true},master);
     fresh.viewport.sampling7.firstContacts=first71.potentialPairs;
-    fresh.viewport.sampling7.retry=1;out=fresh;result=await inspect5();
+    fresh.viewport.sampling7.retry=previous71.retry+1;out=fresh;result=await inspect5();
   }
   const self5=result.parts.front.result.selfIntersection;''')
     # More triangles, not a weaker gate: keep epsilon, BVH predicate and
