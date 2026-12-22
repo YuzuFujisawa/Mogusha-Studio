@@ -42,6 +42,7 @@ function bridge74(upper,span,raw,E){
   const [u,v]=upper[i],dx=x-u,dz=z-v;
   return {u,v,dx,dz,inv:1/(dx*dx+dz*dz||1)};
  });
+ const transition=new Float64Array(N);
  const shoulder=new Float64Array(N),field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
  for(let i=0;i<cols;i++){
   // Smooth upper envelope avoids following the near-vertical turn down
@@ -74,7 +75,10 @@ function bridge74(upper,span,raw,E){
    // Overlap the transition from the vertical shelf to the turning
    // canthal frame. The wider filter must never jump at their junction.
    const wing=E((x-span+23)/10)*E((span+5-x)/9);
-   level[k]=E((d-6.15+2.65*wing)/7.6);
+   level[k]=E((d-5.15+2.15*wing)/7.6);
+   // Broaden only the bend between the rim and the forehead. Ease out
+   // across the wing and leave the turned tip on its own canthal frame.
+   transition[k]=E((d-1)/4)*E((17-d)/10)*E((x+10)/8)*E((span+4-x)/13);
    soft[k]=E((d-6.8)/10)*edge;
   }
  }
@@ -90,7 +94,8 @@ function bridge74(upper,span,raw,E){
   }
   axis(p,q,cols,rows,1,cols,sx);axis(q,r,rows,cols,cols,1,sy);return r;
  };
- const crest=blur(field,1.84,1.01);
+ const crest=blur(field,1.84,1.01),rounded=blur(field,2.23,1.54);
+ for(let i=0;i<N;i++)crest[i]+=.78*transition[i]*(rounded[i]-crest[i]);
  const mix=blur(field,3.32,2.08),m=blur(level,1.26,1.06),broad=blur(field,5.3,3.34);
  for(let i=0;i<N;i++)mix[i]+=soft[i]*(broad[i]-mix[i]);
  function lookup(p,i,j,x,z){
