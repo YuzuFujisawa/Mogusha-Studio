@@ -13,9 +13,9 @@ const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
 const editor=new Function([get('studio-model-data'),span(app,'const clamp=','// Coordinates: x right'),
  span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
- 'return {empty,clean,shape,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
+ 'return {empty,clean,shape,cheek75,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,cheek75,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -35,6 +35,24 @@ for(const central of [0,.25,.5,.75,1]){
   if(r>=11)assert.equal(v,0);
   previous=v;
  }
+}
+// Check both sides of the protected regions and the full cheek ramp.
+// The correction follows the deepest lower handle on tall openings.
+for(const start of [81,84.5,92]){
+ for(const x of [0,26,27,32,45,52,64,73,90,91,104]){
+  let last=0,descending=false;
+  for(let t=70;t<=150;t+=.25){
+   const d=model.cheek75(x,t,-90,start);
+   assert.equal(d,editor.cheek75(x,t,-90,start));
+   assert(d>=0&&d<=3.271);
+   if(x<=27||x>=91||t<=start||t>=142)assert.equal(d,0);
+   assert.equal(model.cheek75(x,t,-38,start),0);
+   if(d<last-1e-9)descending=true;
+   if(descending)assert(d<=last+1e-9,'secondary cheek ridge');
+   last=d;
+  }
+ }
+ assert(model.cheek75(52,105,-90,start)>1);
 }
 // A new point next to a straight segment may slide along its mesh edge,
 // never an original vertex, the cutter, a distant sample or a point without a transverse edge.

@@ -2,10 +2,24 @@
 // Four legacy controls. The fixed supraorbital section is not a slider.
 const p7Neutral=()=>[0,0,0,0],p7Default=()=>[80,68,72,74];
 function geometryKey7(s){return [s.finish7,s.index,s.styles[s.index].v,...s.styles[s.index].p].join(':')}
+// Return the cheek gently towards the lower face after the malar crest.
+// Stay below the editable lid. Let the transition die away before the
+// lip seat, ear, chin and neck. Positive Y moves towards the interior.
+function cheek75(x,t,y,start){
+ if(t<=start||t>=142||x<=27||x>=91||y>=-38)return 0;
+ const E=form4Ease;
+ // Overlap the medial and lateral ramps to avoid a line running
+ // down the cheek along the side of the mouth.
+ const side=E((91-x)/25)*E((-y-38)/30);
+ const depth=2.10*E((x-27)/23)+1.17*E((x-36)/31);
+ const fall=E((t-start)/27)*E((142-t)/36);
+ return depth*fall*side;
+}
 function shape7(v,s){
  const [eye,curve,nose]=s.finish7||p7Neutral();
  const B=x=>Math.exp(-x*x),F=form4Gate,E=form4Ease;
  const eyelids=shape(s),recess=orbit71(eyelids.pts,eyelids.c,eyelids.sn);
+ const cheekStart=Math.max(81,eyelids.box.y+eyelids.box.h+11.5);
  // Index the current eye polyline in projection. Falloff is independent of
  // the density of points, including near the two tightly sampled corners.
  const cells=new Map();
@@ -29,6 +43,7 @@ function shape7(v,s){
    v[i]+=gain*Math.sign(x)*(3.55*jaw+.8*cheek);
    v[i+1]-=gain*(1.48*cheek+.42*jaw);
   }
+  v[i+1]+=cheek75(a,t,y,cheekStart);
   if(nose&&t>=28&&t<109&&a<29&&y< -80){
    // Reduce the tip-depth contrast without flattening the bridge. A broad
    // root, a smaller tip projection and a gradual underside are separate.
