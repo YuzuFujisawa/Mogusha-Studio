@@ -58,7 +58,7 @@ function bridge74(upper,span,raw,E){
    // eyelid. Carry the short filter through its zero-height return,
    // fading below the inner canthus and before the central opening.
    const nasal=E((12-x)/8)*E((x+9)/7)*E((3-h)/6);
-   const ramp=E((d-1.85)/4.15);
+   const ramp=E((d-1.05)/4.6);
    shoulder[k]=(ramp+(1-ramp)*nasal)*E((span-x-2)/11)*E((x+9)/9);
    // Roll the upper outer corner into the temple. Measure clearance
    // normal to the actual lid, including its steep turn at the tip.
@@ -71,7 +71,10 @@ function bridge74(upper,span,raw,E){
     tail[k]=E((x-span+reach)/(.6*reach))*E((span+13-x)/6)*
             E(-h/4)*E((h+32)/8)*E((Math.sqrt(r2)-.5)/6);
    }
-   level[k]=E((d-6.15)/7.6);
+   // Overlap the transition from the vertical shelf to the turning
+   // canthal frame. The wider filter must never jump at their junction.
+   const wing=E((x-span+23)/10)*E((span+5-x)/9);
+   level[k]=E((d-6.15+2.65*wing)/7.6);
    soft[k]=E((d-6.8)/10)*edge;
   }
  }
@@ -87,7 +90,7 @@ function bridge74(upper,span,raw,E){
   }
   axis(p,q,cols,rows,1,cols,sx);axis(q,r,rows,cols,cols,1,sy);return r;
  };
- const crest=blur(field,1.35,.85);
+ const crest=blur(field,1.84,1.01);
  const mix=blur(field,3.32,2.08),m=blur(level,1.26,1.06),broad=blur(field,5.3,3.34);
  for(let i=0;i<N;i++)mix[i]+=soft[i]*(broad[i]-mix[i]);
  function lookup(p,i,j,x,z){
@@ -98,11 +101,10 @@ function bridge74(upper,span,raw,E){
   x-=xMin;z-=zMin;const i=Math.floor(x),j=Math.floor(z);
   if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
   const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
-  // More local smoothing at the ridge, tapering back to the D
-  // blend before the existing temple transition takes over.
-  const medial=E((span-x-xMin-10)/14);
-  const base=lookup(shoulder,i,j,a,b)*(.22+.53*medial);
-  const blend=base+(.84-base)*lookup(tail,i,j,a,b);
+  // Ease the crest into the temple without flattening the shelf at the rim.
+  const medial=E((span-x-xMin-3)/12);
+  const base=lookup(shoulder,i,j,a,b)*(.40+.45*medial);
+  const blend=base+(.92-base)*lookup(tail,i,j,a,b);
   if(weight<.000001&&blend<.000001)return old;
   const local=old+(lookup(crest,i,j,a,b)-old)*blend;
   const value=local+(lookup(mix,i,j,a,b)-local)*weight;
@@ -211,12 +213,13 @@ function orbit71(loop,c,s){
 }
 
 // Use the same lower-lid profile at original and subdivided points.
-// Fade the cheek shoulder before the last 3 mm to avoid a second ridge.
 function lowerLid74(r,central){
- const B=x=>Math.exp(-x*x);
- const roll=(.54+.14*central)*B(r/4.6);
- const shoulder=.24*central*B((r-7)/3.5)*form4Ease((11-r)/8);
- return (roll-shoulder)*form4Ease((11-r)/3);
+ // Positive, monotonically decreasing compact profile. Zero slope at
+ // the rim and zero value, slope and curvature where it meets the cheek.
+ // Match the upper return at the two corners.
+ const u=Math.min(1,r/11),f=(1-u)**4*(1+4*u);
+ const corner=.54*Math.exp(-((r/4.6)**2))*form4Ease((11-r)/3);
+ return corner+central*(.676*f-corner);
 }
 // shape7 already applied the roll at coarse vertices. As for the upper
 // orbit, subtract the interpolated contribution before evaluating the
@@ -246,13 +249,19 @@ function lowerReturn74(eye,level){
 function refineOrbit71(v,s){
  const eye=shape(s),section=orbit71(eye.pts,eye.c,eye.sn),mask=new Float32Array(nv),value=new Float32Array(nv);
  const lower=s.finish7?.[0]?lowerReturn74(eye,s.finish7[0]):null;
- const D=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7)+(lower?lower(x,t,y):0);
+ const cheek=lower?new Uint8Array(nv):null;
+ const upper=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
+ const D=(x,t,y)=>upper(x,t,y)+(lower?lower(x,t,y):0);
  for(let i=0;i<nv;i++){
   const a=3*i,x=Math.abs(v[a]),t=-v[a+2],y=v[a+1];
   if(y>=-30||x<5||x>104||t<=0||t>100)continue;
-  value[i]=D(x,t,y);mask[i]=section(x,t,y,1);
+  const roll=lower?lower(x,t,y):0;
+  value[i]=upper(x,t,y)+roll;mask[i]=section(x,t,y,1);
+  // Refine the lower return without extending the support mask into the
+  // cheek. Keep the original three-step resolution away from the roll.
+  if(roll>.014)cheek[i]=1;
  }
- return {mask,value,D};
+ return {mask,value,D,cheek};
 }
 function orbitSupport71(w,v,s,nrm){
  const {mask}=refineOrbit71(v,s);

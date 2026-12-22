@@ -13,9 +13,9 @@ const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
 const editor=new Function([get('studio-model-data'),span(app,'const clamp=','// Coordinates: x right'),
  span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
- 'return {empty,clean,shape,valid,changePoint,orbit71};'].join('\n;\n'))();
+ 'return {empty,clean,shape,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,orbit71,base,sculpt104,separateBore74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -23,6 +23,18 @@ if(dir){
  const repo=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
  const rel=relative(repo,dir);
  assert(args.includes('--print')&&!isAbsolute(rel)&&rel.split(/[\\/]/)[0]==='..','Choose an external audit folder with --print');
+}
+// A second lobe in the lower offset produces a visible line across the
+// cheek. Exercise the complete return including both blended endpoints.
+for(const central of [0,.25,.5,.75,1]){
+ let previous=Infinity;
+ for(let i=0;i<=240;i++){
+  const r=i/20,v=model.lowerLid74(r,central);
+  assert.equal(v,editor.lowerLid74(r,central));
+  assert(v>=0&&v<=previous,'lower return reversed at '+r);
+  if(r>=11)assert.equal(v,0);
+  previous=v;
+ }
 }
 // A new point next to a straight segment may slide along its mesh edge,
 // never an original vertex, the cutter, a distant sample or a point without a transverse edge.
@@ -107,6 +119,7 @@ for(let i=1;i<=6;i++){
  assert.deepEqual(s.finish7,[0,0,0,0]);
  if(args.includes('--finish'))s.finish7=editor.empty().finish7;
  const initial=editor.shape(s).pts;
+ let lowerRest;
  let rest;
  for(let j=-1;j<8;j++){
   const copy=structuredClone(s);
@@ -123,6 +136,15 @@ for(let i=1;i<=6;i++){
    assert.equal(value,screen(x,t-h,-90));
    samples.push(value);
   }
+  const lower=model.lowerReturn74(eye,80),live=editor.lowerReturn74(eye,80),lowerSamples=[];
+  for(const [x,t] of initial.slice(80))for(let h=1;h<=12;h+=2){
+   const d=lower(x,t+h,-90);
+   assert(Number.isFinite(d));
+   assert.equal(d,live(x,t+h,-90));
+   lowerSamples.push(d);
+  }
+  if(j===-1)lowerRest=lowerSamples;
+  else if(j>=5)assert.notDeepEqual(lowerSamples,lowerRest,'lower return ignored control '+j);
   if(j===-1&&i>=5)checkOrbit(field,screen,i);
   if(j===-1)rest=samples;
   else if(j<=4)assert.notDeepEqual(samples,rest,'orbit did not follow upper control '+j);
