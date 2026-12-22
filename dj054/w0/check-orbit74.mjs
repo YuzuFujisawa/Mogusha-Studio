@@ -28,6 +28,32 @@ assert(Number.isInteger(only)&&only>=0&&only<=6);
  assert.deepEqual(loop,before);
  assert.equal(model.separateBore74(v,f,3,loop),0);
 }
+// Peak change of slope in the orbit displacement (degrees per 0.5 mm
+// sample), independent of lighting and the topology of the cut mesh.
+function checkTail(field,screen,i){
+ function turn(from,to,start,end,vertical){
+  let peak=0;
+  for(let a=from;a<=to;a+=.5){
+   let prev,angle;
+   for(let b=start;b<=end;b+=.5){
+    const x=vertical?a:b,t=vertical?b:a,y=field(x,t,-90);
+    assert.equal(y,screen(x,t,-90));
+    assert(Number.isFinite(y));
+    if(b>start){
+     const slope=Math.atan((y-prev)/.5);
+     if(angle!==undefined)peak=Math.max(peak,Math.abs(slope-angle));
+     angle=slope;
+    }
+    prev=y;
+   }
+  }
+  return peak*180/Math.PI;
+ }
+ const upper=turn(65,75,30,46,true),side=turn(32,55,79,89,false);
+ // P7.4-C peaks for the fixed handoff drafts: 13.29/12.54 and 3.41/2.20.
+ assert(upper>0&&upper<11,'upper tail '+i+': '+upper);
+ assert(side>0&&side<(i===5?3.3:2.1),'temple '+i+': '+side);
+}
 function print(s){
  const master=model.base.slice();
  model.sculpt104(master,s,0);
@@ -82,6 +108,7 @@ for(let i=1;i<=6;i++){
    assert.equal(value,screen(x,t-h,-90));
    samples.push(value);
   }
+  if(j===-1&&i>=5)checkTail(field,screen,i);
   if(j===-1)rest=samples;
   else if(j<=4)assert.notDeepEqual(samples,rest,'orbit did not follow upper control '+j);
   assert.deepEqual(eye.pts,editor.shape(copy).pts);

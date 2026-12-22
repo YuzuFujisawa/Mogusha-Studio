@@ -354,7 +354,7 @@ header button { flex-shrink:0; }
 #panel .row button,#panel .p4Bank button{transition:background-color .12s}
 @media(max-width:370px){#panel #lipPicks4 button{gap:3px}#panel .p4Bank button{padding-inline:3px;font-size:12px}#panel .row{gap:3px}#panel .row label{width:59px;flex-basis:59px;font-size:12px}#panel #mouthPicks{gap:3px}#panel #mouthPicks button{padding-inline:1px}}
 @media(max-height:700px) and (orientation:portrait){#panel .p4Bank{margin-block:3px}#panel .p4Bank button{min-height:37px}}
-</style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>P7.4-C</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
+</style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>P7.4-D</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
 <section id="panel"><nav id="tabs"><button>眼型</button><button>捏脸</button><button>嘴型</button><button>口腔</button></nav>
 <div id="eyeModes" role="group" aria-label="眼型、眼眶、眉窗和眼片" hidden><button>眼型</button><button>眼眶八点</button><button>眉窗</button><button id="paperTab"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>眼片</button></div><section id="paper" aria-label="平面眼片试戴" hidden>
  <input hidden id="paperFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -715,6 +715,11 @@ function track73(p,j,t){
 function bridge74(upper,span,raw,E){
  const cols=Math.ceil(span)+41,xMin=-20,zMin=Math.floor(Math.min(...upper.map(p=>p[1])))-40;
  const rows=Math.ceil(Math.max(...upper.map(p=>p[1])))-zMin+7,N=cols*rows;
+ const tail=new Float64Array(N),reach=Math.min(20,span*.4);
+ const segments=upper.slice(1).map(([x,z],i)=>{
+  const [u,v]=upper[i],dx=x-u,dz=z-v;
+  return {u,v,dx,dz,inv:1/(dx*dx+dz*dz||1)};
+ });
  const shoulder=new Float64Array(N),field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
  for(let i=0;i<cols;i++){
   // Smooth upper envelope avoids following the near-vertical turn down
@@ -726,8 +731,19 @@ function bridge74(upper,span,raw,E){
    const h=j+zMin,k=j*cols+i,d=m-h;
    if(x>=-9&&x<=span+10)field[k]=raw(x,h,1,1,0);
    // Begin above the lid. The inner corner turns more sharply and needs
-   // a wider lateral blend. Keep the lower platform and outer tip intact.
+   // a wider lateral blend. Leave the lateral turn to the separate tail mask.
    shoulder[k]=E((d-1.85)/4.15)*E((span-x-2)/11)*E((x+9)/9);
+   // Roll the upper outer corner into the temple. Measure clearance
+   // normal to the actual lid, including its steep turn at the tip.
+   if(x>span-reach&&x<span+13&&h<0&&h>-32){
+    let r2=64;
+    for(const {u,v,dx,dz,inv} of segments){
+     const a=x-u,b=h-v,t=Math.max(0,Math.min(1,(a*dx+b*dz)*inv));
+     r2=Math.min(r2,(a-t*dx)**2+(b-t*dz)**2);
+    }
+    tail[k]=E((x-span+reach)/(.6*reach))*E((span+13-x)/6)*
+            E(-h/4)*E((h+32)/8)*E((Math.sqrt(r2)-.5)/6);
+   }
    level[k]=E((d-6.15)/7.6);
    soft[k]=E((d-6.8)/10)*edge;
   }
@@ -756,7 +772,8 @@ function bridge74(upper,span,raw,E){
   if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
   const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
   const inner=1-E((x+xMin-5)/14);
-  const blend=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  const base=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  const blend=base+(.84-base)*lookup(tail,i,j,a,b);
   if(weight<.000001&&blend<.000001)return old;
   const local=old+(lookup(crest,i,j,a,b)-old)*blend;
   const value=local+(lookup(mix,i,j,a,b)-local)*weight;
@@ -4522,7 +4539,7 @@ function fullFiles04(s,out,settings,report){let files={},txt=fflate.strToU8;let 
   files['hardware.json']=txt(J(out.ashe.hardware));
  }
  if(settings){
-  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P74C-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
+  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P74D-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
   info.push('台阶加宽与下巴补厚 '+(settings.chin?'开':'关')+' · 口腔背面补厚 '+(settings.insertBack?'开':'关')+' · 分区减面 '+(settings.reduce?'开':'关'));
  }
  for(let k of ['front','back','insert'])if(out[k]){let g=out[k];files[k+'.stl']=binary(g);info.push(k+'   '+g.f.length/3+' triangles')}
@@ -5442,7 +5459,7 @@ function showFit103(f){
 }
 
 function reportFor(status,result,error=''){
- return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P74C-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
+ return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P74D-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
 }
 function setupExports(out,s){
  meshOutput=out;modelState=s;exportsBox.replaceChildren();
@@ -6499,6 +6516,11 @@ function track73(p,j,t){
 function bridge74(upper,span,raw,E){
  const cols=Math.ceil(span)+41,xMin=-20,zMin=Math.floor(Math.min(...upper.map(p=>p[1])))-40;
  const rows=Math.ceil(Math.max(...upper.map(p=>p[1])))-zMin+7,N=cols*rows;
+ const tail=new Float64Array(N),reach=Math.min(20,span*.4);
+ const segments=upper.slice(1).map(([x,z],i)=>{
+  const [u,v]=upper[i],dx=x-u,dz=z-v;
+  return {u,v,dx,dz,inv:1/(dx*dx+dz*dz||1)};
+ });
  const shoulder=new Float64Array(N),field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
  for(let i=0;i<cols;i++){
   // Smooth upper envelope avoids following the near-vertical turn down
@@ -6510,8 +6532,19 @@ function bridge74(upper,span,raw,E){
    const h=j+zMin,k=j*cols+i,d=m-h;
    if(x>=-9&&x<=span+10)field[k]=raw(x,h,1,1,0);
    // Begin above the lid. The inner corner turns more sharply and needs
-   // a wider lateral blend. Keep the lower platform and outer tip intact.
+   // a wider lateral blend. Leave the lateral turn to the separate tail mask.
    shoulder[k]=E((d-1.85)/4.15)*E((span-x-2)/11)*E((x+9)/9);
+   // Roll the upper outer corner into the temple. Measure clearance
+   // normal to the actual lid, including its steep turn at the tip.
+   if(x>span-reach&&x<span+13&&h<0&&h>-32){
+    let r2=64;
+    for(const {u,v,dx,dz,inv} of segments){
+     const a=x-u,b=h-v,t=Math.max(0,Math.min(1,(a*dx+b*dz)*inv));
+     r2=Math.min(r2,(a-t*dx)**2+(b-t*dz)**2);
+    }
+    tail[k]=E((x-span+reach)/(.6*reach))*E((span+13-x)/6)*
+            E(-h/4)*E((h+32)/8)*E((Math.sqrt(r2)-.5)/6);
+   }
    level[k]=E((d-6.15)/7.6);
    soft[k]=E((d-6.8)/10)*edge;
   }
@@ -6540,7 +6573,8 @@ function bridge74(upper,span,raw,E){
   if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
   const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
   const inner=1-E((x+xMin-5)/14);
-  const blend=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  const base=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  const blend=base+(.84-base)*lookup(tail,i,j,a,b);
   if(weight<.000001&&blend<.000001)return old;
   const local=old+(lookup(crest,i,j,a,b)-old)*blend;
   const value=local+(lookup(mix,i,j,a,b)-local)*weight;
@@ -9165,7 +9199,7 @@ function buildAshe3018(K,state,progress,o,master){
  const a=out.ashe;
  if(a.sideWidth!==0||a.mounts.length!==2||a.holes.length!==8||a.slots.length!==3||a.portCenters.length!==58)
   throw Error('拆件接口不完整，已停止导出');
- a.rearW0={id:'Ashe-3018-W0-P74C-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
+ a.rearW0={id:'Ashe-3018-W0-P74D-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
  a.rearW0.frontTargetMm=3;
  a.rearW0.backTargetMm=a.fdm6?2:3;
  a.supportedSmile=!!supportLab;

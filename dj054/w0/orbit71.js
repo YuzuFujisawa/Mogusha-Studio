@@ -37,6 +37,11 @@ function track73(p,j,t){
 function bridge74(upper,span,raw,E){
  const cols=Math.ceil(span)+41,xMin=-20,zMin=Math.floor(Math.min(...upper.map(p=>p[1])))-40;
  const rows=Math.ceil(Math.max(...upper.map(p=>p[1])))-zMin+7,N=cols*rows;
+ const tail=new Float64Array(N),reach=Math.min(20,span*.4);
+ const segments=upper.slice(1).map(([x,z],i)=>{
+  const [u,v]=upper[i],dx=x-u,dz=z-v;
+  return {u,v,dx,dz,inv:1/(dx*dx+dz*dz||1)};
+ });
  const shoulder=new Float64Array(N),field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
  for(let i=0;i<cols;i++){
   // Smooth upper envelope avoids following the near-vertical turn down
@@ -48,8 +53,19 @@ function bridge74(upper,span,raw,E){
    const h=j+zMin,k=j*cols+i,d=m-h;
    if(x>=-9&&x<=span+10)field[k]=raw(x,h,1,1,0);
    // Begin above the lid. The inner corner turns more sharply and needs
-   // a wider lateral blend. Keep the lower platform and outer tip intact.
+   // a wider lateral blend. Leave the lateral turn to the separate tail mask.
    shoulder[k]=E((d-1.85)/4.15)*E((span-x-2)/11)*E((x+9)/9);
+   // Roll the upper outer corner into the temple. Measure clearance
+   // normal to the actual lid, including its steep turn at the tip.
+   if(x>span-reach&&x<span+13&&h<0&&h>-32){
+    let r2=64;
+    for(const {u,v,dx,dz,inv} of segments){
+     const a=x-u,b=h-v,t=Math.max(0,Math.min(1,(a*dx+b*dz)*inv));
+     r2=Math.min(r2,(a-t*dx)**2+(b-t*dz)**2);
+    }
+    tail[k]=E((x-span+reach)/(.6*reach))*E((span+13-x)/6)*
+            E(-h/4)*E((h+32)/8)*E((Math.sqrt(r2)-.5)/6);
+   }
    level[k]=E((d-6.15)/7.6);
    soft[k]=E((d-6.8)/10)*edge;
   }
@@ -78,7 +94,8 @@ function bridge74(upper,span,raw,E){
   if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
   const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
   const inner=1-E((x+xMin-5)/14);
-  const blend=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  const base=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  const blend=base+(.84-base)*lookup(tail,i,j,a,b);
   if(weight<.000001&&blend<.000001)return old;
   const local=old+(lookup(crest,i,j,a,b)-old)*blend;
   const value=local+(lookup(mix,i,j,a,b)-local)*weight;
