@@ -135,6 +135,8 @@ change("let el=r.querySelector('input'),v=slideValues()[j];el.value=v;el.style.s
 change('<input type="range" min="-100" max="100" id="r${j}">', '''<input type="range" min="-100" max="100" step="${i===0?'any':'1'}" id="r${j}">''')
 change('el.oninput=()=>input(+el.value);el.onchange=commit;', 'el.oninput=()=>input(sliderValue6(+el.value,sliderBase6(j)));el.onchange=commit;')
 change('zero.onclick=()=>{input(0);commit()};', 'zero.onclick=()=>{input(sliderBase6(j));commit()};')
+from w0.p7 import integrate as p7
+s=p7(s,w)
 for name in ['studio-app','studio-ui-script','studio-print-ui','print105-model','printQA-worker-source']:
  block=re.search(r'<script id="'+name+'"[^>]*>(.*?)</script>',s,re.S)[1]
  subprocess.run(['node','--check'],input=block,text=True,check=True)

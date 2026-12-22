@@ -1,0 +1,200 @@
+// Relative orbital sections, stored in thousandths of a millimetre.
+// This table contains no source mesh, inner shell or image.
+const sections71=__TABLE__;
+// Filter in *lid coordinates*, not on the XYZ shell: the lateral direction
+// gets a wider footprint than the cross section, preserving the shelf.
+const surface73=(()=>{
+ const raw=sections71;
+ const cols=raw.map((col,i)=>Float64Array.from(col,(v,j)=>{
+  let Q=0,W=0;
+  for(let k=-6;k<=6;k++){
+   const x=Math.min(96,Math.max(0,i+k)),w=Math.exp(-.5*k*k/3.42);
+   Q+=raw[x][j]*w;W+=w;
+  }
+  return Q/W;
+ }));
+ return cols.map(col=>Float64Array.from(col,(v,j)=>{
+  if(j<2||j>126)return v;
+  return .0625*(col[j-2]+4*col[j-1]+6*v+4*col[j+1]+col[j+2]);
+ }));
+})();
+// Uniform cubic B-splines: values and the first two derivatives are
+// continuous across sample boundaries. Extrapolate the platform tangent.
+function smooth73(a,b,c,d,t){
+ const u=1-t;return (a*u*u*u+b*(4-6*t*t+3*t*t*t)+c*(4-6*u*u+3*u*u*u)+d*t*t*t)/6;
+}
+function row73(column,j,t){
+ const b=column[j],c=column[j+1];
+ return smooth73(j?column[j-1]:2*b-c,b,c,j<127?column[j+2]:2*c-b,t);
+}
+function track73(p,j,t){
+ const a=p[j],b=p[j+1];
+ return smooth73(j?p[j-1]:2*a-b,a,b,j<p.length-2?p[j+2]:2*b-a,t);
+}
+// Local upper bridge: smooth in a lid-relative orthonormal plane. The
+// original lower shelf and measured depth are left intact. No filtering of
+// the master, opening, hardware or other features. Reuse for each update.
+function bridge74(upper,span,raw,E){
+ const cols=Math.ceil(span)+41,xMin=-20,zMin=Math.floor(Math.min(...upper.map(p=>p[1])))-40;
+ const rows=Math.ceil(Math.max(...upper.map(p=>p[1])))-zMin+7,N=cols*rows;
+ const field=new Float64Array(N),level=new Float64Array(N),soft=new Float64Array(N);
+ for(let i=0;i<cols;i++){
+  // Smooth upper envelope avoids following the near-vertical turn down
+  // into a corner. Isolated point drags must not crease the forehead.
+  const x=i+xMin;let m=Infinity;
+  for(const [u,z] of upper)m=Math.min(m,z+(u-x)*(u-x)/20);
+  const edge=E((Math.min(x,span-x)+12)/21);
+  for(let j=0;j<rows;j++){
+   const h=j+zMin,k=j*cols+i,d=m-h;
+   if(x>=-9&&x<=span+10)field[k]=raw(x,h,1,1,0);
+   level[k]=E((d-6.15)/7.6);
+   soft[k]=E((d-6.8)/10)*edge;
+  }
+ }
+ const blur=(p,sx,sy)=>{
+  const q=new Float64Array(N),r=new Float64Array(N);
+  function axis(src,dst,n,lines,step,stride,sigma){
+   const L=Math.ceil(sigma*3.7),w=new Float64Array(L+1);let total=0;
+   for(let j=0;j<=L;j++){w[j]=Math.exp(-.5*j*j/(sigma*sigma));total+=(j?2:1)*w[j]}
+   for(let i=0;i<lines;i++)for(let j=0,k=i*stride;j<n;j++,k+=step){
+    let sum=src[k];for(let a=1;a<=L;a++)sum+=w[a]*((a<=j?src[k-a*step]:0)+(a+j<n?src[k+a*step]:0));
+    dst[k]=sum/total;
+   }
+  }
+  axis(p,q,cols,rows,1,cols,sx);axis(q,r,rows,cols,cols,1,sy);return r;
+ };
+ const mix=blur(field,3.15,1.85),m=blur(level,1.26,1.06),broad=blur(field,5.3,3.34);
+ for(let i=0;i<N;i++)mix[i]+=soft[i]*(broad[i]-mix[i]);
+ function lookup(p,i,j,x,z){
+  const k=j*cols+i;
+  return smooth73(track73(p,k-cols,x),track73(p,k,x),track73(p,k+cols,x),track73(p,k+2*cols,x),z);
+ }
+ return function(x,z,old){
+  x-=xMin;z-=zMin;const i=Math.floor(x),j=Math.floor(z);
+  if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
+  const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
+  if(weight<.000001)return old;
+  const value=lookup(mix,i,j,a,b);
+  return old+(value-old)*weight*E((x-1)/9)*E((cols-2-x)/9)*E((z-1)/7)*E((rows-2-z)/6);
+ };
+}
+
+function orbit71(loop,c,s){
+ const [x0,t0]=loop[0],dx=loop[80][0]-x0,dt=loop[80][1]-t0;
+ const span=dx*c+dt*s,E=form4Ease;
+ const upper=loop.slice(0,81).map(([x,t])=>[(x-x0)*c+(t-t0)*s,(t-t0)*c-(x-x0)*s]);
+ // Interpolate the actual eyelid, with much less smoothing in the centre
+ // than at the highly curved ends. Avoid kinks when dragging a single point.
+ const n=144, h=span/n, track=new Float64Array(n+1);
+ for(let i=0;i<=n;i++){
+  const u=i*h,edge=E((Math.min(u,span-u)-1)/8),r=4.7-2.75*edge;
+  let w=0,z=0;
+  for(let j=0;j<80;j++){
+   const [a,b]=upper[j],[p,q]=upper[j+1],d=(u-(a+p)*.5)/r;
+   if(Math.abs(d)>3.8)continue;
+   const k=(p-a)*Math.exp(-d*d);
+   z+=k*(q+b)*.5;w+=k;
+  }
+  track[i]=z/(w||1);
+ }
+ // Avoid a hinge in the orbital shelf above an isolated, sharply dragged
+ // control. Only soften high curvature; leave the aperture itself untouched.
+ for(let pass=0;pass<3;pass++){
+  const raw=track.slice();
+  for(let j=0;j<=n;j++){
+   const q=Math.ceil(3/h),a=raw[Math.max(0,j-q)],b=raw[Math.min(n,j+q)];
+   const d=.5*(a+b)-raw[j];track[j]+=.53*d*E((Math.abs(d)-.27)/1.7);
+  }
+ }
+ // Canthal frame. The inscribed arc runs back from the actual outer tip;
+ // unlike a continued vertical height profile it does not run into the temple.
+ const tip=upper[80][1],ramp=Math.min(1,span/49);
+ const angle=Math.max(-.17,Math.min(1.15,Math.atan2(tip-upper[57][1],span-upper[57][0])));
+ const ca=Math.cos(angle),sa=Math.sin(angle),R=140,inc=.20,rail=new Float64Array(R+1);
+ const arc=upper.slice(32).reverse().map(([a,b])=>[(span-a)*ca+(tip-b)*sa,(tip-b)*ca-(span-a)*sa]);
+ for(let j=0;j<=R;j++){
+  const A=j*inc;let w=.00001,z=0;
+  for(let i=0;i<arc.length-1;i++){
+   const [a,b]=arc[i],[p,q]=arc[i+1],dd=(A-(a+p)/2)/3.4;
+   if(Math.abs(dd)>4)continue;
+   const k=Math.hypot(p-a,q-b)*Math.exp(-dd*dd);
+   z+=k*(q+b)*.5;w+=k;
+  }
+  rail[j]=z/w;
+ }
+ const root=rail[0];
+ for(let j=0;j<=R;j++)rail[j]-=root*Math.exp(-((j*inc/4.2)**2));
+ function raw(u,height,guard,top,mode){
+  if(u< -9||u>span+10)return 0;
+  const v=clamp(u/span,0,1);
+  const l=clamp(u/h,0,n),j=Math.min(n-1,Math.floor(l)),k=l-j;
+  const endSlope=u<0?(track[1]-track[0])/h:(track[n]-track[n-1])/h;
+  const ext=u<0?u:Math.max(0,u-span);
+  const z=track73(track,j,k)+endSlope*5*Math.tanh(ext/5);
+  const d=z-height;
+
+  const fade=E((u+9)/14)*E((span+10-u)/16)*guard*E((32-d)/10)*E((d+8)/7);
+  const X=span-u,H=tip-height,A=X*ca+H*sa;
+  const mix=E((18*ramp-X)/(14*ramp))*E((26*ramp-A)/(12*ramp));
+  let end=0;
+  if(mix>0&&A> -6){
+   const I=clamp(A/inc,0,R),q=Math.min(R-1,Math.floor(I)),k=I-q;
+   const z=track73(rail,q,k)+(A<0?(rail[1]-rail[0])/inc*3*Math.tanh(A/3):0);
+   const B=H*ca-X*sa-z;
+   const a=E((A+3.2*ramp)/(21.8*ramp)),peak=1.18+4.05*E((A+3.4*ramp)/(15.1*ramp));
+   const t=B-peak,root=Math.sqrt(t*t+1.25);
+   // Gentle asymmetrical rounding and monotone return: avoid a second ridge
+   // between the end of the shelf and the unmodified temple surface.
+   const g=E((A+6)/10)*E((B+7)/6)*E((23-B)/11)*E((X+9)/7)*guard;
+   const h=.71+1.97*a,inside=.15+.28*a,falloff=.119+.167*a;
+   const cut=(inside-falloff)*.5*t-(inside+falloff)*.5*(root-1.118);
+   const z0=h+cut;
+   end=g*(mode?E((20-B)/8)*E((B+7)/5):.5*(z0+Math.sqrt(z0*z0+.55)));
+  }
+  if(mode)return ((1-mix)*fade*E((d+6)/6)*E((19-d)/9)+mix*end)*top;
+  if(!fade)return mix*end;
+  // C1 entry to the lateral columns instead of clamping across the brow.
+  const easeEnd=t=>t>=.14?t:t<=-.08?.03:.03+(t+.08)**2/.44;
+  const f=v<.5?easeEnd(u/span):1-easeEnd(1-u/span);
+  const L=clamp((f-.04)*96/.92,0,96),i=Math.min(95,Math.floor(L)),m=L-i;
+  const D=Math.max(0,d*4),r=Math.min(127,Math.floor(D)),b=D-r;
+  const value=smooth73(row73(surface73[i?i-1:0],r,b),row73(surface73[i],r,b),
+      row73(surface73[i+1],r,b),row73(surface73[i<95?i+2:96],r,b),m);
+  const blend=E((d-12)/12),nearEnd=1-E((Math.min(u,span-u)+1)/10);
+  // Continue the platform into the opening with matching value and slope.
+  // Hard clamping at 0 and -2 was visible just beyond the inner canthus.
+  const below=Math.min(0,d);
+  const slope=((1-m)*(surface73[i][1]-surface73[i][0])+m*(surface73[i+1][1]-surface73[i+1][0]))*.004;
+  const shelf=value*.001+2.1*slope*Math.tanh(below/2.1);
+  return (1-mix)*fade*shelf*(1-.94*blend)*(1-.53*nearEnd*E((d-5)/9))+mix*end;
+ }
+ const bridge=bridge74(upper,span,raw,E);
+ return function(x,t,y,mode=0){
+  const u=(x-x0)*c+(t-t0)*s;
+  if(u< -19||u>span+19||x<5||x>104||y> -25)return 0;
+  const height=(t-t0)*c-(x-x0)*s;
+  const guard=E((x-5)/15)*E((104-x)/18)*E((-y-25)/32);
+  if(mode)return raw(u,height,guard,E(t/10),mode);
+  return guard*bridge(u,height,raw(u,height,1,1,0));
+ };
+}
+
+// Remove the coarse displacement and evaluate the exact same section after
+// interpolation. The coarse master itself stays available to the offsetter.
+function refineOrbit71(v,s){
+ const eye=shape(s),section=orbit71(eye.pts,eye.c,eye.sn),mask=new Float32Array(nv),value=new Float32Array(nv);
+ const D=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
+ for(let i=0;i<nv;i++){
+  const a=3*i,x=Math.abs(v[a]),t=-v[a+2],y=v[a+1];
+  if(y>=-30||x<5||x>104||t<=0||t>100)continue;
+  value[i]=D(x,t,y);mask[i]=section(x,t,y,1);
+ }
+ return {mask,value,D};
+}
+function orbitSupport71(w,v,s,nrm){
+ const {mask}=refineOrbit71(v,s);
+ for(let i=0;i<nv;i++)if(mask[i]>0){
+  const a=3*i,r=.42*mask[i];
+  for(let k=0;k<3;k++)w[a+k]-=nrm[a+k]*r;
+ }
+}
