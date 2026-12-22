@@ -10,12 +10,12 @@ import {Worker} from 'node:worker_threads';
 import {block,read,span} from '../ashe3018-model.mjs';
 import probe from './probe.js';
 const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
-const editor=new Function([get('studio-model-data'),span(app,'const clamp=','// Coordinates: x right'),
+const editor=new Function([get('studio-model-data'),'const nv=D.nv',span(app,'const clamp=','// Coordinates: x right'),
  span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
- 'return {empty,clean,shape,cheek75,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
+ 'return {empty,clean,shape,shape7,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,cheek75,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,shape7,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -35,24 +35,6 @@ for(const central of [0,.25,.5,.75,1]){
   if(r>=11)assert.equal(v,0);
   previous=v;
  }
-}
-// Check both sides of the protected regions and the full cheek ramp.
-// The correction follows the deepest lower handle on tall openings.
-for(const start of [81,84.5,92]){
- for(const x of [0,26,27,32,45,52,64,73,90,91,104]){
-  let last=0,descending=false;
-  for(let t=70;t<=150;t+=.25){
-   const d=model.cheek75(x,t,-90,start);
-   assert.equal(d,editor.cheek75(x,t,-90,start));
-   assert(d>=0&&d<=3.271);
-   if(x<=27||x>=91||t<=start||t>=142)assert.equal(d,0);
-   assert.equal(model.cheek75(x,t,-38,start),0);
-   if(d<last-1e-9)descending=true;
-   if(descending)assert(d<=last+1e-9,'secondary cheek ridge');
-   last=d;
-  }
- }
- assert(model.cheek75(52,105,-90,start)>1);
 }
 // A new point next to a straight segment may slide along its mesh edge,
 // never an original vertex, the cutter, a distant sample or a point without a transverse edge.
@@ -144,6 +126,18 @@ for(let i=1;i<=6;i++){
  assert.equal(s.index,i-1);
  assert.deepEqual(s.finish7,[0,0,0,0]);
  if(args.includes('--finish'))s.finish7=editor.empty().finish7;
+ // With the finish off, changing the eye must not indent the cheek.
+ // Sample both sides of the former fixed displacement, beyond the lid roll.
+ const neutral={...s,finish7:[0,0,0,0]};
+ const cheeks=[];
+ for(const side of [-1,1])for(let x=32;x<=82;x+=5)for(let t=102;t<=140;t+=2){
+  cheeks.push(side*x,-90,-t);
+ }
+ for(const api of [editor,model]){
+  const points=cheeks.slice();
+  api.shape7(points,neutral);
+  assert.deepEqual(points,cheeks,'fixed cheek displacement '+i);
+ }
  const initial=editor.shape(s).pts;
  // Each permitted recut samples the same endpoints and middle of the
  // circular arc, independently of the current eight handles.
@@ -157,7 +151,7 @@ for(let i=1;i<=6;i++){
   assert.deepEqual(other.rim,first.rim);
   for(const f of [0,.5,1])assert.deepEqual(other.rows[n*f],first.rows[6*f]);
  }
- let lowerRest,cheekRest;
+ let lowerRest,supportRest;
  let rest;
  for(let j=-1;j<8;j++){
   const copy=structuredClone(s);
@@ -181,20 +175,20 @@ for(let i=1;i<=6;i++){
    assert.equal(d,live(x,t+h,-90));
    lowerSamples.push(d);
   }
-  // The fixed lower surface also follows edits when the optional roll is zero.
+  // The inner support follows the handles without hollowing the outer cheek.
   const cheek=[];
   for(const [x,t] of initial.slice(80))for(let h=0;h<=30;h+=2){
    const d=field(x,t+h,-90),support=field(x,t+h,-90,1);
    assert(Number.isFinite(d)&&Number.isFinite(support)&&support>=0&&support<=1);
    assert.equal(d,screen(x,t+h,-90));
    assert.equal(support,screen(x,t+h,-90,1));
-   cheek.push(d);
+   cheek.push(support);
   }
-  if(j===-1){
-   cheekRest=cheek;
-   const [x,t]=initial[120];
-   assert(field(x,t+2,-90)-field(x,t+12,-90)>1.5,'lower transition too flat '+i);
-  }else if(j>=5)assert.notDeepEqual(cheek,cheekRest,'fixed lower surface ignored control '+j);
+  for(const [x,t] of eye.pts.slice(110,131))for(let h=2;h<=30;h+=2){
+   assert(Math.abs(field(x,t+h,-90))<1e-6,'fixed lower recess '+i);
+  }
+  if(j===-1)supportRest=cheek;
+  else if(j>=5)assert.notDeepEqual(cheek,supportRest,'lower support ignored control '+j);
   if(j===-1)lowerRest=lowerSamples;
   else if(j>=5)assert.notDeepEqual(lowerSamples,lowerRest,'lower return ignored control '+j);
   if(j===-1&&i>=5)checkOrbit(field,screen,i);

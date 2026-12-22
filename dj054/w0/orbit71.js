@@ -117,10 +117,10 @@ function bridge74(upper,span,raw,E){
  };
 }
 
-// Return from the lower aperture to the cheek in lid coordinates.
+// Inner support only. Keep the outer cheek free of a fixed lower recess.
 // Fit one smooth track per edit. Point-to-segment distances are useful
 // for the small edge roll but can switch branches farther down the cheek.
-function infraorbital75(loop,x0,t0,c,s,span){
+function lowerSupport75(loop,x0,t0,c,s,span){
  const E=form4Ease,n=96,step=span/n,line=new Float64Array(n+1);
  const lower=loop.slice(80).concat([loop[0]]).map(([x,t])=>
   [(x-x0)*c+(t-t0)*s,(t-t0)*c-(x-x0)*s]);
@@ -135,17 +135,13 @@ function infraorbital75(loop,x0,t0,c,s,span){
   }
   line[i]=h/(w||1);
  }
- return (u,height,t,mode)=>{
+ return (u,height,t)=>{
   if(u<=0||u>=span||height<=0||t>=95)return 0;
   const f=u/step,i=Math.min(n-1,Math.floor(f));
   const d=height-track73(line,i,f-i);
-  if(d<=-10||d>=29)return 0;
+  if(d<=-10||d>=16)return 0;
   const gain=E(u/16)*E((span-u)/17)*E(height/10)*E((95-t)/11)*E((d+10)/9);
-  // A separate, shorter support region follows the lower rim on the inside.
-  if(mode)return .48*gain*E((16-d)/10);
-  // A shallow recess at the rim flows into a broad forward return.
-  // Both ends meet the original surface with zero slope and curvature.
-  return gain*(4.36*(1-E((d+13)/30))-.22)*E((29-d)/15);
+  return .48*gain*E((16-d)/10);
  };
 }
 
@@ -239,17 +235,16 @@ function orbit71(loop,c,s){
   return (1-mix)*fade*shelf*(1-.94*blend)*(1-.53*nearEnd*E((d-5)/9))+mix*end;
  }
  const bridge=bridge74(upper,span,raw,E);
- const cheek=infraorbital75(loop,x0,t0,c,s,span);
+ const support=lowerSupport75(loop,x0,t0,c,s,span);
  return function(x,t,y,mode=0){
   const u=(x-x0)*c+(t-t0)*s;
   if(u< -19||u>span+19||x<5||x>104||y> -25)return 0;
   const height=(t-t0)*c-(x-x0)*s;
   const guard=E((x-5)/15)*E((104-x)/18)*E((-y-25)/32);
-  const lower=cheek(u,height,t,mode);
-  if(mode)return Math.max(raw(u,height,guard,E(t/10),mode),guard*lower);
+  if(mode)return Math.max(raw(u,height,guard,E(t/10),mode),guard*support(u,height,t));
   // Bring the crest closer to the opening without moving either corner.
   const z=height-1.30*E((u-3)/14)*E((span-u-4)/15)*E(-height/8);
-  return guard*(bridge(u,z,raw(u,z,1,1,0))+lower);
+  return guard*bridge(u,z,raw(u,z,1,1,0));
  };
 }
 
@@ -298,7 +293,7 @@ function refineOrbit71(v,s){
   if(y>=-30||x<5||x>104||t<=0||t>100)continue;
   const roll=lower?lower(x,t,y):0;
   value[i]=orbit(x,t,y)+roll;mask[i]=section(x,t,y,1);
-  // The broad lower transition needs six steps even with the roll off.
+  // Keep six steps on the optional lower roll and the upper corner.
   // Do not extend the inner support just to increase tessellation.
   if(roll>.014||(t>50&&Math.abs(value[i])>.04))cheek[i]=1;
  }
