@@ -50,7 +50,6 @@ def sample(folder, eye, finish):
         x = np.arange(33, 71, .25)
         t = np.interp(x, *lid.T)[:, None]+np.arange(1.5, 13.51, .5)
         rows['lower cheek'] = (surface(tri, x, t), False)
-        return loop, rows
     lid = loop[:81]
     for region, left, right, low, high in [
         ('inner', 27, 38, 4, 17), ('middle', 40, 65, 4, 17), ('tail', 65, 78.5, 3, 12)
@@ -62,16 +61,26 @@ def sample(folder, eye, finish):
     # the hole. Stop before the cutter so the far wall cannot enter the test.
     x = np.arange(22, 30.01, .25)
     t = np.interp(x, *lid.T)[:, None]-np.arange(.75, 11.76, .5)
-    rows['nasal return'] = (surface(tri, x, t), True)
+    if not finish:  # avoid reading the fillet as a crease
+        rows['nasal return'] = (surface(tri, x, t), True)
     x, t = np.arange(79, 89.01, .5), np.arange(32, 54.01, .25)
     rows['temple'] = (surface(tri, x, np.broadcast_to(t, (len(x), len(t)))).T, False)
     return loop, rows
 
 
+def turns(row):
+    y, _ = row
+    return np.diff(np.degrees(np.arctan(np.diff(y, axis=1)*2)), axis=1)
+
 def peak(row):
-    y, positive = row
-    turns = np.diff(np.degrees(np.arctan(np.diff(y, axis=1)*2)), axis=1)
-    return (turns if positive else abs(turns)).max()
+    a = turns(row)
+    return (a if row[1] else abs(a)).max()
+
+
+def variation(row):
+    # Compare consecutive vertical sections (.25 mm apart) at matched
+    # distances from the same lower lid. Sensitive to diagonal faceting.
+    return abs(np.diff(turns(row), axis=0)).mean()
 
 
 def rounded_patch(folder):
@@ -120,6 +129,10 @@ if __name__ == '__main__':
             if args.baseline:
                 base = reference[label]
                 print(f'(was {peak(base):.3f}) max |dY| {abs(row[0]-base[0]).max():.5f} mm', end='')
+            if label == 'lower cheek':
+                print(f' lateral mean |change in turn| {variation(row):.4f} deg', end='')
+                if args.baseline:
+                    print(f' (was {variation(base):.4f})', end='')
             print()
     if args.finish:
         rounded_patch(args.folder)
