@@ -1,4 +1,4 @@
-"""Measure actual P7.4 eye 5/6 straight-cut STL sections (mm, degrees).
+"""Measure actual P7.4 eye 5/6 STL sections (mm, degrees).
 Usage: python3 -B dj054/w0/check-orbit-sections74.py DIR [BASELINE_DIR] [--finish]
 Use a separate P74_AUDIT_DIR with check-orbit74.mjs --print for each version.
 """
@@ -52,6 +52,10 @@ def sample(folder, eye, finish):
         rows['lower cheek'] = (surface(tri, x, t), False)
     lid = loop[:81]
     for region, left, right, low, high in [
+        # Match the two supplied drafts. Stay above the fillet on both
+        # cuts and below the brow window. The bridge overlaps the inner
+        # band, but includes the return beyond the nasal tip.
+        ('bridge', 19, 29, 3, 12), ('forehead return', 32, 65, 10, 16),
         ('inner', 27, 38, 4, 17), ('middle', 40, 65, 4, 17), ('tail', 65, 78.5, 3, 12)
     ]:
         x = np.arange(left, right+.01, .25)
@@ -65,6 +69,8 @@ def sample(folder, eye, finish):
         rows['nasal return'] = (surface(tri, x, t), True)
     x, t = np.arange(79, 89.01, .5), np.arange(32, 54.01, .25)
     rows['temple'] = (surface(tri, x, np.broadcast_to(t, (len(x), len(t)))).T, False)
+    # X=79 can clip the fillet. Check the return separately beyond X=81.
+    rows['outer temple'] = (rows['temple'][0][:, 4:], False)
     return loop, rows
 
 
@@ -129,7 +135,7 @@ if __name__ == '__main__':
             if args.baseline:
                 base = reference[label]
                 print(f'(was {peak(base):.3f}) max |dY| {abs(row[0]-base[0]).max():.5f} mm', end='')
-            if label == 'lower cheek':
+            if label not in ('nasal return', 'temple', 'outer temple'):
                 print(f' lateral mean |change in turn| {variation(row):.4f} deg', end='')
                 if args.baseline:
                     print(f' (was {variation(base):.4f})', end='')
