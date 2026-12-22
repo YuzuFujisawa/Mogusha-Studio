@@ -10,7 +10,7 @@ const editor=new Function('self',[get('studio-compress'),get('studio-model-data'
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
  `const nodes={},$=id=>nodes[id]??={},storage=new Map(),autosave='test',J=JSON.stringify;
  const localStorage={setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)};
- let state=reference76(),fit=null,eyeMode=0,bank53=0,cursor=0,historyList=[J(state)];
+ let group=2,state=reference76(),fit=null,eyeMode=0,bank53=0,cursor=0,historyList=[J(state)];
  const paperSnapshot=()=>state,restorePaper=()=>{},refresh=()=>{},flash=()=>{},setTab=()=>{};`,
  span(app,'function persist(){','function refresh(){'),
  span(app,'const variants76=', 'presets.forEach((r,i)=>'),
@@ -119,6 +119,47 @@ for(let i=0;i<6;i++){
 }
 console.log('Both templates, undo/redo, reload, six shapes, 48 edits and 12 shared master meshes passed.');
 
+// Each family owns its own draft. Re-select, reset and undo must never
+// overwrite either the classic slot or a different family's parameters.
+assert.throws(()=>model.clean({...start,family77:4}));
+assert.throws(()=>model.clean({...editor.empty(),family77:3}));
+for(const [id,button,other] of [[2,buttons.mature77,buttons.round77],[3,buttons.round77,buttons.mature77]]){
+ const preset=editor.reference76(id);
+ assert.deepEqual(model.reference76(id),preset);
+ assert.deepEqual(editor.clean(preset),preset);
+ assert.equal(preset.guard76,1);
+ button.onclick();
+ assert.deepEqual(editor.current(),preset);
+ editor.current().contour[2]+=3;
+ editor.commit();
+ const edit=structuredClone(editor.current());
+ other.onclick();button.onclick();
+ assert.deepEqual(editor.current(),edit);
+ assert.deepEqual(model.clean(editor.saved()),edit);
+ buttons.restore76.onclick();
+ assert.deepEqual(editor.current(),preset);
+ buttons.undo.onclick();
+ assert.deepEqual(editor.current(),edit);
+ buttons.redo.onclick();
+ assert.deepEqual(editor.current(),preset);
+ for(let index=0;index<6;index++){
+  const s={...preset,index};
+  assert(editor.valid(s)&&editor.portGap(s).mm>=3);
+  assert.deepEqual(editor.shape(s),model.shape(model.clean(s)));
+  sculpt(s);
+  for(let j=0;j<8;j++){
+   const v=editor.clean(s);
+   editor.changePoint(v,j,[.75,-.5]);
+   assert(editor.valid(v));
+   assert.notDeepEqual(v.styles[index].p,s.styles[index].p);
+   assert.deepEqual(editor.shape(v),model.shape(model.clean(v)));
+  }
+ }
+}
+buttons.ref76.onclick();
+assert.deepEqual(editor.current(),start);
+console.log('Two additional families, saved edits, resets, undo and 96 handle edits passed.');
+
 // --print [--all] [--zero] [--fdm] exercises the real offline job in memory.
 import {Worker} from 'node:worker_threads';
 import probe from './probe.js';
@@ -148,7 +189,8 @@ async function inspect(s,fdm){
   if(msg.error)throw Error(msg.error);
   const {report:r,meta,loop}=msg;
   assert.deepEqual(loop,editor.shape(s).pts);
-  assert(!r.blocked&&r.assembly.pairs.length===3&&r.assembly.pairs.every(p=>p.ok&&p.empty&&p.volume===0));
+  const parts=s.mouth[1]?['front','back','insert']:['front','back'];
+  assert(!r.blocked&&r.assembly.pairs.length===(parts.length===3?3:1)&&r.assembly.pairs.every(p=>p.ok&&p.empty&&p.volume===0));
   assert(meta.holes.length===8&&meta.slots.length===3&&meta.portCenters.length===58);
   assert(r.audit4.minWall>=3&&r.hardwareFit.minimum>=20&&r.fit.below20===0&&r.fit.crossings===0);
   if(s.guard76)for(const seat of meta.mounts){
@@ -156,7 +198,7 @@ async function inspect(s,fdm){
    assert(seat.centerDepth>=3.16-1e-6&&seat.centerDepth<3.35);
   }
   const walls={};
-  for(const key of ['front','back','insert']){
+  for(const key of parts){
    const p=r.parts[key].result;
    assert(p.components.count===1&&p.signedVolume>0);
    assert(p.edges.boundary===0&&p.edges.nonManifold===0&&p.edges.winding===0);
@@ -165,14 +207,16 @@ async function inspect(s,fdm){
    assert.equal(p.wall.target,fdm&&key==='back'?2:3);
    walls[key]=p.wall.belowTarget;
   }
-  console.log({eye:s.index+1,fdm,warning:r.warning,walls,insert:r.parts.insert.result.wall.insertOpposing,
+  console.log({eye:s.index+1,fdm,warning:r.warning,walls,insert:r.parts.insert?.result.wall.insertOpposing,
     minimumRod:r.hardwareFit.minimum,positions:r.fit.positions.map(p=>[p.minimum,p.misses])});
  }finally{await worker.terminate()}
 }
-const eye=Number(process.env.P74_EYE||6);
+const family=Number(process.env.P77_FAMILY||1);
+assert([1,2,3].includes(family));
+const eye=Number(process.env.P74_EYE||editor.reference76(family).index+1);
 assert(Number.isInteger(eye)&&eye>=1&&eye<=6);
 if(flags.has('--print'))for(const index of flags.has('--all')?[0,1,2,3,4,5]:[eye-1]){
- const s={...editor.reference76(),index};
+ const s={...editor.reference76(family),index};
  if(flags.has('--zero'))s.finish7.fill(0);
  await inspect(s,flags.has('--fdm'));
 }

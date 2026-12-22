@@ -21,8 +21,9 @@ function element(){
     querySelectorAll(q){ return q==='button'?[this.children[1],this.children[3],this.children[4]]:this.children; }
   };
 }
-const setup=new Function('element','group','lip','bank','index',[
-  section('const eyeDefaults6=', '\nconst freshEye6'),
+const setup=new Function('element','group','lip','bank','index','family',[
+  section('const eyeSet76=', 'const extent='),
+  section('const p7Neutral=', '\n'),
   `const controls={}, $=id=>controls[id]??=element(), document={createElement:element};
    const D={names:['a','b','c','d']}, presets=eyeDefaults6.map((_,i)=>({name:'test '+i})), eyeMode=0, filled=false;
    let state={index:index??0,show:true,styles:eyeDefaults6.map(v=>({v:v.slice()})),face:[0,0,0,0],oral:4,
@@ -44,7 +45,8 @@ const setup=new Function('element','group','lip','bank','index',[
   section('const form4Ease=', '\n'),
   section('function flow4(', 'function widen104('),
   section('const smooth53=', 'function archMesh('),
-  `lipBank4=lip;
+  `if(family)state=reference76(family);lipBank4=lip;
+   if(family&&group===2)faceBank4=bank;
    if(group<3)tab(group);
    else {if(group===4)bank53=bank; rows53();refresh()}
    frames.shift()();
@@ -127,3 +129,23 @@ for(let i=0;i<6;i++){
 }
 console.log('Eye baseline: 30 controls centered at zero, both limits, +/- and zero buttons, '+roundTrips+' exact round trips OK');
 console.log('Slider frames, commit, cancellation, undo, redo and mouth snapping OK');
+
+// Preset-specific zeros for all shape banks. Verify an actual input event
+// at either end and reset with the button, including the active eye style.
+for(const family of [1,2,3])for(const bank of [-1,0,1,2]){
+ const ui=setup(element,bank<0?0:2,0,bank,0,family);
+ const values=()=>bank<0?ui.get().styles[ui.get().index].v:ui.get()[['face','contour','nose4'][bank]];
+ const start=values().slice();
+ for(const [j,base] of start.entries()){
+  const row=ui.$('rows').children[j],el=ui.input(j);
+  assert.equal(+el.value,0);
+  for(const limit of [-100,100]){
+   move(el,limit);el.onchange();frame(ui);
+   assert.equal(values()[j],limit);
+   row.querySelectorAll('button')[2].onclick();frame(ui);
+   assert.equal(values()[j],base);
+   assert.equal(+el.value,0);
+  }
+ }
+}
+console.log('All three families use their own neutral values, full ranges and reset buttons.');

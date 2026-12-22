@@ -1,9 +1,16 @@
 // Broad changes in material coordinates, before facial controls.
 // Keep the seam, ear carrier and jaw underside on the same lattice.
-function face76(v){
+function face76(v,s){
  const E=form4Ease,G=(x,w)=>Math.exp(-((x/w)**2));
  for(let i=0;i<3*nv;i+=3){
   const x=v[i],a=Math.abs(x),y=v[i+1],t=-v[i+2],h=153.14-t;
+  // Sculpt a different jaw line for each family. Fade before the ear,
+  // latch footprint and neck. Never remap the mouth or eye contours.
+  if(s.family77&&y<0&&h>=0&&h<131){
+   const band=E(-y/(56+36*E((h-14)/46)))*E((131-h)/64);
+   const scale=s.family77===2?-.072-.025*G(h-13,21):.072+.116*G(h-6,21);
+   v[i]+=x*band*scale;
+  }
   if(y>=-26||h<0||h>209||a>=103)continue;
   const k=E((-y-26)/34)*E((103-a)/23),front=k*E(h/12)*E((209-h)/46);
   const bridge=1.01*G(a,12)*G(h-97,24)+.36*G(a,22)*G(h-126,28);

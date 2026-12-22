@@ -7,7 +7,34 @@ function eye76(i){
                 [-.021,.076],[-.123,.011],[.191,-.097],[.102,-.092]]:emptyPoints();
  return {p,v:eyeSet76[i].slice()};
 }
-function reference76(){
- return {...empty(),model76:1,guard76:1,index:5,styles:eyeSet76.map((_,i)=>eye76(i)),
+function reference76(id=1){
+ const s={...empty(),model76:1,guard76:1,index:5,styles:eyeSet76.map((_,i)=>eye76(i)),
          port:[65,31.4,25.76,2.85,22],mouth:[51,100,68,100,86,14,30],oral:3};
+ // Only public editor values, never meshes or images.
+ if(id===2||id===3){
+  s.family77=id;
+  if(id===2){
+   s.face=[-11,-7,0,-17];
+   s.contour=[-13,-4,-17,-5];
+   s.nose4=[9,5,-53];
+   s.port=[65,34,25,2.85,17];
+   s.mouth=[-49,0,-8,75,0,14,30];
+   s.oral=0;
+   s.index=2;
+   s.styles[s.index]={"v":[-42,-57,-38,-66,-2],"p":[[-0.087,0.072],[0.194,-0.048],[0.202,0.006],[-0.032,0.026],[-0.322,-0.128],[-0.106,-0.19],[0.073,-0.02],[-0.145,-0.006]]};
+  }
+  if(id===3){
+   s.face=[12,14,0,25];
+   s.contour=[14,8,21,8];
+   s.nose4=[-12,-10,44];
+   s.port=[66,25.9,24,2.85,14];
+   s.mouth=[-21,100,14,80,94,14,30];
+   s.oral=3;
+   s.index=1;
+   s.styles[s.index]={"v":[32,49,47,-40,10],"p":[[-1.136,-1.143],[-0.774,-0.041],[0.153,0.942],[-0.637,0.365],[0.125,0.663],[1.597,0.739],[-0.839,-0.395],[1.616,-0.691]]};
+  }
+ }
+ return s;
 }
+function family77(s){return s.family77||s.model76||0}
+function stock77(s){return s.model76?reference76(family77(s)):empty()}
