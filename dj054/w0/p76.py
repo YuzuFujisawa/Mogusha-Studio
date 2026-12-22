@@ -9,19 +9,19 @@ def integrate(s,d):
     e(op,op+'seatLift76(dest);',2)
     e('const target=deep111?8.24:4.26;', 'const target=4.26;',2)
     e("mode:deep111?'reference':'shallow'", "mode:'clearance76',targetDepth:target,maxLiftX:4.15,frontAdvance:3.6",2)
-    e('Ashe-3018-W0-r1','Ashe-3018-W0-P76B',2)
-    e('W0-P7-AS1','W0-P76B-AS1')
-    e('3018-P7-AS1','3018-P76B-AS1',2)
-    e('P7.5-G','P7.6-B',3)
-    e('导出头壳<span>原宽','导出头壳<span>76B 同包配对')
-    e('艾希式 · 原宽深底','艾希式 · 76B 外移扣座')
-    e('艾希式原宽','艾希式 76B')
-    e('头壳原宽','76B 扣座局部外移，前后壳须同包配对')
+    e('Ashe-3018-W0-r1','Ashe-3018-W0-P76C',2)
+    e('W0-P7-AS1','W0-P76C-AS1')
+    e('3018-P7-AS1','3018-P76C-AS1',2)
+    e('P7.5-G','P7.6-C',3)
+    e('导出头壳<span>原宽','导出头壳<span>76C 同包配对')
+    e('艾希式 · 原宽深底','艾希式 · 76C 外移扣座')
+    e('艾希式原宽','艾希式 76C')
+    e('头壳原宽','76C 扣座局部外移，前后壳须同包配对')
     e('已读取草稿，保留原宽','已读取草稿，使用新版扣座')
-    e('原宽 3018','76B 3018',2)
-    e('原宽艾希式','76B 艾希式')
-    e('Ashe-3018-W0-back-FDM2-preflight','Ashe-3018-W0-P76B-back-FDM2-preflight')
-    e('Ashe-3018-W0-preflight','Ashe-3018-W0-P76B-preflight')
+    e('原宽 3018','76C 3018',2)
+    e('原宽艾希式','76C 艾希式')
+    e('Ashe-3018-W0-back-FDM2-preflight','Ashe-3018-W0-P76C-back-FDM2-preflight')
+    e('Ashe-3018-W0-preflight','Ashe-3018-W0-P76C-preflight')
     hook='function seatLift76(v){'
     e(hook,(d/'face76.js').read_text()+hook,2)
     op='dest.set(restShape75().subarray(0,dest.length));'
@@ -34,7 +34,7 @@ def integrate(s,d):
         args=f'orbit71({k}.pts,{k}.c,{k}.sn'
         e(args+')',args+',s.model76)',2)
     e('-shoulder+fold);','-shoulder+fold+(style?crease76(u/span,distance)*E(-height/6):0));',2)
-    e('thick=2.65','thick=s.model76?3.86:2.65',2)
+    e('thick=2.65','thick=s.model76?4.16:2.65',2)
     e('function insertBack92(g,side,N){','function insertBack92(g,side,N,style){',2)
     e('radius=2.67, limit=.60','radius=style?3.31:2.67, limit=.60',2)
     e('insertBack92(bowl,rearSide,N)','insertBack92(bowl,rearSide,N,s.model76)',2)
@@ -67,4 +67,9 @@ def integrate(s,d):
 #faces76 button[aria-pressed=true]{border-color:#8cdecc;background:#234941;color:#b8ffef;font-weight:700}
 #faces76 #restore76{flex:none;border-color:transparent;background:none;color:#afc6d6}
 </style><body><main>''')
+    e('const m={a,h,cy,bend,r,depth,clear:', 'const m={model76:s.model76,a,h,cy,bend,r,depth,clear:',2)
+    e('const R=Math.min(.68,m.h*.21,m.a*.065);',
+      'const R=m.model76?Math.min(2.04,m.h*.245,m.a*.11):Math.min(.68,m.h*.21,m.a*.065);',2)
+    hook=' const chin=lower?chinWall91(w,v,nrm,s):null;'
+    e(hook,hook+'\n'+(d/'lip76.js').read_text(),2)
     return s

@@ -1,0 +1,116 @@
+// Exercise the actual inline code. No rendering, downloads or browser needed.
+import assert from 'node:assert/strict';
+import {block,read,span} from '../ashe3018-model.mjs';
+const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
+new Function(app);
+assert.match(app,/let state=reference76\(\),group=0/);
+const editor=new Function('self',[get('studio-compress'),get('studio-model-data'),
+ span(app,'const dec=', 'globalThis.studioBoot'),span(app,'const clamp=','// Coordinates: x right'),
+ span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
+ span(app,'function gap2D(A,B)','// Export-only interpolation.'),
+ `const nodes={},$=id=>nodes[id]??={},storage=new Map(),autosave='test',J=JSON.stringify;
+ const localStorage={setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)};
+ let state=reference76(),fit=null,eyeMode=0,bank53=0,cursor=0,historyList=[J(state)];
+ const paperSnapshot=()=>state,restorePaper=()=>{},refresh=()=>{},flash=()=>{},setTab=()=>{};`,
+ span(app,'function persist(){','function refresh(){'),
+ span(app,'const variants76=', 'presets.forEach((r,i)=>'),
+ 'return {empty,reference76,clean,shape,sculpt104,valid,changePoint,portGap,commit,nodes,current:()=>state,saved:()=>JSON.parse(storage.get(autosave))};'].join('\n;\n'))(globalThis);
+const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
+ 'return {clean,shape,reference76,sculpt104,base,nv};'].join('\n;\n'))(globalThis);
+const start=editor.reference76(),buttons=editor.nodes;
+assert.deepEqual(start,model.reference76());
+assert.deepEqual(start,editor.clean(start));
+assert.equal(start.model76,1);
+assert.equal(start.index,5);
+assert(!editor.clean(editor.empty()).model76);
+assert.throws(()=>model.clean({...start,model76:2}));
+buttons.old76.onclick();
+assert.deepEqual(editor.current(),editor.empty());
+buttons.undo.onclick();
+assert.deepEqual(editor.current(),start);
+buttons.redo.onclick();
+assert.deepEqual(editor.current(),editor.empty());
+editor.current().nose4[2]=13;
+editor.commit();
+buttons.ref76.onclick();
+editor.current().index=2;
+editor.commit();
+buttons.old76.onclick();
+assert.equal(editor.current().nose4[2],13);
+buttons.ref76.onclick();
+assert.equal(editor.current().index,2);
+assert.deepEqual(model.clean(editor.saved()),editor.current());
+buttons.restore76.onclick();
+assert.deepEqual(editor.current(),start);
+for(let i=0;i<6;i++){
+ const s={...editor.reference76(),index:i};
+ assert(editor.valid(s)&&editor.portGap(s).mm>=3);
+ assert.deepEqual(model.clean(s),s);
+ for(let j=0;j<8;j++){
+  const v=editor.clean(s);
+  editor.changePoint(v,j,[.75,-.5]);
+  assert(editor.valid(v));
+  assert.notDeepEqual(v.styles[i].p,s.styles[i].p);
+  assert.deepEqual(model.shape(model.clean(v)),editor.shape(v));
+ }
+ for(const finish7 of [s.finish7,[0,0,0,0]]){
+  const v={...s,finish7},a=model.base.slice(),b=a.slice();
+  editor.sculpt104(a,v,0);
+  model.sculpt104(b,model.clean(v),0);
+  assert.deepEqual(a,b);
+  assert.deepEqual(a.subarray(3*model.nv),model.base.subarray(3*model.nv));
+ }
+}
+console.log('Both templates, undo/redo, reload, six shapes, 48 edits and 12 shared master meshes passed.');
+
+// --print [--all] [--zero] [--fdm] exercises the real offline job in memory.
+import {Worker} from 'node:worker_threads';
+import probe from './probe.js';
+const flags=new Set(process.argv.slice(2));
+async function inspect(s,fdm){
+ const master=model.base.slice();
+ model.sculpt104(master,s,0);
+ const worker=new Worker(`
+ const {parentPort,workerData:d}=require('node:worker_threads'),vm=require('node:vm');
+ globalThis.self=globalThis;
+ globalThis.location={href:d.url};
+ globalThis.module=globalThis.exports=undefined;
+ globalThis.input=d.input;
+ globalThis.postMessage=m=>{
+  if(m.phase)return;
+  if(!m.out)return parentPort.postMessage({error:m.error||'job failed'});
+  parentPort.postMessage({report:m.result,meta:m.out.ashe,loop:m.out.qaLoops.eye});
+ };
+ vm.runInThisContext(d.src,{importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER});
+ `,{eval:true,workerData:{
+  url:new URL('../../Mogusha.html',import.meta.url).href,
+  src:probe.source(get)+'\n;input.options=fixture("100").opt;input.options.rearFdm='+fdm+';job105({data:input});',
+  input:{s,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}
+ }});
+ try{
+  const msg=await new Promise((resolve,reject)=>{worker.once('message',resolve);worker.once('error',reject)});
+  if(msg.error)throw Error(msg.error);
+  const {report:r,meta,loop}=msg;
+  assert.deepEqual(loop,editor.shape(s).pts);
+  assert(!r.blocked&&r.assembly.pairs.length===3&&r.assembly.pairs.every(p=>p.ok&&p.empty&&p.volume===0));
+  assert(meta.holes.length===8&&meta.slots.length===3&&meta.portCenters.length===58);
+  assert(r.audit4.minWall>=3&&r.hardwareFit.minimum>=20&&r.fit.below20===0&&r.fit.crossings===0);
+  const walls={};
+  for(const key of ['front','back','insert']){
+   const p=r.parts[key].result;
+   assert(p.components.count===1&&p.signedVolume>0);
+   assert(p.edges.boundary===0&&p.edges.nonManifold===0&&p.edges.winding===0);
+   assert(p.faces.zeroArea===0&&p.faces.nearDegenerate===0&&p.faces.duplicates===0);
+   assert(p.selfIntersection.complete&&!p.selfIntersection.potentialPairs);
+   assert.equal(p.wall.target,fdm&&key==='back'?2:3);
+   walls[key]=p.wall.belowTarget;
+  }
+  console.log({eye:s.index+1,fdm,warning:r.warning,walls,insert:r.parts.insert.result.wall.insertOpposing,
+    minimumRod:r.hardwareFit.minimum,positions:r.fit.positions.map(p=>[p.minimum,p.misses])});
+ }finally{await worker.terminate()}
+}
+if(flags.has('--print'))for(const index of flags.has('--all')?[0,1,2,3,4,5]:[5]){
+ const s={...editor.reference76(),index};
+ if(flags.has('--zero'))s.finish7.fill(0);
+ await inspect(s,flags.has('--fdm'));
+}

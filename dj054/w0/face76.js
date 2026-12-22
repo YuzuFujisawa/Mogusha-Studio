@@ -26,5 +26,7 @@ function crease76(f,d){
  const edge=.145*G(f-.41,.28)*G(d-5.08,1.03);
  const returnSlope=.117*core*G(d-8,2.26)-(.16*rim+.13*G(f-.27,.16))*G(d-11,3.36);
  const end=G(f-.81,.085)*(.18*G(d-2,2.26)-.14*G(d-4.85,1.6));
- return (rise+edge+returnSlope+end)*E((d+4)/4)*E((19-d)/8)*E((f-.04)/.23)*E((1-f)/.13);
+ const fold=.083*G(f-.47,.235)*G(d-5.17,.94)+
+            G(f-.68,.106)*(.125*G(d-3.96,1.6)+.087*G(d-8.1,1.52));
+ return (rise+edge+returnSlope+end+fold)*E((d+4)/4)*E((19-d)/8)*E((f-.04)/.23)*E((1-f)/.13);
 }
