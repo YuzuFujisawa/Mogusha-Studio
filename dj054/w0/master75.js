@@ -50,7 +50,11 @@ function tip75(x,t){
  const bridge=form4Ease((86-t)/12);
  const crown=6.65*Math.exp(-((x/(6.76+.52*bridge))**2)-(((t-84.52)/(7.73+1.28*bridge))**2));
  const returnToLip=.64*Math.exp(-((x/10.5)**2)-(((t-96.6)/6.4)**2));
- return (crown+returnToLip)*form4Ease((30-Math.abs(x))/6)*form4Ease((t-50)/8)*form4Ease((116-t)/7);
+ // Taper the last few millimetres without lengthening the bridge.
+ // The narrow summit and its broad shoulder cancel below the tip.
+ const summit=.48*Math.exp(-((x/3.18)**2)-(((t-86.03)/3.45)**2));
+ const shoulder=.39*Math.exp(-((x/5.85)**2)-(((t-84.52)/5.65)**2));
+ return (crown+returnToLip+summit-shoulder)*form4Ease((30-Math.abs(x))/6)*form4Ease((t-50)/8)*form4Ease((116-t)/7);
 }
 // Evaluate once on the undeformed lattice. Facial expressions, old save
 // keys and the local editing fields remain offsets on the new rest shape.

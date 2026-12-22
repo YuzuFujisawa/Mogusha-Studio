@@ -249,12 +249,19 @@ function orbit71(loop,c,s){
   const v=clamp(u/h,0,n),j=Math.min(n-1,Math.floor(v));
   const distance=track73(track,j,v-j)-height;
   const mid=E((u/span-.05)/.42)*E((1-u/span)/.42)*E(-height/8);
-  const z=height+.80*central-.92*mid;
-  const roll=.605*mid*E((distance+6)/6)*E((10-distance)/7);
-  // Roll the outer shelf along the same track. Keep the canthus fixed.
+  // Move the existing bend away from the opening in lid coordinates.
+  // Keep the transition shallow and let it fade before the brow.
   const wing=E((u/span-.56)/.38)*E((span-u)/9)*E(-height/6);
+  const shift=(.77*mid+.82*wing)*
+              E((distance+3)/5)*E((12-distance)/7);
+  const z=height+.80*central-.92*mid+shift;
+  const d=distance-shift;
+  const roll=.605*mid*E((d+6)/6)*E((10-d)/7);
   const tail=1.24*wing*E((distance+6)/7)*E((8.20-distance)/7.6);
-  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail);
+  const brow=(.47*mid+.16*wing)*E((distance-3.60)/5.65)*E((14-distance)/6.8);
+  const inner=.12*E((u/span-.10)/.13)*E((.53-u/span)/.26)*E(-height/6)*
+              E((distance-.7)/4.3)*E((11-distance)/4.5);
+  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail-brow-inner);
  };
 }
 

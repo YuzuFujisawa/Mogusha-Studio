@@ -126,10 +126,10 @@ def integrate(s,w):
    for(let i=0;i<ref.length;i++)ref[i]+=keys[k+i]*m;
   }''')
     e("'0 为原形 · 按住对比'", "'眼窝随眼型 · 按住对比'")
-    e('<small>P7</small>','<small>P7.5-D</small>')
+    e('<small>P7</small>','<small>P7.5-E</small>')
     e("const autosave='mogusha:w0:studio:p7'", "const autosave='mogusha:w0:studio:p71'")
     e("const sources=['mogusha:w0:studio:p4'", "const sources=['mogusha:w0:studio:p7','mogusha:w0:studio:p4'")
     e('const live=new Set([JSON.parse(localStorage.getItem(p4key))', '''const p7key='mogusha:w0:studio:p7';
   const live=new Set([JSON.parse(localStorage.getItem(p7key))?.paper?.id,...(JSON.parse(localStorage.getItem(p7key+':library'))||[]).map(x=>x.data?.paper?.id),JSON.parse(localStorage.getItem(p4key))''')
     from w0.orbitbuild71 import add71
-    return add71(s,d).replace('W0-P7-AS1','W0-P75D-AS1').replace('3018-P7-AS1','3018-P75D-AS1')
+    return add71(s,d).replace('W0-P7-AS1','W0-P75E-AS1').replace('3018-P7-AS1','3018-P75E-AS1')

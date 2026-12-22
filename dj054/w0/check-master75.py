@@ -78,6 +78,13 @@ def detail(path):
     nose = surface(tri, x, np.broadcast_to(chin-np.arange(65, 54.9, -.25), (len(x), 41)))
     # Compare depths over the same 10 mm. Positive Y goes into the face.
     nose -= nose[:, :1].copy()
+    upper, cols, edge = lid_edges(tri, chin, path)
+    lids = surface(upper, cols, chin-edge[:, None]-np.arange(2, 12.1, .5))
+    lids -= lids[:, :1].copy()
+    return nose, lids
+
+
+def lid_edges(tri, chin, path):
     cols = np.arange(32, 73, 2)
     cols = np.r_[-cols, cols]
     upper = tri[(tri[:, :, 2].min(1) < -5) & (tri[:, :, 2].max(1) > -74)]
@@ -87,9 +94,39 @@ def detail(path):
     if (through.sum(1) < 20).any() or through[:, -1].any():
         raise ValueError(f'Cannot locate all upper rims in {path}')
     edge = heights[len(heights)-1-through[:, ::-1].argmax(1)] + .05
-    lids = surface(upper, cols, chin-edge[:, None]-np.arange(2, 12.1, .5))
-    lids -= lids[:, :1].copy()
-    return nose, lids
+    return upper, cols, edge
+
+
+def features(path):
+    """Measure width at three setbacks, then the fold relative to the
+    projected opening on each vertical section. All dimensions are mm.
+    """
+    tri, chin = read_front(path)
+    tip = tri[(tri[:, :, 2].min(1) < -62) & (tri[:, :, 2].max(1) > -99)
+              & (abs(tri[:, :, 0]).min(1) < 14)]
+    heights = np.arange(60, 77.01, .05)
+    axis = surface(tip, [0], (chin-heights)[None, :])[0]
+    index = axis.argmin()
+    if index in (0, len(axis)-1):
+        raise ValueError(f'Tip outside sampling window in {path}')
+    x = np.arange(0, 12.01, .05)
+    widths = np.zeros(3)
+    for side in (-1, 1):
+        depth = surface(tip, side*x, np.full((len(x), 1), chin-heights[index]))[:, 0]
+        for k, setback in enumerate((.5, 1, 2)):
+            crossing = np.flatnonzero(depth >= axis[index]+setback)
+            if not len(crossing):
+                raise ValueError(f'Missing nose section in {path}')
+            j = crossing[0]
+            widths[k] += np.interp(axis[index]+setback, depth[j-1:j+1], x[j-1:j+1])
+    upper, cols, edge = lid_edges(tri, chin, path)
+    offsets = np.arange(2, 8.01, .05)
+    y = surface(upper, cols, chin-edge[:, None]-offsets)
+    central = y[(abs(cols) >= 40) & (abs(cols) <= 64)]
+    furthest = central.argmax(1)
+    if np.any((furthest == 0) | (furthest == len(offsets)-1)):
+        raise ValueError(f'Fold outside sampling window in {path}')
+    return widths, np.median(offsets[furthest]), np.median(central.max(1)-central[:, 0])
 
 
 if __name__ == '__main__':
@@ -99,7 +136,15 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, help='Optional local front STL in matching axes and mm')
     parser.add_argument('--detail', action='store_true',
                         help='Compare nose and upper lids on standard eye 5/6 front STLs')
+    parser.add_argument('--features', action='store_true',
+                        help='Tip widths and central upper fold on eye 5/6 front STLs')
     args = parser.parse_args()
+    if args.features:
+        print('STL: width at 0.5 / 1 / 2 mm setback, median lid offset / recess from 2 mm (mm)')
+        for path in args.files:
+            widths, offset, recess = features(path)
+            print(path, widths.round(3), round(offset, 3), round(recess, 3))
+        raise SystemExit(0)
     if args.detail:
         if not args.reference:
             parser.error('--detail requires --reference')
