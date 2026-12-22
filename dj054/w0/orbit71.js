@@ -210,11 +210,43 @@ function orbit71(loop,c,s){
  };
 }
 
+// Use the same lower-lid profile at original and subdivided points.
+// Fade the cheek shoulder before the last 3 mm to avoid a second ridge.
+function lowerLid74(r,central){
+ const B=x=>Math.exp(-x*x);
+ const roll=(.54+.14*central)*B(r/4.6);
+ const shoulder=.24*central*B((r-7)/3.5)*form4Ease((11-r)/8);
+ return (roll-shoulder)*form4Ease((11-r)/3);
+}
+// shape7 already applied the roll at coarse vertices. As for the upper
+// orbit, subtract the interpolated contribution before evaluating the
+// continuous return. Fade out at both corners and above the lower lid.
+function lowerReturn74(eye,level){
+ const E=form4Ease,{x:left,w,y:top,h}=eye.box,right=left+w,mid=top+h/2;
+ const pts=eye.pts,segments=[];
+ for(let j=80;j<160;j++){
+  const [a,b]=pts[j],[u,v]=pts[(j+1)%160],dx=u-a,dt=v-b;
+  segments.push({a,b,dx,dt,inv:1/(dx*dx+dt*dt||1)});
+ }
+ return (x,t,y)=>{
+  if(x<=left||x>=right||t<=mid||t>=top+h+11||y>=-48)return 0;
+  const gain=E((x-left)/11)*E((right-x)/11)*E((t-mid)/8)*E((-y-48)/16)*E((96-t)/12);
+  if(!gain)return 0;
+  let best=121;
+  for(const {a,b,dx,dt,inv} of segments){
+   const u=x-a,v=t-b,s=clamp((u*dx+v*dt)*inv,0,1);
+   best=Math.min(best,(u-s*dx)**2+(v-s*dt)**2);
+  }
+  return best<121?gain*level*.01*lowerLid74(Math.sqrt(best),E((x-left+3)/12)*E((right+3-x)/12)):0;
+ };
+}
+
 // Remove the coarse displacement and evaluate the exact same section after
 // interpolation. The coarse master itself stays available to the offsetter.
 function refineOrbit71(v,s){
  const eye=shape(s),section=orbit71(eye.pts,eye.c,eye.sn),mask=new Float32Array(nv),value=new Float32Array(nv);
- const D=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
+ const lower=s.finish7?.[0]?lowerReturn74(eye,s.finish7[0]):null;
+ const D=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7)+(lower?lower(x,t,y):0);
  for(let i=0;i<nv;i++){
   const a=3*i,x=Math.abs(v[a]),t=-v[a+2],y=v[a+1];
   if(y>=-30||x<5||x>104||t<=0||t>100)continue;

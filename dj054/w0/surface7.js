@@ -54,8 +54,7 @@ function shape7(v,s){
   const r=Math.sqrt(best),power=.01*eye*k;
   // The source already includes the upper platform. Do not press a
   // second trough into it when changing the eyelid return strength.
-  const roll=(.54+(upper?-.52:.14)*central)*B(r/4.6);
-  const shoulder=(upper?0:.24)*central*B((r-7)/3.5);
-  v[i+1]+=power*(roll-shoulder)*E((11-r)/3);
+  if(upper)v[i+1]+=power*((.54-.52*central)*B(r/4.6))*E((11-r)/3);
+  else v[i+1]+=power*lowerLid74(r,central);
  }
 }

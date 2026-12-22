@@ -1,5 +1,5 @@
 """Measure actual P7.4 eye 5/6 straight-cut STL sections (mm, degrees).
-Usage: python3 -B dj054/w0/check-orbit-sections74.py DIR [BASELINE_DIR]
+Usage: python3 -B dj054/w0/check-orbit-sections74.py DIR [BASELINE_DIR] [--finish]
 Use a separate P74_AUDIT_DIR with check-orbit74.mjs --print for each version.
 """
 import argparse
@@ -9,16 +9,16 @@ from pathlib import Path
 import numpy as np
 
 
-def load(folder, eye):
-    name = folder / f'eye{eye}-zero'
+def load(folder, eye, finish):
+    name = folder / f"eye{eye}-{'finish' if finish else 'zero'}"
     stl = np.fromfile(name.with_suffix('.stl'), offset=84, dtype='3f4,(3,3)f4,u2')
     tri = stl['f1'].astype(float)
     # Front surface is the first hit from negative Y.
     tri = tri[(tri[:, :, 1].min(1) < -45) & (tri[:, :, 0].max(1) > 10) &
               (tri[:, :, 0].min(1) < 98) & (tri[:, :, 2].min(1) < -8) &
-              (tri[:, :, 2].max(1) > -63)]
+              (tri[:, :, 2].max(1) > -98)]
     data = json.loads(name.with_suffix('.json').read_text())
-    return tri, np.array(data['loops']['eye'])[:81]
+    return tri, np.array(data['loops']['eye'])
 
 
 def surface(tri, x_values, t_values):
@@ -40,9 +40,17 @@ def surface(tri, x_values, t_values):
     return out
 
 
-def sample(folder, eye):
-    tri, lid = load(folder, eye)
+def sample(folder, eye, finish):
+    tri, loop = load(folder, eye, finish)
     rows = {}
+    if finish:
+        # Below the rounded rim, follow the original clear aperture in X.
+        lid = np.vstack([loop[80:], loop[0]])[::-1]
+        x = np.arange(33, 71, .25)
+        t = np.interp(x, *lid.T)[:, None]+np.arange(1.5, 13.51, .5)
+        rows['lower cheek'] = (surface(tri, x, t), False)
+        return loop, rows
+    lid = loop[:81]
     for region, left, right, low, high in [
         ('inner', 27, 38, 4, 17), ('middle', 40, 65, 4, 17), ('tail', 65, 78.5, 3, 12)
     ]:
@@ -56,7 +64,7 @@ def sample(folder, eye):
     rows['nasal return'] = (surface(tri, x, t), True)
     x, t = np.arange(79, 89.01, .5), np.arange(32, 54.01, .25)
     rows['temple'] = (surface(tri, x, np.broadcast_to(t, (len(x), len(t)))).T, False)
-    return lid, rows
+    return loop, rows
 
 
 def peak(row):
@@ -69,11 +77,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('baseline', type=Path, nargs='?')
+    parser.add_argument('--finish', action='store_true', help='Measure the lower return on recommended finish')
     args = parser.parse_args()
     for eye in (5, 6):
-        lid, rows = sample(args.folder, eye)
+        lid, rows = sample(args.folder, eye, args.finish)
         if args.baseline:
-            old, reference = sample(args.baseline, eye)
+            old, reference = sample(args.baseline, eye, args.finish)
             np.testing.assert_array_equal(old, lid)
         for label, row in rows.items():
             print(eye, label, f'{peak(row):.3f} deg', end=' ')
