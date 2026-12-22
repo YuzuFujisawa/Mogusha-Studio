@@ -1,6 +1,6 @@
 """P7.5-B. Compare cheek profiles on the six fixed binary STL exports.
 
-Usage: python3 -B dj054/w0/check-cheek75.py DIR [BASELINE] [--zero] [--walls]
+Usage: python3 -B dj054/w0/check-cheek75.py DIR [BASELINE] [--zero] [--walls] [--medial]
 Use external P74_AUDIT_DIR folders as for check-orbit-sections74.py.
 """
 import argparse
@@ -22,6 +22,29 @@ def inner_profile(path):
     columns = np.r_[np.arange(32, 65), np.arange(-64, -31)]
     rows = np.broadcast_to(np.arange(83, 113), (len(columns), 30))
     return surface(tri[normals[:, 1] > 0], columns, rows)
+
+
+def medial_profile(path):
+    """Sag behind the chord and steepest return below it, in millimetres."""
+    tri = np.fromfile(path, offset=84, dtype='3f4,(3,3)f4,u2')['f1'].astype(float)
+    # Measure relative to the chin so the slice is reproducible on other heads.
+    chin = -tri[:, :, 2].min()
+    t = chin - 68
+    tri = tri[(tri[:, :, 1].min(1) < -45) & (abs(tri[:, :, 0]).min(1) < 42) &
+              (tri[:, :, 2].min(1) <= -t+5) & (tri[:, :, 2].max(1) >= -t-25)]
+    x = np.arange(50, 201)/5
+    rows = t + np.arange(-10, 51)/2
+    points = np.broadcast_to(rows, (len(x), len(rows)))
+    y = np.stack([surface(tri, sign*x, points) for sign in (-1, 1)])
+    if np.any(y > -45):
+        raise ValueError(f'Missing front skin on {path}')
+    # Positive Y is inward. Measure the worst dip on each side separately.
+    chord = y[:, :1, 10] + (y[:, -1:, 10]-y[:, :1, 10]) * (x-10)/30
+    error = y[:, :, 10]-chord
+    # Largest retreat over 4 mm, 5 to 25 mm below the section, |X| 16..24.
+    band = y[:, (x >= 16) & (x <= 24), 20:]
+    return np.array([error.max(1).mean(), -error.min(1).mean(),
+                     (band[:, :, 8:]-band[:, :, :-8]).max()])
 
 
 def local_walls(path):
@@ -76,6 +99,7 @@ if __name__ == '__main__':
     parser.add_argument('baseline', type=Path, nargs='?')
     parser.add_argument('--zero', action='store_true')
     parser.add_argument('--walls', action='store_true', help='Measure opposing cheek patches')
+    parser.add_argument('--medial', action='store_true', help='Check the nose-to-cheek transition')
     args = parser.parse_args()
     print('eye / peak T (mm), vertical drop (mm), lateral drop (mm), max reverse turn (deg)')
     for eye in range(1, 7):
@@ -85,6 +109,10 @@ if __name__ == '__main__':
         if args.baseline:
             old, previous = measure(args.baseline / name)
             print('previous', previous.round(3), 'max |dY| (mm)', round(abs(y-old).max(), 4), end='')
+        if args.medial:
+            print('  medial sag / bulge / 4 mm return', medial_profile(args.folder / name).round(4), end='')
+            if args.baseline:
+                print('previous', medial_profile(args.baseline / name).round(4), end='')
         if args.walls:
             if args.baseline:
                 delta = inner_profile(args.folder / name)-inner_profile(args.baseline / name)
