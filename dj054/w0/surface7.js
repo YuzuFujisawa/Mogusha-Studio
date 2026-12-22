@@ -1,4 +1,4 @@
-// User edits in mm on the shared P7.5-C rest surface.
+// User edits in mm on the shared P7.5-D rest surface.
 // Four legacy controls. The fixed supraorbital section is not a slider.
 const p7Neutral=()=>[0,0,0,0],p7Default=()=>[80,68,72,74];
 function geometryKey7(s){return [s.finish7,s.index,s.styles[s.index].v,...s.styles[s.index].p].join(':')}

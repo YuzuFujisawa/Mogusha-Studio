@@ -9,10 +9,11 @@ import runpy
 
 import numpy as np
 
-surface = runpy.run_path(str(Path(__file__).with_name('check-orbit-sections74.py')))['surface']
+geometry = runpy.run_path(str(Path(__file__).with_name('check-orbit-sections74.py')))
+surface = geometry['surface']
 
 
-def measure(path, profiles=False):
+def read_front(path):
     with path.open('rb') as f:
         f.seek(80)
         count = int.from_bytes(f.read(4), 'little')
@@ -22,7 +23,11 @@ def measure(path, profiles=False):
     if not np.isfinite(tri).all():
         raise ValueError(f'Nonfinite vertex in {path}')
     chin = -tri[:, :, 2].min()
-    tri = tri[tri[:, :, 1].min(1) < -45]
+    return tri[tri[:, :, 1].min(1) < -45], chin
+
+
+def measure(path, profiles=False):
+    tri, chin = read_front(path)
 
     def sample(x, h):
         rows = np.broadcast_to(chin - h, (len(x), len(h)))
@@ -64,12 +69,49 @@ def measure(path, profiles=False):
                  np.median(outer), abs(turns).max()]
 
 
+def detail(path):
+    """Closed or open, front only. Measure upper lids relative to the actual
+    projected aperture, including fillets, independent of the editor controls.
+    """
+    tri, chin = read_front(path)
+    x = np.arange(-12, 13, 2)
+    nose = surface(tri, x, np.broadcast_to(chin-np.arange(65, 54.9, -.25), (len(x), 41)))
+    # Compare depths over the same 10 mm. Positive Y goes into the face.
+    nose -= nose[:, :1].copy()
+    cols = np.arange(32, 73, 2)
+    cols = np.r_[-cols, cols]
+    upper = tri[(tri[:, :, 2].min(1) < -5) & (tri[:, :, 2].max(1) > -74)]
+    heights = np.arange(92, 120, .1)
+    through = ~np.isfinite(geometry['projection'](
+        upper, cols, np.broadcast_to(chin-heights, (len(cols), len(heights)))))
+    if (through.sum(1) < 20).any() or through[:, -1].any():
+        raise ValueError(f'Cannot locate all upper rims in {path}')
+    edge = heights[len(heights)-1-through[:, ::-1].argmax(1)] + .05
+    lids = surface(upper, cols, chin-edge[:, None]-np.arange(2, 12.1, .5))
+    lids -= lids[:, :1].copy()
+    return nose, lids
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('files', type=Path, nargs='+')
     parser.add_argument('--verify-defaults', action='store_true')
     parser.add_argument('--reference', type=Path, help='Optional local front STL in matching axes and mm')
+    parser.add_argument('--detail', action='store_true',
+                        help='Compare nose and upper lids on standard eye 5/6 front STLs')
     args = parser.parse_args()
+    if args.detail:
+        if not args.reference:
+            parser.error('--detail requires --reference')
+        base_nose, base_lids = detail(args.reference)
+        for path in [args.reference, *args.files]:
+            nose, lids = detail(path)
+            print(path, 'centre 10 mm retreat / peak 4 mm retreat (mm)',
+                  round(nose[len(nose)//2, -1], 3), round((nose[:, 16:]-nose[:, :-16]).max(), 3))
+            print('absolute error (mm), median / p90 / max')
+            for name, diff in [('nose', nose-base_nose), ('upper', lids-base_lids)]:
+                print(name, np.percentile(abs(diff[:, 1:]), [50, 90, 100]).round(3))
+        raise SystemExit(0)
     reference = measure(args.reference, True) if args.reference else {}
     print('STL: nose drop L/R, cheek peak height L/R, retreat L/R (mm), chin area (mm²), forehead turn (°)')
     for path in args.files:

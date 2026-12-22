@@ -22,7 +22,8 @@ def load(folder, eye, finish):
     return tri, np.array(data['loops']['eye'])
 
 
-def surface(tri, x_values, t_values):
+def projection(tri, x_values, t_values):
+    """First hit from negative Y, infinity through an open aperture."""
     out = np.full(t_values.shape, np.inf)
     xl, xh = tri[:, :, 0].min(1), tri[:, :, 0].max(1)
     for i, x in enumerate(x_values):
@@ -36,6 +37,11 @@ def surface(tri, x_values, t_values):
             valid = (p >= -1e-7) & (q >= -1e-7) & (p+q <= 1.0000001)
             y = np.where(valid, a[:, 1]+u[:, 1]*p+v[:, 1]*q, np.inf)
         out[i] = y.min(1)
+    return out
+
+
+def surface(tri, x_values, t_values):
+    out = projection(tri, x_values, t_values)
     if not np.isfinite(out).all():
         raise ValueError('Section missed shell')
     return out

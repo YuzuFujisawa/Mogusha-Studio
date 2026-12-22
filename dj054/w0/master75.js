@@ -25,8 +25,8 @@ const cage75=[
  [101,98,94.5,93,94,97.5,99,99,99],
  [105,100,98,96.5,97,98,97.5,97,96],
  [105,102,98.5,97.5,97.5,97,95,93,91],
- [101,100,97,96,96,94.5,91,87,83],
- [97,96,94.5,93.5,92.5,90,85,80,76],
+ [102.05,100.25,97,96,96,94.5,91,87,83],
+ [97.30,96.10,94.5,93.5,92.5,90,85,80,76],
  [94,93,91,90,88,83,76,70,65],
  [91,89.5,87,85,80,71,63,57,52],
  [88,86,82,75,63,54,48,43,39],
@@ -43,6 +43,14 @@ function radius75(angle,t){
   return cubic75(v[Math.abs(j-1)],v[j],v[j+1],v[Math.min(j+2,8)],f-j);
  };
  return cubic75(ring(i-1),ring(i),ring(i+1),ring(i+2),g-i);
+}
+// The narrow tip sits above a broader, continuously lofted upper lip.
+// Evaluate its relief in projected millimetres, also at subdivision points.
+function tip75(x,t){
+ const bridge=form4Ease((86-t)/12);
+ const crown=6.65*Math.exp(-((x/(6.76+.52*bridge))**2)-(((t-84.52)/(7.73+1.28*bridge))**2));
+ const returnToLip=.64*Math.exp(-((x/10.5)**2)-(((t-96.6)/6.4)**2));
+ return (crown+returnToLip)*form4Ease((30-Math.abs(x))/6)*form4Ease((t-50)/8)*form4Ease((116-t)/7);
 }
 // Evaluate once on the undeformed lattice. Facial expressions, old save
 // keys and the local editing fields remain offsets on the new rest shape.
@@ -61,11 +69,10 @@ function restShape75(){
   // At the underside of the chin, continue along the original material
   // coordinates instead of collapsing multiple rows onto one polar ray.
   const cap=E((t-107)/35),ridge=Math.exp(-((u/24)**2));
-  const nose=6.90*Math.exp(-((u/7.45)**2)-(((t-84.6)/9.35)**2));
-  const dr=radius75(a,t)+nose-r;
+  const dr=radius75(a,t)-r;
   const dx=x*dr/r,dy=-forward*dr/r;
   out[i]+=blend*((1-cap)*dx-cap*.053*x);
-  out[i+1]+=blend*((1-cap)*dy+cap*(1.1-3.65*ridge));
+  out[i+1]+=blend*((1-cap)*dy+cap*(1.1-3.65*ridge)-tip75(out[i],t));
  }
  return rest75=out;
 }

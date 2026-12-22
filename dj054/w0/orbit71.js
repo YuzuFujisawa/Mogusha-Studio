@@ -244,8 +244,17 @@ function orbit71(loop,c,s){
   if(mode)return Math.max(raw(u,height,guard,E(t/10),mode),guard*support(u,height,t));
   // Let the lid shelf run into the new brow without moving the canthi.
   const central=E((u-3)/14)*E((span-u-4)/15)*E(-height/8);
-  const z=height+.80*central;
-  return guard*(1+.14*central)*bridge(u,z,raw(u,z,1,1,0));
+  // Shorten the flat part in the middle only. Use the editable track
+  // to fade the return across the crest, never the projected eye box.
+  const v=clamp(u/h,0,n),j=Math.min(n-1,Math.floor(v));
+  const distance=track73(track,j,v-j)-height;
+  const mid=central*E((u/span-.095)/.32)*E((.88-u/span)/.24);
+  const z=height+.80*central-.95*mid;
+  const roll=.62*mid*E((distance+6)/6)*E((10-distance)/7);
+  // Roll the outer shelf along the same track. Keep the canthus fixed.
+  const wing=E((u/span-.63)/.24)*E((span-u)/7)*E(-height/6);
+  const tail=.88*wing*E((distance+6)/7)*E((9-distance)/7);
+  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail);
  };
 }
 
@@ -288,15 +297,21 @@ function refineOrbit71(v,s){
  const lower=s.finish7?.[0]?lowerReturn74(eye,s.finish7[0]):null;
  const cheek=new Uint8Array(nv);
  const orbit=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
- const D=(x,t,y)=>orbit(x,t,y)+(lower?lower(x,t,y):0);
+ // Subtract the interpolated tip and re-evaluate its continuous
+ // relief alongside the lids. Keep the support mask independent.
+ const tip=(x,t,y)=>x<30&&t>50&&t<116&&y< -60?tip75(x,t):0;
+ const D=(x,t,y)=>orbit(x,t,y)+(lower?lower(x,t,y):0)-tip(x,t,y);
  for(let i=0;i<nv;i++){
   const a=3*i,x=Math.abs(v[a]),t=-v[a+2],y=v[a+1];
-  if(y>=-30||x<5||x>104||t<=0||t>100)continue;
+  if(y>=-30||x>104||t<=0||t>116)continue;
+  const nose=tip(x,t,y);
+  if(x<5||t>100){value[i]=-nose;continue}
   const roll=lower?lower(x,t,y):0;
   value[i]=orbit(x,t,y)+roll;mask[i]=section(x,t,y,1);
   // Keep six steps on the optional lower roll and the upper corner.
   // Do not extend the inner support just to increase tessellation.
   if(roll>.014||(t>50&&Math.abs(value[i])>.04))cheek[i]=1;
+  value[i]-=nose;
  }
  return {mask,value,D,cheek};
 }

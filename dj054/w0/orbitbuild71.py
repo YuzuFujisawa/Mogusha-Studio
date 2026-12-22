@@ -15,12 +15,15 @@ def add71(s,d):
   // Keep the lip seam untouched while carrying the face patches around it.
   if(m.op)d=Math.min(d,Math.max(x-m.a-2,Math.abs(t-m.line(x))-m.h-2));
   else d=Math.min(d,Math.max(x-m.a-5,Math.abs(t-m.line(x))-5));''')
-    both('const fine=detail&&ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96);','''const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<22&&v[3*id+2]<-61&&v[3*id+2]>-101)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
+    both('const fine=detail&&ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96);','''// The small tip needs the same tessellation as the upper lid.
+  // Mark every touching quad fine so a 12-step edge can always meet 6.
+  const tipPoint=id=>Math.abs(v[3*id])<12&&v[3*id+2]<-70&&v[3*id+2]>-99&&v[3*id+1]<-72;
+  const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<22&&v[3*id+2]<-61&&v[3*id+2]>-101)||ids.some(i=>tipPoint(i)||orbit.mask[i]>.54||orbit.cheek?.[i]||
    // Subdivide the fading nasal and temple returns without thickening
-   // the support mask or increasing the 12x12 crest footprint.
+   // the support mask.
    (orbit.mask[i]>.10&&v[3*i+2]>-50&&(Math.abs(v[3*i])<34||Math.abs(v[3*i])>76))));''')
     both('  for(let k=0;k<3;k++)vertices.push(base[k]+scale*delta[k]);','''  for(let k=0;k<3;k++)vertices.push(base[k]+scale*delta[k]);
-  if(!linear&&w>0&&Math.abs(base[0])<105&&base[2]>-96&&base[1]<-37){
+  if(!linear&&w>0&&Math.abs(base[0])<105&&base[2]>-116&&base[1]<-37){
    const D=orbit.value,g=u>=t?(1-u)*D[a]+(u-t)*D[b]+t*D[c]:(1-t)*D[a]+u*D[c]+(t-u)*D[d];
    let p=0;
    for(let n=0;n<16;n++)p+=basis[i][n%4]*basis[j][n>>2]*D[ids[n]];
@@ -31,7 +34,8 @@ def add71(s,d):
     # points with a 6x6 block's mask; never generate a 12-to-3 border.
     both('N=detail?6:3,weight=', 'N=detail?12:3,weight=')
     both('const dense=new Set(),steps=new Uint8Array(selected.length);','const dense=new Set(),crest73=new Set(),steps=new Uint8Array(selected.length);let crestCount73=0;')
-    both('steps[i/4]=fine?6:3;', '''const crest=fine&&ids.every((j,k)=>weight[j]>.999&&orbit.mask[j]>.54&&active.has(key(ids[(k+1)%4],j)))&&ids.some(j=>orbit.value[j]>2.05);
+    both('steps[i/4]=fine?6:3;', '''const crest=fine&&ids.every((j,k)=>weight[j]>.999&&active.has(key(ids[(k+1)%4],j)))&&
+   (ids.every(tipPoint)||(ids.every(j=>orbit.mask[j]>.54)&&ids.some(j=>orbit.value[j]>2.05)));
   steps[i/4]=crest?12:fine?6:3;
   if(crest){
    crestCount73++;
