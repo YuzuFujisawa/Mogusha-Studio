@@ -354,7 +354,7 @@ header button { flex-shrink:0; }
 #panel .row button,#panel .p4Bank button{transition:background-color .12s}
 @media(max-width:370px){#panel #lipPicks4 button{gap:3px}#panel .p4Bank button{padding-inline:3px;font-size:12px}#panel .row{gap:3px}#panel .row label{width:59px;flex-basis:59px;font-size:12px}#panel #mouthPicks{gap:3px}#panel #mouthPicks button{padding-inline:1px}}
 @media(max-height:700px) and (orientation:portrait){#panel .p4Bank{margin-block:3px}#panel .p4Bank button{min-height:37px}}
-</style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>P7.4-G</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
+</style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>P7.5-A</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
 <section id="panel"><nav id="tabs"><button>眼型</button><button>捏脸</button><button>嘴型</button><button>口腔</button></nav>
 <div id="eyeModes" role="group" aria-label="眼型、眼眶、眉窗和眼片" hidden><button>眼型</button><button>眼眶八点</button><button>眉窗</button><button id="paperTab"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>眼片</button></div><section id="paper" aria-label="平面眼片试戴" hidden>
  <input hidden id="paperFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -795,6 +795,38 @@ function bridge74(upper,span,raw,E){
  };
 }
 
+// Return from the lower aperture to the cheek in lid coordinates.
+// Fit one smooth track per edit. Point-to-segment distances are useful
+// for the small edge roll but can switch branches farther down the cheek.
+function infraorbital75(loop,x0,t0,c,s,span){
+ const E=form4Ease,n=96,step=span/n,line=new Float64Array(n+1);
+ const lower=loop.slice(80).concat([loop[0]]).map(([x,t])=>
+  [(x-x0)*c+(t-t0)*s,(t-t0)*c-(x-x0)*s]);
+ for(let i=0;i<=n;i++){
+  const x=i*step;
+  let w=0,h=0;
+  for(let j=0;j<lower.length-1;j++){
+   const [a,b]=lower[j],[u,v]=lower[j+1];
+   const d=(x-(a+u)*.5)/4.6;
+   const k=Math.abs(a-u)*Math.exp(-d*d);
+   w+=k;h+=k*(b+v)*.5;
+  }
+  line[i]=h/(w||1);
+ }
+ return (u,height,t,mode)=>{
+  if(u<=0||u>=span||height<=0||t>=95)return 0;
+  const f=u/step,i=Math.min(n-1,Math.floor(f));
+  const d=height-track73(line,i,f-i);
+  if(d<=-10||d>=29)return 0;
+  const gain=E(u/16)*E((span-u)/17)*E(height/10)*E((95-t)/11)*E((d+10)/9);
+  // A separate, shorter support region follows the lower rim on the inside.
+  if(mode)return .48*gain*E((16-d)/10);
+  // A shallow recess at the rim flows into a broad forward return.
+  // Both ends meet the original surface with zero slope and curvature.
+  return gain*(4.36*(1-E((d+13)/30))-.22)*E((29-d)/15);
+ };
+}
+
 function orbit71(loop,c,s){
  const [x0,t0]=loop[0],dx=loop[80][0]-x0,dt=loop[80][1]-t0;
  const span=dx*c+dt*s,E=form4Ease;
@@ -885,13 +917,17 @@ function orbit71(loop,c,s){
   return (1-mix)*fade*shelf*(1-.94*blend)*(1-.53*nearEnd*E((d-5)/9))+mix*end;
  }
  const bridge=bridge74(upper,span,raw,E);
+ const cheek=infraorbital75(loop,x0,t0,c,s,span);
  return function(x,t,y,mode=0){
   const u=(x-x0)*c+(t-t0)*s;
   if(u< -19||u>span+19||x<5||x>104||y> -25)return 0;
   const height=(t-t0)*c-(x-x0)*s;
   const guard=E((x-5)/15)*E((104-x)/18)*E((-y-25)/32);
-  if(mode)return raw(u,height,guard,E(t/10),mode);
-  return guard*bridge(u,height,raw(u,height,1,1,0));
+  const lower=cheek(u,height,t,mode);
+  if(mode)return Math.max(raw(u,height,guard,E(t/10),mode),guard*lower);
+  // Bring the crest closer to the opening without moving either corner.
+  const z=height-1.30*E((u-3)/14)*E((span-u-4)/15)*E(-height/8);
+  return guard*(bridge(u,z,raw(u,z,1,1,0))+lower);
  };
 }
 
@@ -932,17 +968,17 @@ function lowerReturn74(eye,level){
 function refineOrbit71(v,s){
  const eye=shape(s),section=orbit71(eye.pts,eye.c,eye.sn),mask=new Float32Array(nv),value=new Float32Array(nv);
  const lower=s.finish7?.[0]?lowerReturn74(eye,s.finish7[0]):null;
- const cheek=lower?new Uint8Array(nv):null;
- const upper=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
- const D=(x,t,y)=>upper(x,t,y)+(lower?lower(x,t,y):0);
+ const cheek=new Uint8Array(nv);
+ const orbit=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
+ const D=(x,t,y)=>orbit(x,t,y)+(lower?lower(x,t,y):0);
  for(let i=0;i<nv;i++){
   const a=3*i,x=Math.abs(v[a]),t=-v[a+2],y=v[a+1];
   if(y>=-30||x<5||x>104||t<=0||t>100)continue;
   const roll=lower?lower(x,t,y):0;
-  value[i]=upper(x,t,y)+roll;mask[i]=section(x,t,y,1);
-  // Refine the lower return without extending the support mask into the
-  // cheek. Keep the original three-step resolution away from the roll.
-  if(roll>.014)cheek[i]=1;
+  value[i]=orbit(x,t,y)+roll;mask[i]=section(x,t,y,1);
+  // The broad lower transition needs six steps even with the roll off.
+  // Do not extend the inner support just to increase tessellation.
+  if(roll>.014||(t>50&&Math.abs(value[i])>.04))cheek[i]=1;
  }
  return {mask,value,D,cheek};
 }
@@ -4594,7 +4630,7 @@ function fullFiles04(s,out,settings,report){let files={},txt=fflate.strToU8;let 
   files['hardware.json']=txt(J(out.ashe.hardware));
  }
  if(settings){
-  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P74G-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
+  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P75A-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
   info.push('台阶加宽与下巴补厚 '+(settings.chin?'开':'关')+' · 口腔背面补厚 '+(settings.insertBack?'开':'关')+' · 分区减面 '+(settings.reduce?'开':'关'));
  }
  for(let k of ['front','back','insert'])if(out[k]){let g=out[k];files[k+'.stl']=binary(g);info.push(k+'   '+g.f.length/3+' triangles')}
@@ -5514,7 +5550,7 @@ function showFit103(f){
 }
 
 function reportFor(status,result,error=''){
- return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P74G-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
+ return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P75A-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
 }
 function setupExports(out,s){
  meshOutput=out;modelState=s;exportsBox.replaceChildren();
@@ -6654,6 +6690,38 @@ function bridge74(upper,span,raw,E){
  };
 }
 
+// Return from the lower aperture to the cheek in lid coordinates.
+// Fit one smooth track per edit. Point-to-segment distances are useful
+// for the small edge roll but can switch branches farther down the cheek.
+function infraorbital75(loop,x0,t0,c,s,span){
+ const E=form4Ease,n=96,step=span/n,line=new Float64Array(n+1);
+ const lower=loop.slice(80).concat([loop[0]]).map(([x,t])=>
+  [(x-x0)*c+(t-t0)*s,(t-t0)*c-(x-x0)*s]);
+ for(let i=0;i<=n;i++){
+  const x=i*step;
+  let w=0,h=0;
+  for(let j=0;j<lower.length-1;j++){
+   const [a,b]=lower[j],[u,v]=lower[j+1];
+   const d=(x-(a+u)*.5)/4.6;
+   const k=Math.abs(a-u)*Math.exp(-d*d);
+   w+=k;h+=k*(b+v)*.5;
+  }
+  line[i]=h/(w||1);
+ }
+ return (u,height,t,mode)=>{
+  if(u<=0||u>=span||height<=0||t>=95)return 0;
+  const f=u/step,i=Math.min(n-1,Math.floor(f));
+  const d=height-track73(line,i,f-i);
+  if(d<=-10||d>=29)return 0;
+  const gain=E(u/16)*E((span-u)/17)*E(height/10)*E((95-t)/11)*E((d+10)/9);
+  // A separate, shorter support region follows the lower rim on the inside.
+  if(mode)return .48*gain*E((16-d)/10);
+  // A shallow recess at the rim flows into a broad forward return.
+  // Both ends meet the original surface with zero slope and curvature.
+  return gain*(4.36*(1-E((d+13)/30))-.22)*E((29-d)/15);
+ };
+}
+
 function orbit71(loop,c,s){
  const [x0,t0]=loop[0],dx=loop[80][0]-x0,dt=loop[80][1]-t0;
  const span=dx*c+dt*s,E=form4Ease;
@@ -6744,13 +6812,17 @@ function orbit71(loop,c,s){
   return (1-mix)*fade*shelf*(1-.94*blend)*(1-.53*nearEnd*E((d-5)/9))+mix*end;
  }
  const bridge=bridge74(upper,span,raw,E);
+ const cheek=infraorbital75(loop,x0,t0,c,s,span);
  return function(x,t,y,mode=0){
   const u=(x-x0)*c+(t-t0)*s;
   if(u< -19||u>span+19||x<5||x>104||y> -25)return 0;
   const height=(t-t0)*c-(x-x0)*s;
   const guard=E((x-5)/15)*E((104-x)/18)*E((-y-25)/32);
-  if(mode)return raw(u,height,guard,E(t/10),mode);
-  return guard*bridge(u,height,raw(u,height,1,1,0));
+  const lower=cheek(u,height,t,mode);
+  if(mode)return Math.max(raw(u,height,guard,E(t/10),mode),guard*lower);
+  // Bring the crest closer to the opening without moving either corner.
+  const z=height-1.30*E((u-3)/14)*E((span-u-4)/15)*E(-height/8);
+  return guard*(bridge(u,z,raw(u,z,1,1,0))+lower);
  };
 }
 
@@ -6791,17 +6863,17 @@ function lowerReturn74(eye,level){
 function refineOrbit71(v,s){
  const eye=shape(s),section=orbit71(eye.pts,eye.c,eye.sn),mask=new Float32Array(nv),value=new Float32Array(nv);
  const lower=s.finish7?.[0]?lowerReturn74(eye,s.finish7[0]):null;
- const cheek=lower?new Uint8Array(nv):null;
- const upper=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
- const D=(x,t,y)=>upper(x,t,y)+(lower?lower(x,t,y):0);
+ const cheek=new Uint8Array(nv);
+ const orbit=(x,t,y)=>section(x,t,y)*form4Ease(t/9)*form4Ease((100-t)/7);
+ const D=(x,t,y)=>orbit(x,t,y)+(lower?lower(x,t,y):0);
  for(let i=0;i<nv;i++){
   const a=3*i,x=Math.abs(v[a]),t=-v[a+2],y=v[a+1];
   if(y>=-30||x<5||x>104||t<=0||t>100)continue;
   const roll=lower?lower(x,t,y):0;
-  value[i]=upper(x,t,y)+roll;mask[i]=section(x,t,y,1);
-  // Refine the lower return without extending the support mask into the
-  // cheek. Keep the original three-step resolution away from the roll.
-  if(roll>.014)cheek[i]=1;
+  value[i]=orbit(x,t,y)+roll;mask[i]=section(x,t,y,1);
+  // The broad lower transition needs six steps even with the roll off.
+  // Do not extend the inner support just to increase tessellation.
+  if(roll>.014||(t>50&&Math.abs(value[i])>.04))cheek[i]=1;
  }
  return {mask,value,D,cheek};
 }
@@ -9312,7 +9384,7 @@ function buildAshe3018(K,state,progress,o,master){
  const a=out.ashe;
  if(a.sideWidth!==0||a.mounts.length!==2||a.holes.length!==8||a.slots.length!==3||a.portCenters.length!==58)
   throw Error('拆件接口不完整，已停止导出');
- a.rearW0={id:'Ashe-3018-W0-P74G-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
+ a.rearW0={id:'Ashe-3018-W0-P75A-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
  a.rearW0.frontTargetMm=3;
  a.rearW0.backTargetMm=a.fdm6?2:3;
  a.supportedSmile=!!supportLab;
