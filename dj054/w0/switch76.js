@@ -20,3 +20,10 @@ function switch76(next,reset=false){
 $('ref76').onclick=()=>switch76(1);
 $('old76').onclick=()=>switch76(0);
 $('restore76').onclick=()=>switch76(state.model76||0,true);
+
+$('guard76').onclick=()=>{
+ if(state.guard76)delete state.guard76;
+ else state.guard76=1;
+ fit=null;commit();
+ flash((state.guard76?'已保护扣座':'已恢复原联动')+' · 前后壳须成套导出');
+};

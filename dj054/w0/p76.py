@@ -6,29 +6,44 @@ def integrate(s,d):
     hook='function sculpt104(dest,s,mm=s.side104){'
     e(hook,(d/'shell76.js').read_text()+hook,2)
     op='widen104(dest,mm);form4Apply(dest,s);'
-    e(op,op+'seatLift76(dest);',2)
-    e('const target=deep111?8.24:4.26;', 'const target=4.26;',2)
-    e("mode:deep111?'reference':'shallow'", "mode:'clearance76',targetDepth:target,maxLiftX:4.15,frontAdvance:3.6",2)
-    e('Ashe-3018-W0-r1','Ashe-3018-W0-P76C',2)
-    e('W0-P7-AS1','W0-P76C-AS1')
-    e('3018-P7-AS1','3018-P76C-AS1',2)
-    e('P7.5-G','P7.6-C',3)
-    e('导出头壳<span>原宽','导出头壳<span>76C 同包配对')
-    e('艾希式 · 原宽深底','艾希式 · 76C 外移扣座')
-    e('艾希式原宽','艾希式 76C')
-    e('头壳原宽','76C 扣座局部外移，前后壳须同包配对')
+    e(op,op+'seatLift76(dest,s);',2)
+    e(''' for(let j=0;j<4;j++){
+  if(!s.face[j])continue;
+  const k=j*L,m=s.face[j]*.00001,data=faceKeys();
+  for(let i=0;i<dest.length;i++)dest[i]+=data[k+i]*m;
+ }''',' faceKeys76(dest,s);',2)
+    e('''  for(let j=0;j<4;j++)if(s.face[j]){
+   const k=j*L,m=s.face[j]*.00001,keys=faceKeys();
+   for(let i=0;i<ref.length;i++)ref[i]+=keys[k+i]*m;
+  }''','  faceKeys76(ref,s);',2)
+    e('if(loc[i]<dest.length)dest[loc[i]]+=offset[i]*k;', '''if(loc[i]<dest.length){
+   const w=s.guard76&&j===0?form4Ease((-base[loc[i]+1]-28)/34):1;
+   dest[loc[i]]+=offset[i]*k*w;
+  }''',2)
+    e('const target=deep111?8.24:4.26;', 'const target=s.guard76?3.16:4.26;',2)
+    e("mode:deep111?'reference':'shallow'", "mode:s.guard76?'guard76':'clearance76',targetDepth:target,maxLiftX:4.15,frontAdvance:3.6",2)
+    e('Ashe-3018-W0-r1','Ashe-3018-W0-P76D',2)
+    e('W0-P7-AS1','W0-P76D-AS1')
+    e('3018-P7-AS1','3018-P76D-AS1',2)
+    e('P7.5-G','P7.6-D',3)
+    e('导出头壳<span>原宽','导出头壳<span>76D 同包配对')
+    e('艾希式 · 原宽深底','艾希式 · 76D 外移扣座')
+    e('艾希式原宽','艾希式 76D')
+    e('头壳原宽','76D 扣座局部外移，前后壳须同包配对')
     e('已读取草稿，保留原宽','已读取草稿，使用新版扣座')
-    e('原宽 3018','76C 3018',2)
-    e('原宽艾希式','76C 艾希式')
-    e('Ashe-3018-W0-back-FDM2-preflight','Ashe-3018-W0-P76C-back-FDM2-preflight')
-    e('Ashe-3018-W0-preflight','Ashe-3018-W0-P76C-preflight')
-    hook='function seatLift76(v){'
+    e('原宽 3018','76D 3018',2)
+    e('原宽艾希式','76D 艾希式')
+    e('Ashe-3018-W0-back-FDM2-preflight','Ashe-3018-W0-P76D-back-FDM2-preflight')
+    e('Ashe-3018-W0-preflight','Ashe-3018-W0-P76D-preflight')
+    hook='function seatLift76(v,s){'
     e(hook,(d/'face76.js').read_text()+hook,2)
     op='dest.set(restShape75().subarray(0,dest.length));'
     e(op,op+'if(s.model76)face76(dest);',2)
     e('s.face=a.face.slice();','''s.face=a.face.slice();
  if(a.model76!==undefined&&![0,1].includes(a.model76))throw Error('无法识别的脸型版本');
- if(a.model76===1)s.model76=1;''',2)
+ if(a.model76===1)s.model76=1;
+ if(a.guard76!==undefined&&![0,1].includes(a.guard76))throw Error('无法识别的扣座保护参数');
+ if(a.guard76===1)s.guard76=1;''',2)
     e('function orbit71(loop,c,s){','function orbit71(loop,c,s,style=0){',2)
     for k in ['eye','eyelids']:
         args=f'orbit71({k}.pts,{k}.c,{k}.sn'
@@ -40,9 +55,9 @@ def integrate(s,d):
     e('insertBack92(bowl,rearSide,N)','insertBack92(bowl,rearSide,N,s.model76)',2)
     e('if(m.op)d=Math.min(d,Math.max(x-m.a-2,Math.abs(t-m.line(x))-m.h-2));',
       'if(m.op)d=Math.min(d,Math.max(x-m.a-2,Math.abs(t-m.line(x))-m.h-2,s.model76?(m.line(x)-m.h-t-1)*3:0));',2)
-    e('function geometryKey7(s){return [s.finish7','function geometryKey7(s){return [s.model76||0,s.finish7',2)
+    e('function geometryKey7(s){return [s.finish7','function geometryKey7(s){return [s.model76||0,s.guard76||0,s.finish7',2)
     for prefix in ['[s.index,s.styles[s.index],s.face,s.contour,s.nose4,s.finish7]', '[s.face,s.nose4,s.contour,s.index,s.styles[s.index],s.port,s.finish7,wearing,paper.line]']:
-        e(prefix,'[s.model76||0,'+prefix[1:])
+        e(prefix,'[s.model76||0,s.guard76||0,'+prefix[1:])
     e('const emptyPoints=',(d/'preset76.js').read_text()+'const emptyPoints=',2)
     e('let state=empty(),group=0,compare=', 'let state=reference76(),group=0,compare=')
     e('s=empty();if(group===0&&eyeMode===2)','s=state.model76?reference76():empty();if(group===0&&eyeMode===2)')
@@ -54,17 +69,24 @@ def integrate(s,d):
     e('dental?0:mouthDefault()[k]','dental?0:(state.model76?reference76().mouth:mouthDefault())[k]')
     e('function refresh(){sliderDirty6=false;',"""function refresh(){sliderDirty6=false;
  $('faces76').hidden=group!==2&&(group!==0||eyeMode!==0);
+ $('guard76').hidden=group!==2;
+ $('guard76').setAttribute('aria-pressed',String(!!state.guard76));
+ $('guard76').textContent=state.guard76?'扣座保护·开':'扣座保护·关';
  $('ref76').setAttribute('aria-pressed',String(!!state.model76));
  $('old76').setAttribute('aria-pressed',String(!state.model76));""")
     e("presets.forEach((r,i)=>{let b=", (d/'switch76.js').read_text()+"presets.forEach((r,i)=>{let b=")
     e('<div id="eyeModes"', '''<div id="faces76" role="group" aria-label="切换整脸">
  <button id="ref76">参考脸</button><button id="old76">原版脸</button>
+ <button id="guard76" hidden title="脸宽和太阳穴渐变到固定扣座，切换后前后壳需成套导出">扣座保护</button>
  <button id="restore76">还原整脸</button>
 </div>
 <div id="eyeModes"''')
     e('</style><body><main>', '''#faces76:not([hidden]){display:flex;gap:4px;margin:0 0 7px;align-items:center}
 #faces76 button{flex:1;min-height:38px;border:1px solid #415565;border-radius:10px;font-size:13px;white-space:nowrap;background:#1c2b38;color:#deecee}
 #faces76 button[aria-pressed=true]{border-color:#8cdecc;background:#234941;color:#b8ffef;font-weight:700}
+#faces76 #guard76{flex:none;padding-inline:5px;font-size:12px}
+#faces76 #guard76[hidden]{display:none}
+#faces76 button{padding-inline:3px}
 #faces76 #restore76{flex:none;border-color:transparent;background:none;color:#afc6d6}
 </style><body><main>''')
     e('const m={a,h,cy,bend,r,depth,clear:', 'const m={model76:s.model76,a,h,cy,bend,r,depth,clear:',2)

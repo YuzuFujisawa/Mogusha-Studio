@@ -8,6 +8,6 @@ function eye76(i){
  return {p,v:eyeSet76[i].slice()};
 }
 function reference76(){
- return {...empty(),model76:1,index:5,styles:eyeSet76.map((_,i)=>eye76(i)),
+ return {...empty(),model76:1,guard76:1,index:5,styles:eyeSet76.map((_,i)=>eye76(i)),
          port:[65,31.4,25.76,2.85,22],mouth:[51,100,68,100,86,14,30],oral:3};
 }

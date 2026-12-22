@@ -42,6 +42,55 @@ assert.equal(editor.current().index,2);
 assert.deepEqual(model.clean(editor.saved()),editor.current());
 buttons.restore76.onclick();
 assert.deepEqual(editor.current(),start);
+// A numbered reference draft from 76C must retain the old surface until
+// the user explicitly enables the guard. Both toggles are undoable.
+assert.equal(start.guard76,1);
+assert.throws(()=>model.clean({...start,guard76:2}));
+const previous=structuredClone(start);
+delete previous.guard76;
+assert.deepEqual(model.clean(previous),previous);
+buttons.guard76.onclick();
+assert.deepEqual(editor.current(),previous);
+assert.deepEqual(editor.saved(),previous);
+buttons.undo.onclick();
+assert.deepEqual(editor.current(),start);
+buttons.redo.onclick();
+assert.deepEqual(editor.current(),previous);
+buttons.guard76.onclick();
+assert.deepEqual(editor.current(),start);
+const sculpt=s=>{
+ const a=model.base.slice(),b=a.slice();
+ editor.sculpt104(a,s,0);
+ model.sculpt104(b,model.clean(s),0);
+ assert.deepEqual(a,b);
+ return a;
+};
+const home=sculpt(start), legacy=sculpt(previous);
+const seat=[],profile=[];
+for(let i=0;i<3*model.nv;i+=3){
+ const x=Math.abs(home[i]),y=home[i+1],z=home[i+2];
+ const d=.735033445*y+.678030851*z-18.697668,u=.735033445*z-.678030851*y;
+ if(x>100&&d>=-34.16&&d<=23.07&&Math.abs(u)<=20.87)seat.push(i);
+ if(x>50&&y< -65&&z< -25&&z> -80)profile.push(i);
+}
+assert(seat.length>800&&profile.length>50);
+function motion(a,b,region){
+ let r=0;
+ for(const i of region)r=Math.max(r,Math.hypot(...[0,1,2].map(k=>a[i+k]-b[i+k])));
+ return r;
+}
+for(const sign of [-1,1]){
+ const s=structuredClone(start);
+ s.face[0]=sign*100;
+ const edited=sculpt(s);
+ assert.equal(motion(home,edited,seat),0);
+ assert(motion(home,edited,profile)>1);
+ s.face[1]=sign*100;s.contour[0]=sign*100;
+ assert.equal(motion(home,sculpt(s),seat),0);
+ delete s.guard76;
+ assert(motion(legacy,sculpt(s),seat)>4);
+}
+console.log('Seat guard, saved drafts and profile response passed.',seat.length);
 for(let i=0;i<6;i++){
  const s={...editor.reference76(),index:i};
  assert(editor.valid(s)&&editor.portGap(s).mm>=3);
@@ -102,6 +151,10 @@ async function inspect(s,fdm){
   assert(!r.blocked&&r.assembly.pairs.length===3&&r.assembly.pairs.every(p=>p.ok&&p.empty&&p.volume===0));
   assert(meta.holes.length===8&&meta.slots.length===3&&meta.portCenters.length===58);
   assert(r.audit4.minWall>=3&&r.hardwareFit.minimum>=20&&r.fit.below20===0&&r.fit.crossings===0);
+  if(s.guard76)for(const seat of meta.mounts){
+   assert.equal(seat.mode,'guard76');
+   assert(seat.centerDepth>=3.16-1e-6&&seat.centerDepth<3.35);
+  }
   const walls={};
   for(const key of ['front','back','insert']){
    const p=r.parts[key].result;
