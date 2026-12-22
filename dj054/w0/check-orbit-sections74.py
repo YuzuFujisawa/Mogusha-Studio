@@ -41,6 +41,36 @@ def surface(tri, x_values, t_values):
     return out
 
 
+def lid_profiles(folder, eye, finish):
+    """Median forward rise from 2 mm at five columns on both apertures.
+
+    Match the front projection's 0.2 mm sample grid. Use the unrolled
+    160-point opening to locate the first clear pixel inside each lid.
+    The two arcs are monotone in X for these six fixed test cases.
+    """
+    path = folder / f"eye{eye}-{'finish' if finish else 'zero'}"
+    loop = np.array(json.loads(path.with_suffix('.json').read_text())['loops']['eye'])
+    tri = np.fromfile(path.with_suffix('.stl'), offset=84, dtype='3f4,(3,3)f4,u2')['f1'].astype(float)
+    tri = tri[tri[:, :, 1].min(1) < -45]
+    upper = loop[:81]
+    lower = np.vstack([loop[80:], loop[:1]])[::-1]
+    if any(np.any(np.diff(lid[:, 0]) < 0) for lid in (upper, lower)):
+        raise ValueError('Profile fixture requires monotone lids')
+    left, right = np.ceil(5*loop[:, 0].min()), np.floor(5*loop[:, 0].max())
+    x = np.rint(left+(right-left)*np.array([.3, .4, .5, .6, .7]))/5
+    x = np.r_[x, -x]
+    distance = np.arange(10, 61)/5
+    profiles = []
+    for arc, sign in ((upper, -1), (lower, 1)):
+        edge = np.interp(abs(x), *arc.T)
+        edge = sign*np.floor(sign*edge*5)/5
+        values = surface(tri, x, edge[:, None]+sign*distance)
+        if np.any(values >= -45):
+            raise ValueError('Profile missed the front surface')
+        profiles.append(np.median(values[:, :1]-values, axis=0))
+    return np.array(profiles)
+
+
 def sample(folder, eye, finish):
     tri, loop = load(folder, eye, finish)
     rows = {}
@@ -159,7 +189,14 @@ if __name__ == '__main__':
     parser.add_argument('--finish', action='store_true', help='Measure the lower return on recommended finish')
     parser.add_argument('--warnings', action='store_true',
                         help='Measure current eye warnings for all six --print --all exports')
+    parser.add_argument('--profiles', action='store_true', help='Report upper/lower rise for the six export fixtures')
     args = parser.parse_args()
+    if args.profiles:
+        for folder in filter(None, (args.folder, args.baseline)):
+            for eye in range(1, 7):
+                upper, lower = lid_profiles(folder, eye, args.finish)
+                print(folder, eye, 'rise (mm) at 2, 4, 6, 8, 10, 12 mm',
+                      'upper', upper[::10].round(3), 'lower', lower[::10].round(3))
     if args.warnings:
         warning_patches(args.folder, args.finish)
     for eye in (5, 6):

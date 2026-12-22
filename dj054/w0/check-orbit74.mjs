@@ -15,7 +15,7 @@ const editor=new Function([get('studio-model-data'),span(app,'const clamp=','// 
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
  'return {empty,clean,shape,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,eyeProfile7,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -48,6 +48,14 @@ for(const central of [0,.25,.5,.75,1]){
  assert(v[11]<initial[11]);
  assert.deepEqual(loop,before);
  assert.equal(model.separateBore74(v,f,3,loop),0);
+}
+// A failed triangle away from the rim must veto the extra cut.
+{
+ const loop=[[30,57]],f=[0,1,2],v=[30,-94,-57,30.00001,-94,-57,30,-94,-57.00001];
+ assert(model.rimSliver75({v,f},loop));
+ assert(!model.rimSliver75({v:v.map((a,i)=>i%3===1?0:a),f},loop));
+ assert(!model.rimSliver75({v:[...v,0,-80,-90,0,-80,-90.00001,.00001,-80,-90],f:[...f,3,4,5]},loop));
+ assert(!model.rimSliver75({v:[30,-94,-57,31,-94,-57,30,-94,-58],f},loop));
 }
 // Peak change of slope in the orbit displacement (degrees per 0.5 mm
 // sample), independent of lighting and the topology of the cut mesh.
@@ -131,7 +139,7 @@ for(let i=1;i<=6;i++){
   assert.deepEqual(other.rim,first.rim);
   for(const f of [0,.5,1])assert.deepEqual(other.rows[n*f],first.rows[6*f]);
  }
- let lowerRest;
+ let lowerRest,cheekRest;
  let rest;
  for(let j=-1;j<8;j++){
   const copy=structuredClone(s);
@@ -155,6 +163,20 @@ for(let i=1;i<=6;i++){
    assert.equal(d,live(x,t+h,-90));
    lowerSamples.push(d);
   }
+  // The fixed lower surface also follows edits when the optional roll is zero.
+  const cheek=[];
+  for(const [x,t] of initial.slice(80))for(let h=0;h<=30;h+=2){
+   const d=field(x,t+h,-90),support=field(x,t+h,-90,1);
+   assert(Number.isFinite(d)&&Number.isFinite(support)&&support>=0&&support<=1);
+   assert.equal(d,screen(x,t+h,-90));
+   assert.equal(support,screen(x,t+h,-90,1));
+   cheek.push(d);
+  }
+  if(j===-1){
+   cheekRest=cheek;
+   const [x,t]=initial[120];
+   assert(field(x,t+2,-90)-field(x,t+12,-90)>1.5,'lower transition too flat '+i);
+  }else if(j>=5)assert.notDeepEqual(cheek,cheekRest,'fixed lower surface ignored control '+j);
   if(j===-1)lowerRest=lowerSamples;
   else if(j>=5)assert.notDeepEqual(lowerSamples,lowerRest,'lower return ignored control '+j);
   if(j===-1&&i>=5)checkOrbit(field,screen,i);
@@ -173,7 +195,7 @@ for(let i=1;i<=6;i++){
  assert(r.target===3&&r.eye.accepted>0);
  if(!s.finish7[0])assert.equal(r.roll,0);
  if(r.sampling.eyeSteps===10){
-  assert(r.sampling.firstContacts>0&&r.sampling.retry>=2);
+  assert((r.sampling.firstContacts>0||r.sampling.rimSliver75===true)&&r.sampling.retry>=2);
   assert(r.roll>0);
  }
  if(dir){

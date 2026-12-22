@@ -55,3 +55,21 @@ function eyeTool7(profile,side,outer,inner){
  if(side<0)f.reverse();
  const g={v:Float32Array.from(v),f:Uint32Array.from(f)};audit(g);return g;
 }
+
+// Only consider another sample count when every failed triangle in the
+// front mesh lies at the rolled eye cut. Never edit or accept that mesh.
+function rimSliver75({v,f},loop){
+ let found=false;
+ for(let i=0;i<f.length;i+=3){
+  const a=3*f[i],b=3*f[i+1],c=3*f[i+2];
+  const u=v[b]-v[a],d=v[b+1]-v[a+1],w=v[b+2]-v[a+2];
+  const r=v[c]-v[a],s=v[c+1]-v[a+1],t=v[c+2]-v[a+2];
+  const x=d*t-w*s,y=w*r-u*t,z=u*s-d*r;
+  if(x*x+y*y+z*z>1e-16)continue;
+  for(const k of [a,b,c]){
+   if(v[k+1]>=-40||!loop.some(([p,h])=>Math.hypot(Math.abs(v[k])-p,v[k+2]+h)<1.7))return false;
+  }
+  found=true;
+ }
+ return found;
+}

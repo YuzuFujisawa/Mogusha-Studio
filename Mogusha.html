@@ -3091,6 +3091,24 @@ function eyeTool7(profile,side,outer,inner){
  const g={v:Float32Array.from(v),f:Uint32Array.from(f)};audit(g);return g;
 }
 
+// Only consider another sample count when every failed triangle in the
+// front mesh lies at the rolled eye cut. Never edit or accept that mesh.
+function rimSliver75({v,f},loop){
+ let found=false;
+ for(let i=0;i<f.length;i+=3){
+  const a=3*f[i],b=3*f[i+1],c=3*f[i+2];
+  const u=v[b]-v[a],d=v[b+1]-v[a+1],w=v[b+2]-v[a+2];
+  const r=v[c]-v[a],s=v[c+1]-v[a+1],t=v[c+2]-v[a+2];
+  const x=d*t-w*s,y=w*r-u*t,z=u*s-d*r;
+  if(x*x+y*y+z*z>1e-16)continue;
+  for(const k of [a,b,c]){
+   if(v[k+1]>=-40||!loop.some(([p,h])=>Math.hypot(Math.abs(v[k])-p,v[k+2]+h)<1.7))return false;
+  }
+  found=true;
+ }
+ return found;
+}
+
 // Query the negative-Y surface at every contour vertex, using the same
 // deformed mesh as the solid. No assumed planar brow or nominal inner depth.
 function portSurface(v,f,loop){
@@ -4138,7 +4156,10 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
    if(name!=='前脸'||!error.message.includes('退化面'))throw error;
    const mouth=spec(s);
    const repaired=weldCut91(g,shape(s).pts,lower&&mouth.op?lipRing(mouth,1.55):null)||(bevel&&neckWeld101(g))||(lower&&mouth.op&&throat4(g,mouth));
-   if(!repaired)throw error;
+   if(!repaired){
+    if(eyeLoop&&s.retryRim7===true&&eyeProfile7(s,eyeLoop)&&rimSliver75(g,eyeLoop))error.rimSliver75=true;
+    throw error;
+   }
    g=repaired.mesh;audit(g);
    if(repaired.region==='neck')neckWeld={shift:repaired.shift};else if(repaired.region==='socket')socketWeld={shift:repaired.shift,steps:repaired.steps||1};
    else eyeWeld={shift:repaired.shift};
@@ -7633,6 +7654,24 @@ function eyeTool7(profile,side,outer,inner){
  const g={v:Float32Array.from(v),f:Uint32Array.from(f)};audit(g);return g;
 }
 
+// Only consider another sample count when every failed triangle in the
+// front mesh lies at the rolled eye cut. Never edit or accept that mesh.
+function rimSliver75({v,f},loop){
+ let found=false;
+ for(let i=0;i<f.length;i+=3){
+  const a=3*f[i],b=3*f[i+1],c=3*f[i+2];
+  const u=v[b]-v[a],d=v[b+1]-v[a+1],w=v[b+2]-v[a+2];
+  const r=v[c]-v[a],s=v[c+1]-v[a+1],t=v[c+2]-v[a+2];
+  const x=d*t-w*s,y=w*r-u*t,z=u*s-d*r;
+  if(x*x+y*y+z*z>1e-16)continue;
+  for(const k of [a,b,c]){
+   if(v[k+1]>=-40||!loop.some(([p,h])=>Math.hypot(Math.abs(v[k])-p,v[k+2]+h)<1.7))return false;
+  }
+  found=true;
+ }
+ return found;
+}
+
 // Query the negative-Y surface at every contour vertex, using the same
 // deformed mesh as the solid. No assumed planar brow or nominal inner depth.
 function portSurface(v,f,loop){
@@ -8692,7 +8731,10 @@ function headBuild(K,s,stage=()=>{},smooth=true,reinforce=true,lower=reinforce,i
    if(name!=='前脸'||!error.message.includes('退化面'))throw error;
    const mouth=spec(s);
    const repaired=weldCut91(g,shape(s).pts,lower&&mouth.op?lipRing(mouth,1.55):null)||(bevel&&neckWeld101(g))||(lower&&mouth.op&&throat4(g,mouth));
-   if(!repaired)throw error;
+   if(!repaired){
+    if(eyeLoop&&s.retryRim7===true&&eyeProfile7(s,eyeLoop)&&rimSliver75(g,eyeLoop))error.rimSliver75=true;
+    throw error;
+   }
    g=repaired.mesh;audit(g);
    if(repaired.region==='neck')neckWeld={shift:repaired.shift};else if(repaired.region==='socket')socketWeld={shift:repaired.shift,steps:repaired.steps||1};
    else eyeWeld={shift:repaired.shift};
@@ -9374,8 +9416,16 @@ function buildAshe3018(K,state,progress,o,master){
   if(i)progress('重采样开口曲面 · '+i);
   try{
    out=headBuild(K,{...s,retryLip7,retryRim7},progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true,o.rearFdm===true);
-   out.viewport.sampling7={retry:i,eyeSteps:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
-  }catch(e){if(i+1===retry7.length||!String(e.message).includes('网格体积或退化面异常'))throw e}
+   out.viewport.sampling7={retry:i,rimSliver75:retryRim7===10&&i>0,eyeSteps:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
+  }catch(e){
+   if(!String(e.message).includes('网格体积或退化面异常'))throw e;
+   if(i+1===retry7.length){
+    // Last eight-step cut failed only at the rolled rim. Preserve the
+    // lip sampling and run one final ten-step cut before full inspection.
+    if(!e.rimSliver75||retryRim7!==true||o.recrop71)throw e;
+    retry7.push([retryLip7,10]);
+   }
+  }
  }
  if(o.rimLab){progress('修整后颈内缘');try{out.back=bevelRear111(K,out.back,out.ashe)}catch(e){
    if(!String(e.message).includes('网格体积或退化面异常'))throw e;

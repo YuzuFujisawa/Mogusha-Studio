@@ -59,6 +59,10 @@ def integrate(s,w):
     both('last=roll[0][0],N=224,V=[],I=[];', 'last=roll[0][0],N=recut7?240:224,V=[],I=[];')
     both('V.push(x,F(x,t)+z,-t);','V.push(x,F(x,t)+z-(recut7&&k===1?.044:0),-t);')
     both('const bore=lipTool(m,F);audit(bore);','const bore=lipTool(m,F,false,s.retryLip7);audit(bore);')
+    both('   if(!repaired)throw error;', '''   if(!repaired){
+    if(eyeLoop&&s.retryRim7===true&&eyeProfile7(s,eyeLoop)&&rimSliver75(g,eyeLoop))error.rimSliver75=true;
+    throw error;
+   }''')
     e(' const out=headBuild(K,s,progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true,o.rearFdm===true);', ''' let out;
  const retry7=[[false,false]];
  if(s.finish7.some(Boolean)){
@@ -70,8 +74,16 @@ def integrate(s,w):
   if(i)progress('重采样开口曲面 · '+i);
   try{
    out=headBuild(K,{...s,retryLip7,retryRim7},progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true,o.rearFdm===true);
-   out.viewport.sampling7={retry:i,eyeSteps:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
-  }catch(e){if(i+1===retry7.length||!String(e.message).includes('网格体积或退化面异常'))throw e}
+   out.viewport.sampling7={retry:i,rimSliver75:retryRim7===10&&i>0,eyeSteps:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
+  }catch(e){
+   if(!String(e.message).includes('网格体积或退化面异常'))throw e;
+   if(i+1===retry7.length){
+    // Last eight-step cut failed only at the rolled rim. Preserve the
+    // lip sampling and run one final ten-step cut before full inspection.
+    if(!e.rimSliver75||retryRim7!==true||o.recrop71)throw e;
+    retry7.push([retryLip7,10]);
+   }
+  }
  }''')
     e("if(result.viewport){const v=result.viewport;row('眉部视窗',", """if(result.viewport){const v=result.viewport;
    const r=v.sampling7;
