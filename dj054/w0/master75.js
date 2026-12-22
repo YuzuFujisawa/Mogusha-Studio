@@ -55,7 +55,9 @@ function restShape75(){
   if(y>=-25||t<=-89||t>155)continue;
   const forward=-y-9,r=Math.hypot(u,forward),a=Math.atan2(u,forward)*180/Math.PI;
   if(a>=75||r<25)continue;
-  const blend=E((t+89)/40)*E((75-a)/22)*E((forward-16)/27);
+  // Carry the dome transition across the full forehead to avoid a band
+  // of rapid normal change between the upper ribs.
+  const blend=E((t+89)/94)*E((75-a)/22)*E((forward-16)/27);
   // At the underside of the chin, continue along the original material
   // coordinates instead of collapsing multiple rows onto one polar ray.
   const cap=E((t-107)/35),ridge=Math.exp(-((u/24)**2));
