@@ -13,9 +13,9 @@ const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
 const editor=new Function([get('studio-model-data'),'const nv=D.nv',span(app,'const clamp=','// Coordinates: x right'),
  span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
- 'return {empty,clean,shape,shape7,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
+ 'return {empty,clean,shape,shape7,medialFill75,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,shape7,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,shape7,medialFill75,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -36,6 +36,22 @@ for(const central of [0,.25,.5,.75,1]){
   previous=v;
  }
 }
+// The new field can only fill outwards. Check the entire fade in the
+// preview and worker, and guard against a second peak below the nose.
+for(let x=0;x<=50;x+=.5){
+ let previous=0;
+ for(let t=47;t<=117;t+=.5){
+  const d=model.medialFill75(x,t,-95);
+  assert.equal(d,editor.medialFill75(x,t,-95));
+  assert(d>=0&&d<=3.10);
+  if(!x||x>=48||t<=49||t>=112)assert.equal(d,0);
+  if(t>=81)assert(d<=previous,'secondary nasal ridge');
+  if(x>=32&&t>=102)assert(d<.17,'outer cheek affected');
+  previous=d;
+ }
+}
+assert(model.medialFill75(18.5,85,-95)>2.45);
+assert(model.medialFill75(31,85,-95)>1.65);
 // A new point next to a straight segment may slide along its mesh edge,
 // never an original vertex, the cutter, a distant sample or a point without a transverse edge.
 {
@@ -136,7 +152,12 @@ for(let i=1;i<=6;i++){
  for(const api of [editor,model]){
   const points=cheeks.slice();
   api.shape7(points,neutral);
-  assert.deepEqual(points,cheeks,'fixed cheek displacement '+i);
+  for(let j=0;j<points.length;j+=3){
+   const x=Math.abs(cheeks[j]),t=-cheeks[j+2];
+   assert.equal(points[j],cheeks[j]);
+   assert.equal(points[j+2],cheeks[j+2]);
+   assert.equal(points[j+1],cheeks[j+1]-model.medialFill75(x,t,-90),'cheek displacement '+i);
+  }
  }
  const initial=editor.shape(s).pts;
  // Each permitted recut samples the same endpoints and middle of the

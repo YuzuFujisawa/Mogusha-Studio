@@ -354,7 +354,7 @@ header button { flex-shrink:0; }
 #panel .row button,#panel .p4Bank button{transition:background-color .12s}
 @media(max-width:370px){#panel #lipPicks4 button{gap:3px}#panel .p4Bank button{padding-inline:3px;font-size:12px}#panel .row{gap:3px}#panel .row label{width:59px;flex-basis:59px;font-size:12px}#panel #mouthPicks{gap:3px}#panel #mouthPicks button{padding-inline:1px}}
 @media(max-height:700px) and (orientation:portrait){#panel .p4Bank{margin-block:3px}#panel .p4Bank button{min-height:37px}}
-</style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>P7.5-B3</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
+</style><body><main><header><svg viewBox="0 0 32 30" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16Q15 0 30 15Q17 29 2 16Z"/><circle cx="16" cy="15" r="5.8"/><path d="M23 2v7m-3.5-3.5h7"/></svg><strong>蘑菇莎捏脸屋</strong><small>P7.5-B4</small><div class="push"></div><button class="history" id="undo" aria-label="撤销" title="撤销"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6 M4 11h10q7 0 7 8"/></svg><span>撤销</span></button><button class="history" id="redo" aria-label="重做" title="重做"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l6 6-6 6 M20 11H10q-7 0-7 8"/></svg><span>重做</span></button><button id="save">存档</button><button class="primary" id="fullBuild" aria-label="导出艾希式 STL">导出</button></header><div class="layout"><section id="viewport"><canvas id="cv"></canvas><canvas hidden id="section51"></canvas><div class="float mode" id="faceMode"><button id="mark">实色</button><button id="show">隐藏眼型与视窗</button></div><div class="float comp"><button id="compare">按住对比</button></div><div id="mountHint" hidden></div><div id="note" hidden></div><div id="studioBoot" role="status" aria-live="polite"><p id="studioBootMessage">正在准备母模…</p><p id="studioBootHelp">如一直没有 3D 画面，请使用 Safari 或 Chrome 完整打开网页。</p><button type="button" id="studioBootRetry" hidden>重新载入</button></div><div class="float views" id="views"><button>正面</button><button>斜侧</button><button>侧面</button><button>近看</button><button id="asheStart" type="button">看拆件</button></div></section>
 <section id="panel"><nav id="tabs"><button>眼型</button><button>捏脸</button><button>嘴型</button><button>口腔</button></nav>
 <div id="eyeModes" role="group" aria-label="眼型、眼眶、眉窗和眼片" hidden><button>眼型</button><button>眼眶八点</button><button>眉窗</button><button id="paperTab"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="4"/></svg>眼片</button></div><section id="paper" aria-label="平面眼片试戴" hidden>
  <input hidden id="paperFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -987,6 +987,18 @@ function orbitSupport71(w,v,s,nrm){
 
 const p7Neutral=()=>[0,0,0,0],p7Default=()=>[80,68,72,74];
 function geometryKey7(s){return [s.finish7,s.index,s.styles[s.index].v,...s.styles[s.index].p].join(':')}
+// Fill the hollow between the nose and the medial cheek. Keep the
+// centreline fixed and use a long return below the nose to avoid a ridge.
+function medialFill75(x,t,y){
+ if(x>=48||t<=49||t>=112||y>=-56)return 0;
+ const E=form4Ease,bell=u=>Math.exp(-u*u),r=(x/18.5)**2;
+ // Keep one broad crest. Ease its inner shoulder, then fill the small
+ // secondary dip at the outer end of the transverse section.
+ const gain=1-.063*bell((x-20.5)/5.2)-.062*bell((x-9)/3.45);
+ const medial=3.10*r*Math.exp(1-r)*gain*E((48-x)/14)*E((112-t)/38);
+ const outer=.65*bell((x-31)/6.8)*E((47-x)/9)*E(x/14)*E((105-t)/29);
+ return (medial+outer)*E((-y-56)/28)*E((t-49)/32);
+}
 function shape7(v,s){
  const [eye,curve,nose]=s.finish7||p7Neutral();
  const B=x=>Math.exp(-x*x),F=form4Gate,E=form4Ease;
@@ -1005,6 +1017,7 @@ function shape7(v,s){
  for(let i=0;i<Math.min(nv*3,v.length);i+=3){
   const x=v[i],a=Math.abs(x),y=v[i+1],t=-v[i+2];
   if(t<0||t>172||y>=-8)continue;
+  v[i+1]-=medialFill75(a,t,y);
   if(curve){
    const gain=curve*.01,cheek=F(t,56,84,96,126)*F(a,23,45,63,92)*E((-y-42)/37);
    // Pull out the lower cheeks, not the chin point. Avoid the neck cut and
@@ -3577,7 +3590,9 @@ function refineFace04(v,s,detail=true,closed=null,smooth=true){
  for(let i=0;i<nv;i++){
   const x=Math.abs(v[3*i]),t=-v[3*i+2],y=v[3*i+1];
   const orbit7=x>9&&x<95&&t>8&&t<103&&y< -50;
-  let d=orbit7?Math.min(95-x,x-9,t-8,115-t,-50-y):Math.min(80-x,t-47,129-t,-58-y);
+  // Preserve nasal smoothing across the inner edge of the orbital zone.
+  const nasal=Math.min(26-x,t-54,106-t,-58-y);
+  let d=orbit7?Math.max(nasal,Math.min(95-x,x-9,t-8,115-t,-50-y)):Math.min(80-x,t-47,129-t,-58-y);
   if(!smooth||closed?.mask[i]||d<=0||valence[i]!==4)continue;
   for(const [l,r,u,b] of (orbit7?boxes.slice(1):boxes))d=Math.min(d,Math.max(l-x,x-r,u-t,t-b)-5);
   // Keep the orbital surface continuous up to and across the brow
@@ -3648,7 +3663,7 @@ function refineFace04(v,s,detail=true,closed=null,smooth=true){
  let fineQuads=0;
  for(let i=0;i<q.length;i+=4)if(selected[i/4]){
   const ids=q.subarray(i,i+4);
-  const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
+  const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<22&&v[3*id+2]<-61&&v[3*id+2]>-101)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
    // Subdivide the fading nasal and temple returns without thickening
    // the support mask or increasing the 12x12 crest footprint.
    (orbit.mask[i]>.10&&v[3*i+2]>-50&&(Math.abs(v[3*i])<34||Math.abs(v[3*i])>76))));
@@ -4646,7 +4661,7 @@ function fullFiles04(s,out,settings,report){let files={},txt=fflate.strToU8;let 
   files['hardware.json']=txt(J(out.ashe.hardware));
  }
  if(settings){
-  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P75B3-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
+  files['print-settings.json']=txt(J({build:settings.a2?'W0-Studio-3018-P75B4-AS1':out.ashe?'11.1-Ashe-A1':'11.1-classic',...settings}));
   info.push('台阶加宽与下巴补厚 '+(settings.chin?'开':'关')+' · 口腔背面补厚 '+(settings.insertBack?'开':'关')+' · 分区减面 '+(settings.reduce?'开':'关'));
  }
  for(let k of ['front','back','insert'])if(out[k]){let g=out[k];files[k+'.stl']=binary(g);info.push(k+'   '+g.f.length/3+' triangles')}
@@ -5566,7 +5581,7 @@ function showFit103(f){
 }
 
 function reportFor(status,result,error=''){
- return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P75B3-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
+ return {format:'Mogusha STL Print Preflight',version:10,build:options.a2?'W0-Studio-3018-P75B4-AS1':options.ashe?'11.1-Ashe-A1':'11.1-classic',createdAt:new Date().toISOString(),units:'mm',status,notice:'Geometry checks only; wall sampling is not a global minimum; no physical print or fit certification.',error:error||null,settings:{...options,shellTarget:options.rearFdm?null:3,shellTargets:{front:3,back:options.rearFdm?2:3},samplesPerPart:8000},results:result||null};
 }
 function setupExports(out,s){
  meshOutput=out;modelState=s;exportsBox.replaceChildren();
@@ -6898,6 +6913,18 @@ function orbitSupport71(w,v,s,nrm){
 
 const p7Neutral=()=>[0,0,0,0],p7Default=()=>[80,68,72,74];
 function geometryKey7(s){return [s.finish7,s.index,s.styles[s.index].v,...s.styles[s.index].p].join(':')}
+// Fill the hollow between the nose and the medial cheek. Keep the
+// centreline fixed and use a long return below the nose to avoid a ridge.
+function medialFill75(x,t,y){
+ if(x>=48||t<=49||t>=112||y>=-56)return 0;
+ const E=form4Ease,bell=u=>Math.exp(-u*u),r=(x/18.5)**2;
+ // Keep one broad crest. Ease its inner shoulder, then fill the small
+ // secondary dip at the outer end of the transverse section.
+ const gain=1-.063*bell((x-20.5)/5.2)-.062*bell((x-9)/3.45);
+ const medial=3.10*r*Math.exp(1-r)*gain*E((48-x)/14)*E((112-t)/38);
+ const outer=.65*bell((x-31)/6.8)*E((47-x)/9)*E(x/14)*E((105-t)/29);
+ return (medial+outer)*E((-y-56)/28)*E((t-49)/32);
+}
 function shape7(v,s){
  const [eye,curve,nose]=s.finish7||p7Neutral();
  const B=x=>Math.exp(-x*x),F=form4Gate,E=form4Ease;
@@ -6916,6 +6943,7 @@ function shape7(v,s){
  for(let i=0;i<Math.min(nv*3,v.length);i+=3){
   const x=v[i],a=Math.abs(x),y=v[i+1],t=-v[i+2];
   if(t<0||t>172||y>=-8)continue;
+  v[i+1]-=medialFill75(a,t,y);
   if(curve){
    const gain=curve*.01,cheek=F(t,56,84,96,126)*F(a,23,45,63,92)*E((-y-42)/37);
    // Pull out the lower cheeks, not the chin point. Avoid the neck cut and
@@ -8135,7 +8163,9 @@ function refineFace04(v,s,detail=true,closed=null,smooth=true){
  for(let i=0;i<nv;i++){
   const x=Math.abs(v[3*i]),t=-v[3*i+2],y=v[3*i+1];
   const orbit7=x>9&&x<95&&t>8&&t<103&&y< -50;
-  let d=orbit7?Math.min(95-x,x-9,t-8,115-t,-50-y):Math.min(80-x,t-47,129-t,-58-y);
+  // Preserve nasal smoothing across the inner edge of the orbital zone.
+  const nasal=Math.min(26-x,t-54,106-t,-58-y);
+  let d=orbit7?Math.max(nasal,Math.min(95-x,x-9,t-8,115-t,-50-y)):Math.min(80-x,t-47,129-t,-58-y);
   if(!smooth||closed?.mask[i]||d<=0||valence[i]!==4)continue;
   for(const [l,r,u,b] of (orbit7?boxes.slice(1):boxes))d=Math.min(d,Math.max(l-x,x-r,u-t,t-b)-5);
   // Keep the orbital surface continuous up to and across the brow
@@ -8206,7 +8236,7 @@ function refineFace04(v,s,detail=true,closed=null,smooth=true){
  let fineQuads=0;
  for(let i=0;i<q.length;i+=4)if(selected[i/4]){
   const ids=q.subarray(i,i+4);
-  const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
+  const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<22&&v[3*id+2]<-61&&v[3*id+2]>-101)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
    // Subdivide the fading nasal and temple returns without thickening
    // the support mask or increasing the 12x12 crest footprint.
    (orbit.mask[i]>.10&&v[3*i+2]>-50&&(Math.abs(v[3*i])<34||Math.abs(v[3*i])>76))));
@@ -9424,7 +9454,7 @@ function buildAshe3018(K,state,progress,o,master){
  const a=out.ashe;
  if(a.sideWidth!==0||a.mounts.length!==2||a.holes.length!==8||a.slots.length!==3||a.portCenters.length!==58)
   throw Error('拆件接口不完整，已停止导出');
- a.rearW0={id:'Ashe-3018-W0-P75B3-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
+ a.rearW0={id:'Ashe-3018-W0-P75B4-AS1-R12',physicalFit:'unverified',perSculpt:true};if(a.fdm6)a.rearW0.id+='-back-FDM2';
  a.rearW0.frontTargetMm=3;
  a.rearW0.backTargetMm=a.fdm6?2:3;
  a.supportedSmile=!!supportLab;

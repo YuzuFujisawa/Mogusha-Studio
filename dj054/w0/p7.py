@@ -98,7 +98,9 @@ def integrate(s,w):
   const curve7=1+m.detail7*(.11-.18*z+.09*Math.exp(-((Math.abs(u)-.28)**2)/.047));''')
     both('*(1+d.size*.0021)*top*(1-fold)', '*(1+d.size*.0021)*top*(1-fold)*curve7')
     both('let d=Math.min(80-x,t-47,129-t,-58-y);','''const orbit7=!!s.finish7?.[0]&&x>9&&x<95&&t>8&&t<103&&y< -50;
-  let d=orbit7?Math.min(95-x,x-9,t-8,115-t,-50-y):Math.min(80-x,t-47,129-t,-58-y);''')
+  // Preserve nasal smoothing across the inner edge of the orbital zone.
+  const nasal=Math.min(26-x,t-54,106-t,-58-y);
+  let d=orbit7?Math.max(nasal,Math.min(95-x,x-9,t-8,115-t,-50-y)):Math.min(80-x,t-47,129-t,-58-y);''')
     both('for(const [l,r,u,b] of boxes)d=Math.min', 'for(const [l,r,u,b] of (orbit7?boxes.slice(1):boxes))d=Math.min')
     e("r.lastChild.textContent=label});", "if(group===2&&faceBank4===3){el.style.setProperty('--l','0%');el.style.setProperty('--r',p+'%');label=String(v);el.setAttribute('aria-valuetext',label)}r.lastChild.textContent=label});")
     e('const autosave=\'mogusha:w0:studio:p4\'',"const autosave='mogusha:w0:studio:p7'")
@@ -119,10 +121,10 @@ def integrate(s,w):
    for(let i=0;i<ref.length;i++)ref[i]+=keys[k+i]*m;
   }''')
     e("'0 为原形 · 按住对比'", "'眼窝随眼型 · 按住对比'")
-    e('<small>P7</small>','<small>P7.5-B3</small>')
+    e('<small>P7</small>','<small>P7.5-B4</small>')
     e("const autosave='mogusha:w0:studio:p7'", "const autosave='mogusha:w0:studio:p71'")
     e("const sources=['mogusha:w0:studio:p4'", "const sources=['mogusha:w0:studio:p7','mogusha:w0:studio:p4'")
     e('const live=new Set([JSON.parse(localStorage.getItem(p4key))', '''const p7key='mogusha:w0:studio:p7';
   const live=new Set([JSON.parse(localStorage.getItem(p7key))?.paper?.id,...(JSON.parse(localStorage.getItem(p7key+':library'))||[]).map(x=>x.data?.paper?.id),JSON.parse(localStorage.getItem(p4key))''')
     from w0.orbitbuild71 import add71
-    return add71(s,d).replace('W0-P7-AS1','W0-P75B3-AS1').replace('3018-P7-AS1','3018-P75B3-AS1')
+    return add71(s,d).replace('W0-P7-AS1','W0-P75B4-AS1').replace('3018-P7-AS1','3018-P75B4-AS1')

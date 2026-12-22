@@ -13,7 +13,7 @@ def add71(s,d):
    if(orbit.mask[i]>.01)d=Math.max(d,8*form4Ease(orbit.mask[i]*4));
   }
   d=Math.min(d,Math.max(x-m.a-10,Math.abs(t-m.line(x))-m.h-8));''')
-    both('const fine=detail&&ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96);','''const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
+    both('const fine=detail&&ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96);','''const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<22&&v[3*id+2]<-61&&v[3*id+2]>-101)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
    // Subdivide the fading nasal and temple returns without thickening
    // the support mask or increasing the 12x12 crest footprint.
    (orbit.mask[i]>.10&&v[3*i+2]>-50&&(Math.abs(v[3*i])<34||Math.abs(v[3*i])>76))));''')

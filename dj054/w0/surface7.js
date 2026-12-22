@@ -2,6 +2,18 @@
 // Four legacy controls. The fixed supraorbital section is not a slider.
 const p7Neutral=()=>[0,0,0,0],p7Default=()=>[80,68,72,74];
 function geometryKey7(s){return [s.finish7,s.index,s.styles[s.index].v,...s.styles[s.index].p].join(':')}
+// Fill the hollow between the nose and the medial cheek. Keep the
+// centreline fixed and use a long return below the nose to avoid a ridge.
+function medialFill75(x,t,y){
+ if(x>=48||t<=49||t>=112||y>=-56)return 0;
+ const E=form4Ease,bell=u=>Math.exp(-u*u),r=(x/18.5)**2;
+ // Keep one broad crest. Ease its inner shoulder, then fill the small
+ // secondary dip at the outer end of the transverse section.
+ const gain=1-.063*bell((x-20.5)/5.2)-.062*bell((x-9)/3.45);
+ const medial=3.10*r*Math.exp(1-r)*gain*E((48-x)/14)*E((112-t)/38);
+ const outer=.65*bell((x-31)/6.8)*E((47-x)/9)*E(x/14)*E((105-t)/29);
+ return (medial+outer)*E((-y-56)/28)*E((t-49)/32);
+}
 function shape7(v,s){
  const [eye,curve,nose]=s.finish7||p7Neutral();
  const B=x=>Math.exp(-x*x),F=form4Gate,E=form4Ease;
@@ -20,6 +32,7 @@ function shape7(v,s){
  for(let i=0;i<Math.min(nv*3,v.length);i+=3){
   const x=v[i],a=Math.abs(x),y=v[i+1],t=-v[i+2];
   if(t<0||t>172||y>=-8)continue;
+  v[i+1]-=medialFill75(a,t,y);
   if(curve){
    const gain=curve*.01,cheek=F(t,56,84,96,126)*F(a,23,45,63,92)*E((-y-42)/37);
    // Pull out the lower cheeks, not the chin point. Avoid the neck cut and
