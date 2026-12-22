@@ -145,6 +145,29 @@ function lowerSupport75(loop,x0,t0,c,s,span){
  };
 }
 
+// Cubic B-spline controls for the change in Y (0.001 mm) across
+// the inner, middle, outer and terminal parts of the editable upper lid.
+// Spacing is 0.75 mm up the lid. Missing end controls are zero so that
+// displacement, slope and curvature all vanish outside the band.
+const fold75=[
+ [18,24,5,-21,-18,7,-27,-83,-125,-125,-100,-63,-25],
+ [-4,-34,-48,-59,-47,-29,-36,-30,-40,-29,-13,-4,0],
+ [-6,-23,0,31,62,60,0,-63,-112,-114,-89,-53,-20],
+ [25,22,3,-15,-11,67,93,127,133,115,82,46,16]
+];
+function foldSection75(row,t){
+ const i=Math.floor(t),a=t-i,b=1-a;
+ return ((row[i-1]||0)*b*b*b+(row[i]||0)*(4-6*a*a+3*a*a*a)+
+         (row[i+1]||0)*(4-6*b*b+3*b*b*b)+(row[i+2]||0)*a*a*a)/6000;
+}
+function upperFold75(u,d){
+ const t=(d-1.25)/.75;
+ if(t<=-2||t>=fold75[0].length+1)return 0;
+ const i=u<.42?0:u<.64?1:2;
+ const k=form4Ease(i===0?(u-.18)/.22:i===1?(u-.42)/.24:(u-.64)/.16);
+ return ((1-k)*foldSection75(fold75[i],t)+k*foldSection75(fold75[i+1],t))*form4Ease(d/1.65);
+}
+
 function orbit71(loop,c,s){
  const [x0,t0]=loop[0],dx=loop[80][0]-x0,dt=loop[80][1]-t0;
  const span=dx*c+dt*s,E=form4Ease;
@@ -268,7 +291,8 @@ function orbit71(loop,c,s){
   const offset=(distance-7.52-.36*outer)/1.82;
   const shoulder=(.155+.105*outer)*band*Math.exp(-offset*offset)*
                  E((distance-2)/2)*E((14-distance)/3);
-  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail-brow-inner-shoulder);
+  const fold=band*upperFold75(u/span,distance);
+  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail-brow-inner-shoulder+fold);
  };
 }
 
