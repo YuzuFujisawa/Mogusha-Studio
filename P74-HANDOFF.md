@@ -1,4 +1,18 @@
-# P7.4-D 眼尾过渡与直切修复 · handoff/p74-upper-orbit
+# P7.4-E · 眼窝复核 WIP · handoff/p74-upper-orbit
+
+## 2026-12-22 · E1 实际网格定位
+
+从 `67b62ba` 备份后重建，入口与 D 一致。固定光照、面片法线检查眼型 5 和 6 零精修前壳 STL 的整脸、正面、约 53° 斜侧及 90° 侧面。两款内眼角向鼻侧均有一道较细的折线。上眼睑中部弧形转折集中，眼尾相对柔和。仅增加离线留样和截面复测，尚未改造型。下一步局部柔化内侧与上睑，保留直切投影和外侧收束。
+
+用以下命令保存 D 基线。可选留样仅供本地检测，目录须在仓库外。前壳 STL 和诊断 JSON 请勿提交。比较时以新目录作第一个参数，旧目录作第二个。沿用 D 的正 X 侧截面，新增鼻侧回弯测量，X=22–30 mm 每 0.25 mm 一列，沿上眼睑投影上方 0.75–11.75 mm 每 0.5 mm 一点，取最外侧 Y 的最大正向折转。D 版分别为 4.954°、5.041°。这是局部变化指标，不是通用合格阈值。
+
+```sh
+D=$(mktemp -d)
+P74_AUDIT_DIR="$D" node dj054/w0/check-orbit74.mjs --print
+python3 -B dj054/w0/check-orbit-sections74.py "$D"
+```
+
+## P7.4-D 眼尾过渡与直切修复 · handoff/p74-upper-orbit
 
 从公开基线 94160a0 整合至此。只在此分支或新分支继续，不覆盖 main。先读 AGENTS.md。入口 Mogusha.html，Python 3 + Node：`python3 -B dj054/build-studio.py`，再 `node dj054/w0/check-eye-defaults6.mjs`。无私人眼片，已含获准公开的 97×129 相对高度表。不要上传原始模型、私人图片和草稿。
 

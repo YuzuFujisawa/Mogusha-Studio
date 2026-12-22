@@ -2,7 +2,10 @@
 // --print runs the production job on the two handoff drafts in memory.
 // --all adds the other four shapes. --finish uses the recommended finish.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+// P74_AUDIT_DIR: existing directory outside the repo for local section checks.
+import {isAbsolute,relative,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {readFileSync,realpathSync,writeFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
 import {block,read,span} from '../ashe3018-model.mjs';
 import probe from './probe.js';
@@ -15,6 +18,12 @@ const model=new Function('self',[...['studio-three','studio-compress','studio-mo
  'return {clean,shape,orbit71,base,sculpt104,separateBore74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
+const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
+if(dir){
+ const repo=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
+ const rel=relative(repo,dir);
+ assert(args.includes('--print')&&!isAbsolute(rel)&&rel.split(/[\\/]/)[0]==='..','Choose an external audit folder with --print');
+}
 // A new point next to a straight segment may slide along its mesh edge,
 // never an original vertex, the cutter, a distant sample or a point without a transverse edge.
 {
@@ -68,7 +77,8 @@ function print(s){
   if(!m.out)return parentPort.postMessage(m);
   const r=m.result,f=r.parts.front.result;
   const stl=binary(m.out.front);
-  parentPort.postMessage({blocked:r.blocked,warning:r.warning,loop:m.out.qaLoops.eye,
+  parentPort.postMessage({auditData:d.save?{stl,loops:m.out.qaLoops,wall:f.wall,backLow:r.parts.back.result.wall.belowTarget}:null,
+   blocked:r.blocked,warning:r.warning,loop:m.out.qaLoops.eye,
    bytes:stl.byteLength,triangles:audit(m.out.front).triangles,self:f.selfIntersection,
    back:r.parts.back.result.selfIntersection,assembly:r.assembly.pairs,
    target:f.wall.target,eye:f.wall.regions['眼眶附近'],low:f.wall.belowTarget,
@@ -77,7 +87,7 @@ function print(s){
  vm.runInThisContext(d.js+'\\n;input.options=fixture("100").opt;job105({data:input});',{
   importModuleDynamically:vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER
  });`;
- const w=new Worker(code,{eval:true,workerData:{url:new URL('../../Mogusha.html',import.meta.url).href,
+ const w=new Worker(code,{eval:true,workerData:{save:!!dir,url:new URL('../../Mogusha.html',import.meta.url).href,
   js:probe.source(get),input:{s,master,wasm:get('studio-wasm'),fit:{width:null,length:null,dy:0,lining:null}}}});
  return new Promise((resolve,reject)=>{
   w.once('error',reject);
@@ -121,6 +131,12 @@ for(let i=1;i<=6;i++){
  for(const a of [r.self,r.back])assert(a.complete&&a.potentialPairs===0);
  assert(r.target===3&&r.eye.accepted>0);
  if(!s.finish7[0])assert.equal(r.roll,0);
+ if(dir){
+  const name=join(dir,'eye'+i+(args.includes('--finish')?'-finish':'-zero'));
+  const {stl,...data}=r.auditData;
+  writeFileSync(name+'.stl',new Uint8Array(stl),{flag:'wx'});
+  writeFileSync(name+'.json',JSON.stringify(data),{flag:'wx'});
+ }
  console.log('eye',i,'triangles',r.triangles,'warning',r.warning,'front low',r.low,
              'eye low/opposing',r.eye.below,r.eye.opposing,'resampled',r.samples);
 }
