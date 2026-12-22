@@ -39,8 +39,8 @@ if(dir){
 }
 // Peak change of slope in the orbit displacement (degrees per 0.5 mm
 // sample), independent of lighting and the topology of the cut mesh.
-function checkTail(field,screen,i){
- function turn(from,to,start,end,vertical){
+function checkOrbit(field,screen,i){
+ function turn(from,to,start,end,vertical,positiveOnly=false){
   let peak=0;
   for(let a=from;a<=to;a+=.5){
    let prev,angle;
@@ -50,7 +50,7 @@ function checkTail(field,screen,i){
     assert(Number.isFinite(y));
     if(b>start){
      const slope=Math.atan((y-prev)/.5);
-     if(angle!==undefined)peak=Math.max(peak,Math.abs(slope-angle));
+     if(angle!==undefined)peak=Math.max(peak,positiveOnly?slope-angle:Math.abs(slope-angle));
      angle=slope;
     }
     prev=y;
@@ -58,6 +58,11 @@ function checkTail(field,screen,i){
   }
   return peak*180/Math.PI;
  }
+ // Short positive bend on the nasal return, and both signs on the crest.
+ // These limits only apply to the two supplied profiles, not custom drafts.
+ const nasal=turn(22,30,40,52,true,true),middle=turn(40,65,25,41,true);
+ assert(nasal>0&&nasal<3.5,'nasal return '+i+': '+nasal);
+ assert(middle>0&&middle<13.5,'central ridge '+i+': '+middle);
  const upper=turn(65,75,30,46,true),side=turn(32,55,79,89,false);
  // P7.4-C peaks for the fixed handoff drafts: 13.29/12.54 and 3.41/2.20.
  assert(upper>0&&upper<11,'upper tail '+i+': '+upper);
@@ -118,7 +123,7 @@ for(let i=1;i<=6;i++){
    assert.equal(value,screen(x,t-h,-90));
    samples.push(value);
   }
-  if(j===-1&&i>=5)checkTail(field,screen,i);
+  if(j===-1&&i>=5)checkOrbit(field,screen,i);
   if(j===-1)rest=samples;
   else if(j<=4)assert.notDeepEqual(samples,rest,'orbit did not follow upper control '+j);
   assert.deepEqual(eye.pts,editor.shape(copy).pts);

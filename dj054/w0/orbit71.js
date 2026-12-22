@@ -54,7 +54,12 @@ function bridge74(upper,span,raw,E){
    if(x>=-9&&x<=span+10)field[k]=raw(x,h,1,1,0);
    // Begin above the lid. The inner corner turns more sharply and needs
    // a wider lateral blend. Leave the lateral turn to the separate tail mask.
-   shoulder[k]=E((d-1.85)/4.15)*E((span-x-2)/11)*E((x+9)/9);
+   // Near the nose the smoothed track cuts across the descending
+   // eyelid. Carry the short filter through its zero-height return,
+   // fading below the inner canthus and before the central opening.
+   const nasal=E((12-x)/8)*E((x+9)/7)*E((3-h)/6);
+   const ramp=E((d-1.85)/4.15);
+   shoulder[k]=(ramp+(1-ramp)*nasal)*E((span-x-2)/11)*E((x+9)/9);
    // Roll the upper outer corner into the temple. Measure clearance
    // normal to the actual lid, including its steep turn at the tip.
    if(x>span-reach&&x<span+13&&h<0&&h>-32){
@@ -93,8 +98,10 @@ function bridge74(upper,span,raw,E){
   x-=xMin;z-=zMin;const i=Math.floor(x),j=Math.floor(z);
   if(i<1||j<1||i+2>=cols||j+2>=rows)return old;
   const a=x-i,b=z-j,weight=lookup(m,i,j,a,b);
-  const inner=1-E((x+xMin-5)/14);
-  const base=lookup(shoulder,i,j,a,b)*(.22+.37*inner);
+  // More local smoothing at the ridge, tapering back to the D
+  // blend before the existing temple transition takes over.
+  const medial=E((span-x-xMin-10)/14);
+  const base=lookup(shoulder,i,j,a,b)*(.22+.53*medial);
   const blend=base+(.84-base)*lookup(tail,i,j,a,b);
   if(weight<.000001&&blend<.000001)return old;
   const local=old+(lookup(crest,i,j,a,b)-old)*blend;
