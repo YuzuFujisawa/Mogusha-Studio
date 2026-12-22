@@ -97,6 +97,24 @@ def lid_edges(tri, chin, path):
     return upper, cols, edge
 
 
+def fold_sections(tri, chin, path):
+    """Find the crest in the 2–8 mm band and sample 2 mm beyond it."""
+    upper, cols, edge = lid_edges(tri, chin, path)
+    offsets = np.linspace(2, 10, 161)  # 0.05 mm steps
+    stop = np.searchsorted(offsets, 8, side="right")
+    ahead = len(offsets)-stop
+    y = surface(upper, cols, chin-edge[:, None]-offsets)
+    for low, high in ((40, 64), (66, 72)):
+        band = y[(abs(cols) >= low) & (abs(cols) <= high)]
+        peak = band[:, :stop].argmax(1)
+        if np.any((peak == 0) | (peak == stop-1)):
+            raise ValueError(f'Fold outside sampling window in {path} at |X| {low}–{high}')
+        rows = np.arange(len(peak))
+        depth = band[rows, peak]
+        rise = depth-band[rows, peak+ahead]
+        yield np.median([offsets[peak], depth-band[:, 0], rise], axis=1)
+
+
 def features(path):
     """Measure width at three setbacks, then the fold relative to the
     projected opening on each vertical section. All dimensions are mm.
@@ -119,14 +137,8 @@ def features(path):
                 raise ValueError(f'Missing nose section in {path}')
             j = crossing[0]
             widths[k] += np.interp(axis[index]+setback, depth[j-1:j+1], x[j-1:j+1])
-    upper, cols, edge = lid_edges(tri, chin, path)
-    offsets = np.arange(2, 8.01, .05)
-    y = surface(upper, cols, chin-edge[:, None]-offsets)
-    central = y[(abs(cols) >= 40) & (abs(cols) <= 64)]
-    furthest = central.argmax(1)
-    if np.any((furthest == 0) | (furthest == len(offsets)-1)):
-        raise ValueError(f'Fold outside sampling window in {path}')
-    return widths, np.median(offsets[furthest]), np.median(central.max(1)-central[:, 0])
+    offset, recess, _ = next(fold_sections(tri, chin, path))
+    return widths, offset, recess
 
 
 if __name__ == '__main__':
@@ -138,7 +150,15 @@ if __name__ == '__main__':
                         help='Compare nose and upper lids on standard eye 5/6 front STLs')
     parser.add_argument('--features', action='store_true',
                         help='Tip widths and central upper fold on eye 5/6 front STLs')
+    parser.add_argument('--fold', action='store_true',
+                        help='Compare upper-lid recess and return on eye 5/6 front STLs')
     args = parser.parse_args()
+    if args.fold:
+        print('Medians (mm): offset, recess, 2 mm rise for |X| 40–64 and 66–72')
+        for path in args.files:
+            centre, outer = fold_sections(*read_front(path), path)
+            print(path, centre.round(3), outer.round(3))
+        raise SystemExit(0)
     if args.features:
         print('STL: width at 0.5 / 1 / 2 mm setback, median lid offset / recess from 2 mm (mm)')
         for path in args.files:

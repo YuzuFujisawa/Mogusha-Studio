@@ -261,7 +261,14 @@ function orbit71(loop,c,s){
   const brow=(.47*mid+.16*wing)*E((distance-3.60)/5.65)*E((14-distance)/6.8);
   const inner=.12*E((u/span-.10)/.13)*E((.53-u/span)/.26)*E(-height/6)*
               E((distance-.7)/4.3)*E((11-distance)/4.5);
-  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail-brow-inner);
+  // Tighten the brow side of the existing fold along the editable lid.
+  // Keep the opening and the temple fixed, tapering off at both corners.
+  const outer=E((u/span-.42)/.34);
+  const band=E((u-2)/12)*E((span-u-2)/9)*E(-height/7);
+  const offset=(distance-7.52-.36*outer)/1.82;
+  const shoulder=(.155+.105*outer)*band*Math.exp(-offset*offset)*
+                 E((distance-2)/2)*E((14-distance)/3);
+  return guard*((1+.14*central)*bridge(u,z,raw(u,z,1,1,0))+roll-tail-brow-inner-shoulder);
  };
 }
 
