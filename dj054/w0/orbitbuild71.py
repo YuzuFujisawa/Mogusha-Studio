@@ -12,7 +12,9 @@ def add71(s,d):
    d=Math.max(d,Math.min(cover,8*form4Ease((75-t)/12)));
    if(orbit.mask[i]>.01)d=Math.max(d,8*form4Ease(orbit.mask[i]*4));
   }
-  d=Math.min(d,Math.max(x-m.a-10,Math.abs(t-m.line(x))-m.h-8));''')
+  // Keep the lip seam untouched while carrying the face patches around it.
+  if(m.op)d=Math.min(d,Math.max(x-m.a-2,Math.abs(t-m.line(x))-m.h-2));
+  else d=Math.min(d,Math.max(x-m.a-5,Math.abs(t-m.line(x))-5));''')
     both('const fine=detail&&ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<12&&v[3*id+2]<-66&&v[3*id+2]>-96);','''const fine=detail&&(ids.every(id=>weight[id]>.99999&&Math.abs(v[3*id])<22&&v[3*id+2]<-61&&v[3*id+2]>-101)||ids.some(i=>orbit.mask[i]>.54||orbit.cheek?.[i]||
    // Subdivide the fading nasal and temple returns without thickening
    // the support mask or increasing the 12x12 crest footprint.

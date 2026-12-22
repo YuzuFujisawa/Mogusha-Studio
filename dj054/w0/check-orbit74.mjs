@@ -10,12 +10,12 @@ import {Worker} from 'node:worker_threads';
 import {block,read,span} from '../ashe3018-model.mjs';
 import probe from './probe.js';
 const page=read('../Mogusha.html'),get=id=>block(page,id),app=get('studio-app');
-const editor=new Function([get('studio-model-data'),'const nv=D.nv',span(app,'const clamp=','// Coordinates: x right'),
+const editor=new Function('self',[get('studio-compress'),get('studio-model-data'),span(app,'const dec=', 'globalThis.studioBoot'),span(app,'const clamp=','// Coordinates: x right'),
  span(app,'const mouthPresets=','function spec(s)'),span(app,'function portRanges(s)','// Query the negative-Y surface'),
  span(app,'function gap2D(A,B)','// Export-only interpolation.'),
- 'return {empty,clean,shape,shape7,medialFill75,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))();
+ 'return {empty,clean,shape,shape7,restShape75,sculpt104,valid,changePoint,orbit71,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,shape7,medialFill75,eyeProfile7,rimSliver75,orbit71,base,sculpt104,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
+ 'return {clean,shape,shape7,restShape75,sculpt104,eyeProfile7,rimSliver75,orbit71,base,separateBore74,lowerLid74,lowerReturn74};'].join('\n;\n'))(globalThis);
 const args=process.argv.slice(2),only=Number(process.env.P74_EYE||0);
 assert(Number.isInteger(only)&&only>=0&&only<=6);
 const dir=process.env.P74_AUDIT_DIR&&realpathSync(process.env.P74_AUDIT_DIR);
@@ -36,22 +36,20 @@ for(const central of [0,.25,.5,.75,1]){
   previous=v;
  }
 }
-// The new field can only fill outwards. Check the entire fade in the
-// preview and worker, and guard against a second peak below the nose.
-for(let x=0;x<=50;x+=.5){
- let previous=0;
- for(let t=47;t<=117;t+=.5){
-  const d=model.medialFill75(x,t,-95);
-  assert.equal(d,editor.medialFill75(x,t,-95));
-  assert(d>=0&&d<=3.10);
-  if(!x||x>=48||t<=49||t>=112)assert.equal(d,0);
-  if(t>=81)assert(d<=previous,'secondary nasal ridge');
-  if(x>=32&&t>=102)assert(d<.17,'outer cheek affected');
-  previous=d;
- }
+// Preview and export must start from the same uninterrupted cage. The
+// head interface, ears and rear remain on the original lattice.
+const rest=model.restShape75(),source=model.base;
+assert.deepEqual(editor.restShape75(),rest);
+const regions=[[-55,-15],[10,45],[60,92],[101,120],[130,145]];
+const hits=regions.map(()=>0);
+for(let i=0;i<rest.length;i+=3){
+ const y=source[i+1],t=-source[i+2],dx=rest[i]-source[i],dy=rest[i+1]-y;
+ assert.equal(rest[i+2],-t);
+ assert(Number.isFinite(dx+dy)&&Math.hypot(dx,dy)<9,'invalid master at '+i);
+ if(y>=-25||t<=-89)assert(dx===0&&dy===0);
+ regions.forEach(([lo,hi],j)=>{if(t>lo&&t<hi&&Math.hypot(dx,dy)>.25)hits[j]++});
 }
-assert(model.medialFill75(18.5,85,-95)>2.45);
-assert(model.medialFill75(31,85,-95)>1.65);
+assert(hits.every(n=>n>80),'missing face region '+hits);
 // A new point next to a straight segment may slide along its mesh edge,
 // never an original vertex, the cutter, a distant sample or a point without a transverse edge.
 {
@@ -142,22 +140,22 @@ for(let i=1;i<=6;i++){
  assert.equal(s.index,i-1);
  assert.deepEqual(s.finish7,[0,0,0,0]);
  if(args.includes('--finish'))s.finish7=editor.empty().finish7;
- // With the finish off, changing the eye must not indent the cheek.
- // Sample both sides of the former fixed displacement, beyond the lid roll.
- const neutral={...s,finish7:[0,0,0,0]};
+ // Isolate the effect of the eye on the lower cheek. The legacy
+ // jaw and tip sliders are centred at their recommended positions.
+ const neutral={...s,finish7:[0,68,72,0]};
  const cheeks=[];
  for(const side of [-1,1])for(let x=32;x<=82;x+=5)for(let t=102;t<=140;t+=2){
   cheeks.push(side*x,-90,-t);
  }
+ const preview=source.slice(),printed=source.slice();
+ editor.sculpt104(preview,s,0);
+ model.sculpt104(printed,s,0);
+ assert.deepEqual(printed,preview);
+ assert.deepEqual(printed.subarray(model.restShape75().length),source.subarray(model.restShape75().length));
  for(const api of [editor,model]){
   const points=cheeks.slice();
   api.shape7(points,neutral);
-  for(let j=0;j<points.length;j+=3){
-   const x=Math.abs(cheeks[j]),t=-cheeks[j+2];
-   assert.equal(points[j],cheeks[j]);
-   assert.equal(points[j+2],cheeks[j+2]);
-   assert.equal(points[j+1],cheeks[j+1]-model.medialFill75(x,t,-90),'cheek displacement '+i);
-  }
+  assert.deepEqual(points,cheeks,'eye moved the lower cheek '+i);
  }
  const initial=editor.shape(s).pts;
  // Each permitted recut samples the same endpoints and middle of the

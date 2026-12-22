@@ -242,9 +242,10 @@ function orbit71(loop,c,s){
   const height=(t-t0)*c-(x-x0)*s;
   const guard=E((x-5)/15)*E((104-x)/18)*E((-y-25)/32);
   if(mode)return Math.max(raw(u,height,guard,E(t/10),mode),guard*support(u,height,t));
-  // Bring the crest closer to the opening without moving either corner.
-  const z=height-1.30*E((u-3)/14)*E((span-u-4)/15)*E(-height/8);
-  return guard*bridge(u,z,raw(u,z,1,1,0));
+  // Let the lid shelf run into the new brow without moving the canthi.
+  const central=E((u-3)/14)*E((span-u-4)/15)*E(-height/8);
+  const z=height+.80*central;
+  return guard*(1+.14*central)*bridge(u,z,raw(u,z,1,1,0));
  };
 }
 

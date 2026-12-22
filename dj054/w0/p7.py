@@ -6,6 +6,9 @@ def integrate(s,w):
         s=s.replace(a,b)
     def both(a,b):e(a,b,2)
     both('formRev:4,contour:', 'formRev:4,finish7:p7Default(),contour:')
+    both('function sculpt104(dest,s,mm=s.side104){', (d/'master75.js').read_text()+'\nfunction sculpt104(dest,s,mm=s.side104){')
+    both(' dest.set(base.subarray(0,dest.length));', ''' dest.set(base.subarray(0,dest.length));
+ dest.set(restShape75().subarray(0,dest.length));''')
     both('function form4Apply(dest,s){',(d/'surface7.js').read_text()+'\nfunction form4Apply(dest,s){')
     both(' // Only the broad, user-controlled volume', ' shape7(dest,s);\n // Only the broad, user-controlled volume')
     both("function signature4(s){return [s.face,", "function signature4(s){return [geometryKey7(s),s.face,")
@@ -100,7 +103,9 @@ def integrate(s,w):
     both('let d=Math.min(80-x,t-47,129-t,-58-y);','''const orbit7=!!s.finish7?.[0]&&x>9&&x<95&&t>8&&t<103&&y< -50;
   // Preserve nasal smoothing across the inner edge of the orbital zone.
   const nasal=Math.min(26-x,t-54,106-t,-58-y);
-  let d=orbit7?Math.max(nasal,Math.min(95-x,x-9,t-8,115-t,-50-y)):Math.min(80-x,t-47,129-t,-58-y);''')
+  let d=orbit7?Math.max(nasal,Math.min(95-x,x-9,t-8,115-t,-50-y)):Math.min(80-x,t-47,129-t,-58-y);
+  // Extend the same bicubic reconstruction over the entire front.
+  d=Math.max(d,Math.min(96-x,t+84,-y-36));''')
     both('for(const [l,r,u,b] of boxes)d=Math.min', 'for(const [l,r,u,b] of (orbit7?boxes.slice(1):boxes))d=Math.min')
     e("r.lastChild.textContent=label});", "if(group===2&&faceBank4===3){el.style.setProperty('--l','0%');el.style.setProperty('--r',p+'%');label=String(v);el.setAttribute('aria-valuetext',label)}r.lastChild.textContent=label});")
     e('const autosave=\'mogusha:w0:studio:p4\'',"const autosave='mogusha:w0:studio:p7'")
@@ -121,10 +126,10 @@ def integrate(s,w):
    for(let i=0;i<ref.length;i++)ref[i]+=keys[k+i]*m;
   }''')
     e("'0 为原形 · 按住对比'", "'眼窝随眼型 · 按住对比'")
-    e('<small>P7</small>','<small>P7.5-B4</small>')
+    e('<small>P7</small>','<small>P7.5-C</small>')
     e("const autosave='mogusha:w0:studio:p7'", "const autosave='mogusha:w0:studio:p71'")
     e("const sources=['mogusha:w0:studio:p4'", "const sources=['mogusha:w0:studio:p7','mogusha:w0:studio:p4'")
     e('const live=new Set([JSON.parse(localStorage.getItem(p4key))', '''const p7key='mogusha:w0:studio:p7';
   const live=new Set([JSON.parse(localStorage.getItem(p7key))?.paper?.id,...(JSON.parse(localStorage.getItem(p7key+':library'))||[]).map(x=>x.data?.paper?.id),JSON.parse(localStorage.getItem(p4key))''')
     from w0.orbitbuild71 import add71
-    return add71(s,d).replace('W0-P7-AS1','W0-P75B4-AS1').replace('3018-P7-AS1','3018-P75B4-AS1')
+    return add71(s,d).replace('W0-P7-AS1','W0-P75C-AS1').replace('3018-P7-AS1','3018-P75C-AS1')
