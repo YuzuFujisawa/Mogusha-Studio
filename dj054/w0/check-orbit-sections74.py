@@ -1,5 +1,5 @@
 """Measure actual P7.4 eye 5/6 STL sections (mm, degrees).
-Usage: python3 -B dj054/w0/check-orbit-sections74.py DIR [BASELINE_DIR] [--finish]
+Usage: python3 -B dj054/w0/check-orbit-sections74.py DIR [BASELINE_DIR] [--finish] [--warnings]
 Use a separate P74_AUDIT_DIR with check-orbit74.mjs --print for each version.
 """
 import argparse
@@ -97,12 +97,19 @@ def rounded_patch(folder):
     # silently move the comparison to another part of the face.
     p = np.array([45.162563, -85.472374, -67.364672])
     q = np.array([46.184953, -88.219192, -66.962898])
+    skin, edge = patch_distances(tools, tri, loop, p, q, True)
+    print(folder, 'eye 6 patch (mm): skin', round(skin, 5),
+          'inner to rim subset', round(edge, 5))
+
+
+def patch_distances(tools, tri, loop, p, q, finish):
+    """Local distances around one ray. Keep oblique rim readings separate."""
     lo, hi = np.minimum(p, q)-6, np.maximum(p, q)+6
     lo[1], hi[1] = -160, -50
     tri = tri[(tri.max(1) >= lo).all(1) & (tri.min(1) <= hi).all(1)]
     n = np.cross(tri[:, 1]-tri[:, 0], tri[:, 2]-tri[:, 0])
     ny = n[:, 1]/np.linalg.norm(n, axis=1)
-    outline = loop*[1, -1]
+    outline = loop*[np.sign(p[0]), -1]
     center = tri.mean(1)
     gap = tools['point_segment'](center[:, [0, 2]], outline, np.roll(outline, -1, axis=0))
     radius = np.linalg.norm((tri-center[:, None])[:, :, [0, 2]], axis=2).max(1)
@@ -110,13 +117,39 @@ def rounded_patch(folder):
     # triangle to clear the rounded cut, not just its centroid.
     away = gap-radius > 1
     if not (abs(ny[away]) > .55).all():
-        raise ValueError('Ambiguous skin in lower eye 6 patch')
+        raise ValueError('Ambiguous skin near eye warning')
     closest = tools['closest']
     skin = closest(tri[away & (ny < 0)], tri[away & (ny > 0)])
+    if not finish:
+        return skin['mm'], None
     # Keep the rounded region separate. This distance may be oblique.
     edge = closest(tri[ny > .7], tri[(ny < -.1) & (gap < .9)])
-    print(folder, 'eye 6 patch (mm): skin', round(skin['mm'], 5),
-          'inner to rim subset', round(edge['mm'], 5))
+    return skin['mm'], edge['mm']
+
+
+def warning_patches(folder, finish):
+    """Use both sides of each full STL, not the positive-X section crop."""
+    tools = runpy.run_path(str(Path(__file__).with_name('check-eye-wall6.py')))
+    for eye in range(1, 7):
+        path = folder / f"eye{eye}-{'finish' if finish else 'zero'}"
+        data = json.loads(path.with_suffix('.json').read_text())
+        wall = data['wall']
+        samples = [w for w in wall['thinSamples'] if w['region'] == '眼眶附近']
+        if len(samples) != wall['regions']['眼眶附近']['below']:
+            raise ValueError(f'Incomplete set of eye warnings for {path}')
+        print(path, 'eye warnings', len(samples))
+        if not samples:
+            continue
+        tri = np.fromfile(path.with_suffix('.stl'), offset=84, dtype=tools['geometry']['STL'])['xyz'].astype(float)
+        loop = np.array(data['loops']['eye'])
+        for w in samples:
+            p, q = np.array(w['position']), np.array(w['hit'])
+            if not (tools['contains_point'](tri[[w['sourceFace']]], p) and
+                    tools['contains_point'](tri[[w['targetFace']]], q)):
+                raise ValueError(f'Warning endpoints do not match {path}')
+            skin, edge = patch_distances(tools, tri, loop, p, q, finish)
+            print('  ray', round(w['distance'], 5), 'at', p.round(3), 'skin', round(skin, 5),
+                  'rim subset', round(edge, 5) if finish else 'n/a')
 
 
 if __name__ == '__main__':
@@ -124,7 +157,11 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('baseline', type=Path, nargs='?')
     parser.add_argument('--finish', action='store_true', help='Measure the lower return on recommended finish')
+    parser.add_argument('--warnings', action='store_true',
+                        help='Measure current eye warnings for all six --print --all exports')
     args = parser.parse_args()
+    if args.warnings:
+        warning_patches(args.folder, args.finish)
     for eye in (5, 6):
         lid, rows = sample(args.folder, eye, args.finish)
         if args.baseline:
