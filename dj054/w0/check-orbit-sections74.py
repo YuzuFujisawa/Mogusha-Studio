@@ -4,6 +4,7 @@ Use a separate P74_AUDIT_DIR with check-orbit74.mjs --print for each version.
 """
 import argparse
 import json
+import runpy
 from pathlib import Path
 
 import numpy as np
@@ -73,6 +74,36 @@ def peak(row):
     return (turns if positive else abs(turns)).max()
 
 
+def rounded_patch(folder):
+    """Revisit the eye 6 E3 warning box in both versions, not a global minimum."""
+    tools = runpy.run_path(str(Path(__file__).with_name('check-eye-wall6.py')))
+    tri, loop = load(folder, 6, True)
+    # Fixed warning endpoints, so that a change in ray sampling cannot
+    # silently move the comparison to another part of the face.
+    p = np.array([45.162563, -85.472374, -67.364672])
+    q = np.array([46.184953, -88.219192, -66.962898])
+    lo, hi = np.minimum(p, q)-6, np.maximum(p, q)+6
+    lo[1], hi[1] = -160, -50
+    tri = tri[(tri.max(1) >= lo).all(1) & (tri.min(1) <= hi).all(1)]
+    n = np.cross(tri[:, 1]-tri[:, 0], tri[:, 2]-tri[:, 0])
+    ny = n[:, 1]/np.linalg.norm(n, axis=1)
+    outline = loop*[1, -1]
+    center = tri.mean(1)
+    gap = tools['point_segment'](center[:, [0, 2]], outline, np.roll(outline, -1, axis=0))
+    radius = np.linalg.norm((tri-center[:, None])[:, :, [0, 2]], axis=2).max(1)
+    # Distance to contour is 1-Lipschitz. Require the entire projected
+    # triangle to clear the rounded cut, not just its centroid.
+    away = gap-radius > 1
+    if not (abs(ny[away]) > .55).all():
+        raise ValueError('Ambiguous skin in lower eye 6 patch')
+    closest = tools['closest']
+    skin = closest(tri[away & (ny < 0)], tri[away & (ny > 0)])
+    # Keep the rounded region separate. This distance may be oblique.
+    edge = closest(tri[ny > .7], tri[(ny < -.1) & (gap < .9)])
+    print(folder, 'eye 6 patch (mm): skin', round(skin['mm'], 5),
+          'inner to rim subset', round(edge['mm'], 5))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
@@ -90,3 +121,7 @@ if __name__ == '__main__':
                 base = reference[label]
                 print(f'(was {peak(base):.3f}) max |dY| {abs(row[0]-base[0]).max():.5f} mm', end='')
             print()
+    if args.finish:
+        rounded_patch(args.folder)
+        if args.baseline:
+            rounded_patch(args.baseline)
