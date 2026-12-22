@@ -35,6 +35,13 @@ def add71(s,d):
     both('const hop=n===6&&!dense.has(reverse)?2:1;', '''if(n===12&&!dense.has(reverse))throw Error('眼窝高密边界缺少过渡面');
    const hop=(n===6&&!dense.has(reverse))||(n===12&&!crest73.has(reverse))?2:1;''')
     both('segments:3,fineQuads,maxOffset,','segments:3,fineQuads:fineQuads-crestCount73,crestCount73,maxOffset,')
+    both('function refineFace04(v,s,detail=true,closed=null,smooth=true){',
+         (d/'eye-sampling74.js').read_text()+'\nfunction refineFace04(v,s,detail=true,closed=null,smooth=true){')
+    both(' let removed6=0;', """ const eyeLoop74=shape(s).pts;
+ const boreSamples74=smooth&&!eyeProfile7(s,eyeLoop74)
+   ?separateBore74(vertices,faces,nv,eyeLoop74):0;
+ let removed6=0;""")
+    both('crestCount73,maxOffset,','crestCount73,boreSamples74,maxOffset,')
     def once(a,b):
         nonlocal s
         assert s.count(a)==1,(a,s.count(a))
