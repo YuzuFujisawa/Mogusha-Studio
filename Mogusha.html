@@ -1805,7 +1805,7 @@ function paperRebuild(s,pts,box){
   pts.forEach(([x,t],i)=>{
    const y=planeY(x,t);V.push(side*x,y,-t);
    const a=x-p0,b=t-t0,scale=1.005;
-   W.push(side*(p0+a*scale),depths[i]+(edge7?edge7.rows[6][i][2]-.035:-.09),-(t0+b*scale),side*x,y+.05,-t);
+   W.push(side*(p0+a*scale),depths[i]+(edge7?edge7.rows[edge7.rows.length-1][i][2]-.035:-.09),-(t0+b*scale),side*x,y+.05,-t);
    const l=i*2,r=((i+1)%N)*2;I.push(l,r,r+1,l,r+1,l+1);
    const sh=.78+.2*clamp((t-box.y)/box.h,0,1);colors.push(sh,sh,sh);
    rimColors.push(.55,.42,.35,.27,.22,.22);
@@ -2010,7 +2010,7 @@ function displayLids7(s,wearing){
      for(const side of [-1,1]){
       const V=[],C=[],I=[];
       for(let j=0;j<layers.length;j++)for(let k=0;k<n;k++){
-       const [x,y,t,d]=layers[j][k],u=j/6;
+       const [x,y,t,d]=layers[j][k],u=j/(layers.length-1);
        V.push(side*x,y+d-(j===0?.014:0),-t);
        const light=1-.55*u*u,ink=wearing&&paper.line&&k<80;
        if(ink)C.push(.035,.015,.012);else C.push(light,light,light);
@@ -3281,7 +3281,8 @@ function eyeProfile7(s,pts=shape(s).pts){
   return [x+(x-cx)*k,t+(t-ct)*k];
  });
  const depth=j=>level*(1.22+.27*Math.sin(2*Math.PI*j/n));
- const rows=[],steps=s.retryRim7===10?10:s.retryRim7?8:6;
+ const fine76=s.retryRim7===14||(s.retryRim7===undefined&&s.model76&&s.index===0);
+ const rows=[],steps=fine76?14:s.retryRim7===10?10:s.retryRim7?8:6;
  for(let k=0;k<=steps;k++){
   const a=Math.PI*.5*k/steps,r=1-Math.sin(a),h=1-Math.cos(a);
   rows.push(pts.map(([x,t],j)=>[x+(rim[j][0]-x)*r,t+(rim[j][1]-t)*r,depth(j)*h]));
@@ -6042,7 +6043,7 @@ function hardwareFitW0(out,fit){
   // A failed solid may already have selected eight rows after a degenerate
   // triangle at six. Allow one recut of the same fillet, then rerun all QA.
   const previous71=out.viewport.sampling7;
-  if(result.blocked && out.viewport.lidRollMm && [6,8].includes(previous71.eyeSteps) &&
+  if(result.blocked && out.viewport.lidRollMm && [6,8,14].includes(previous71.eyeSteps) &&
     first71.complete && first71.potentialPairs && first71.examples.length===first71.potentialPairs &&
     first71.examples.every(({center:[x,y,z]})=>y< -40&&shape(s).pts.some(([u,t])=>Math.hypot(Math.abs(x)-u,z+t)<1.7))){
     progress('沿原眼型复切倒圆并完整复检…');
@@ -8061,7 +8062,8 @@ function eyeProfile7(s,pts=shape(s).pts){
   return [x+(x-cx)*k,t+(t-ct)*k];
  });
  const depth=j=>level*(1.22+.27*Math.sin(2*Math.PI*j/n));
- const rows=[],steps=s.retryRim7===10?10:s.retryRim7?8:6;
+ const fine76=s.retryRim7===14||(s.retryRim7===undefined&&s.model76&&s.index===0);
+ const rows=[],steps=fine76?14:s.retryRim7===10?10:s.retryRim7?8:6;
  for(let k=0;k<=steps;k++){
   const a=Math.PI*.5*k/steps,r=1-Math.sin(a),h=1-Math.cos(a);
   rows.push(pts.map(([x,t],j)=>[x+(rim[j][0]-x)*r,t+(rim[j][1]-t)*r,depth(j)*h]));
@@ -9875,6 +9877,7 @@ function buildAshe3018(K,state,progress,o,master){
  let out;
  const retry7=o.recrop71?[[o.keepLip71===true,o.recrop71]]:[[false,false]];
  if(!o.recrop71&&s.finish7.some(Boolean)){
+  if(s.model76&&s.index===0&&s.finish7[0])retry7.unshift([false,14]);
   if(s.mouth[1])retry7.push([true,false]);
   if(s.finish7[0])retry7.push([false,true]);
   if(s.finish7[0]&&s.mouth[1])retry7.push([true,true]);
@@ -9883,7 +9886,7 @@ function buildAshe3018(K,state,progress,o,master){
   if(i)progress('重采样开口曲面 · '+i);
   try{
    out=headBuild(K,{...s,retryLip7,retryRim7},progress,o.smooth,o.nose,o.chin,o.insertBack,o.detail,false,false,true,true,true,o.rearFdm===true);
-   out.viewport.sampling7={retry:i,rimSliver75:retryRim7===10&&i>0,eyeSteps:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
+   out.viewport.sampling7={retry:i,rimSliver75:retryRim7===10&&i>0,eyeSteps:retryRim7===14?14:retryRim7===10?10:retryRim7?8:6,lipSteps:retryLip7?240:224,entryOverlap:retryLip7?.044:0};break;
   }catch(e){
    if(!String(e.message).includes('网格体积或退化面异常'))throw e;
    if(i+1===retry7.length){

@@ -14,9 +14,9 @@ const editor=new Function('self',[get('studio-compress'),get('studio-model-data'
  const paperSnapshot=()=>state,restorePaper=()=>{},refresh=()=>{},flash=()=>{},setTab=()=>{};`,
  span(app,'function persist(){','function refresh(){'),
  span(app,'const variants76=', 'presets.forEach((r,i)=>'),
- 'return {empty,reference76,clean,shape,sculpt104,valid,changePoint,portGap,commit,nodes,current:()=>state,saved:()=>JSON.parse(storage.get(autosave))};'].join('\n;\n'))(globalThis);
+ 'return {eyeProfile7,empty,reference76,clean,shape,sculpt104,valid,changePoint,portGap,commit,nodes,current:()=>state,saved:()=>JSON.parse(storage.get(autosave))};'].join('\n;\n'))(globalThis);
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {clean,shape,reference76,sculpt104,base,nv};'].join('\n;\n'))(globalThis);
+ 'return {eyeProfile7,clean,shape,reference76,sculpt104,base,nv};'].join('\n;\n'))(globalThis);
 const start=editor.reference76(),buttons=editor.nodes;
 assert.deepEqual(start,model.reference76());
 assert.deepEqual(start,editor.clean(start));
@@ -46,6 +46,13 @@ for(let i=0;i<6;i++){
  const s={...editor.reference76(),index:i};
  assert(editor.valid(s)&&editor.portGap(s).mm>=3);
  assert.deepEqual(model.clean(s),s);
+ const profile=editor.eyeProfile7(s);
+ assert.equal(profile.rows.length,i===0?15:7);
+ assert.deepEqual(profile,model.eyeProfile7(s));
+ if(i===0){
+  const coarse=editor.eyeProfile7({...s,retryRim7:false});
+  for(const j of [0,1,2])assert.deepEqual(profile.rows[7*j],coarse.rows[3*j]);
+ }
  for(let j=0;j<8;j++){
   const v=editor.clean(s);
   editor.changePoint(v,j,[.75,-.5]);
@@ -109,7 +116,9 @@ async function inspect(s,fdm){
     minimumRod:r.hardwareFit.minimum,positions:r.fit.positions.map(p=>[p.minimum,p.misses])});
  }finally{await worker.terminate()}
 }
-if(flags.has('--print'))for(const index of flags.has('--all')?[0,1,2,3,4,5]:[5]){
+const eye=Number(process.env.P74_EYE||6);
+assert(Number.isInteger(eye)&&eye>=1&&eye<=6);
+if(flags.has('--print'))for(const index of flags.has('--all')?[0,1,2,3,4,5]:[eye-1]){
  const s={...editor.reference76(),index};
  if(flags.has('--zero'))s.finish7.fill(0);
  await inspect(s,flags.has('--fdm'));

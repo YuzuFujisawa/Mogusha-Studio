@@ -72,4 +72,14 @@ def integrate(s,d):
       'const R=m.model76?Math.min(2.04,m.h*.245,m.a*.11):Math.min(.68,m.h*.21,m.a*.065);',2)
     hook=' const chin=lower?chinWall91(w,v,nrm,s):null;'
     e(hook,hook+'\n'+(d/'lip76.js').read_text(),2)
+    # Keep both ends and the midpoint of the exact same fillet. The first
+    # wide eye has a grazing intersection on the 6/8/10/12 row cutters.
+    e('const rows=[],steps=s.retryRim7===10?10:s.retryRim7?8:6;', '''const fine76=s.retryRim7===14||(s.retryRim7===undefined&&s.model76&&s.index===0);
+ const rows=[],steps=fine76?14:s.retryRim7===10?10:s.retryRim7?8:6;''',2)
+    e('edge7.rows[6][i][2]', 'edge7.rows[edge7.rows.length-1][i][2]')
+    e('layers[j][k],u=j/6;', 'layers[j][k],u=j/(layers.length-1);')
+    step='if(!o.recrop71&&s.finish7.some(Boolean)){'
+    e(step,step+'\n  if(s.model76&&s.index===0&&s.finish7[0])retry7.unshift([false,14]);')
+    e('eyeSteps:retryRim7===10?10:retryRim7?8:6','eyeSteps:retryRim7===14?14:retryRim7===10?10:retryRim7?8:6')
+    e('[6,8].includes(previous71.eyeSteps)','[6,8,14].includes(previous71.eyeSteps)')
     return s
