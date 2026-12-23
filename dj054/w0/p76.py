@@ -20,21 +20,23 @@ def integrate(s,d):
    const w=s.guard76&&j===0?form4Ease((-base[loc[i]+1]-28)/34):1;
    dest[loc[i]]+=offset[i]*k*w;
   }''',2)
+    e('const keys=[...s.contour,...s.nose4];','const keys=[...(s.fair77?[0,0,0,0]:s.contour),...s.nose4];',2)
+    e('  faceKeys76(ref,s);','  if(s.fair77)span[2]=size(base,nv).span[2];else faceKeys76(ref,s);',2)
     e('const target=deep111?8.24:4.26;', 'const target=s.guard76?3.16:4.26;',2)
     e("mode:deep111?'reference':'shallow'", "mode:s.guard76?'guard76':'clearance76',targetDepth:target,maxLiftX:4.15,frontAdvance:3.6",2)
-    e('Ashe-3018-W0-r1','Ashe-3018-W0-P77A',2)
-    e('W0-P7-AS1','W0-P77A-AS1')
-    e('3018-P7-AS1','3018-P77A-AS1',2)
-    e('P7.5-G','P7.7-A',3)
-    e('导出头壳<span>原宽','导出头壳<span>77A 同包配对')
-    e('艾希式 · 原宽深底','艾希式 · 77A 外移扣座')
-    e('艾希式原宽','艾希式 77A')
-    e('头壳原宽','77A 扣座局部外移，前后壳须同包配对')
+    e('Ashe-3018-W0-r1','Ashe-3018-W0-P77B',2)
+    e('W0-P7-AS1','W0-P77B-AS1')
+    e('3018-P7-AS1','3018-P77B-AS1',2)
+    e('P7.5-G','P7.7-B',3)
+    e('导出头壳<span>原宽','导出头壳<span>77B 同包配对')
+    e('艾希式 · 原宽深底','艾希式 · 77B 外移扣座')
+    e('艾希式原宽','艾希式 77B')
+    e('头壳原宽','77B 扣座局部外移，前后壳须同包配对')
     e('已读取草稿，保留原宽','已读取草稿，使用新版扣座')
-    e('原宽 3018','77A 3018',2)
-    e('原宽艾希式','77A 艾希式')
-    e('Ashe-3018-W0-back-FDM2-preflight','Ashe-3018-W0-P77A-back-FDM2-preflight')
-    e('Ashe-3018-W0-preflight','Ashe-3018-W0-P77A-preflight')
+    e('原宽 3018','77B 3018',2)
+    e('原宽艾希式','77B 艾希式')
+    e('Ashe-3018-W0-back-FDM2-preflight','Ashe-3018-W0-P77B-back-FDM2-preflight')
+    e('Ashe-3018-W0-preflight','Ashe-3018-W0-P77B-preflight')
     hook='function seatLift76(v,s){'
     e(hook,(d/'face76.js').read_text()+hook,2)
     op='dest.set(restShape75().subarray(0,dest.length));'
@@ -44,6 +46,10 @@ def integrate(s,d):
  if(a.model76===1)s.model76=1;
  if(a.guard76!==undefined&&![0,1].includes(a.guard76))throw Error('无法识别的扣座保护参数');
  if(a.guard76===1)s.guard76=1;
+ if(a.fair77!==undefined){
+  if(a.fair77!==1||!s.guard76||!s.model76)throw Error('侧脸版本与扣座设置不一致');
+  s.fair77=1;
+ }
  if(a.family77!==undefined){
   if(!s.model76||![2,3].includes(a.family77))throw Error('无法识别的整脸预设');
   s.family77=a.family77;
@@ -59,12 +65,12 @@ def integrate(s,d):
     e('insertBack92(bowl,rearSide,N)','insertBack92(bowl,rearSide,N,s.model76)',2)
     e('if(m.op)d=Math.min(d,Math.max(x-m.a-2,Math.abs(t-m.line(x))-m.h-2));',
       'if(m.op)d=Math.min(d,Math.max(x-m.a-2,Math.abs(t-m.line(x))-m.h-2,s.model76?(m.line(x)-m.h-t-1)*3:0));',2)
-    e('function geometryKey7(s){return [s.finish7','function geometryKey7(s){return [family77(s),s.guard76||0,s.finish7',2)
+    e('function geometryKey7(s){return [s.finish7','function geometryKey7(s){return [family77(s),s.guard76||0,s.fair77||0,s.finish7',2)
     for prefix in ['[s.index,s.styles[s.index],s.face,s.contour,s.nose4,s.finish7]', '[s.face,s.nose4,s.contour,s.index,s.styles[s.index],s.port,s.finish7,wearing,paper.line]']:
-        e(prefix,'[family77(s),s.guard76||0,'+prefix[1:])
+        e(prefix,'[family77(s),s.guard76||0,s.fair77||0,'+prefix[1:])
     e('const emptyPoints=',(d/'preset76.js').read_text()+'const emptyPoints=',2)
     e('let state=empty(),group=0,compare=', 'let state=reference76(),group=0,compare=')
-    e('s=empty();if(group===0&&eyeMode===2)','s=stock77(state);s.guard76=state.guard76;if(group===0&&eyeMode===2)')
+    e('s=empty();if(group===0&&eyeMode===2)','s=stock77(state);s.guard76=state.guard76;s.fair77=state.fair77;if(group===0&&eyeMode===2)')
     e('group===0?eyeDefaults6[state.index][j]:0','group===0?stock77(state).styles[state.index].v[j]:group===2&&state.family77&&faceBank4!==3?stock77(state)[faceGroups4[faceBank4][0]][j]:0')
     e('current().p=emptyPoints();else state.styles[state.index]=freshEye6(state.index);',
       'current().p=stock77(state).styles[state.index].p;else state.styles[state.index]=stock77(state).styles[state.index];')
@@ -72,11 +78,20 @@ def integrate(s,d):
     e('state.port=empty().port;','state.port=stock77(state).port;',2)
     e('...mouthDefault().slice(0,5)','...stock77(state).mouth.slice(0,5)')
     e('dental?0:mouthDefault()[k]','dental?0:stock77(state).mouth[k]')
+    e("if(group===2)selectRow('face4',faceBank4);", """if(group===2){
+  const contour=$('face4').children[1];
+  if(contour)contour.hidden=!!state.fair77;
+  selectRow('face4',faceBank4);
+ }""")
+    e("'完整母模 · 导出时拆件'", "state.fair77?'四项脸型 · 扣座固定':'完整母模 · 导出时拆件'")
+    e('function tab(i){group=i;', 'function tab(i){if(i===2&&state.fair77&&faceBank4===1)faceBank4=0;group=i;')
     e('function refresh(){sliderDirty6=false;',"""function refresh(){sliderDirty6=false;
+ if(group===2&&state.fair77&&faceBank4===1){tab(2);return}
  $('faces76').hidden=group!==2&&(group!==0||eyeMode!==0);
- $('guard76').hidden=group!==2;
- $('guard76').setAttribute('aria-pressed',String(!!state.guard76));
- $('guard76').textContent=state.guard76?'扣座保护·开':'扣座保护·关';
+ $('guard76').hidden=group!==2||!!state.fair77;
+ $('guard76').title=state.model76?'改用新版侧脸，清零旧轮廓四项，可撤销':'扣座保护，切换后前后壳需成套导出';
+ $('guard76').setAttribute('aria-pressed',String(!state.model76&&!!state.guard76));
+ $('guard76').textContent=state.model76?'升级侧脸':state.guard76?'扣座保护·开':'扣座保护·关';
  $('ref76').setAttribute('aria-pressed',String(family77(state)===1));
  $('mature77').setAttribute('aria-pressed',String(family77(state)===2));
  $('round77').setAttribute('aria-pressed',String(family77(state)===3));
@@ -95,7 +110,7 @@ def integrate(s,d):
 #faces76 button{flex:1;min-height:38px;border:1px solid #415565;border-radius:10px;font-size:13px;white-space:nowrap;background:#1c2b38;color:#deecee}
 #faces76 button[aria-pressed=true]{border-color:#8cdecc;background:#234941;color:#b8ffef;font-weight:700}
 #faces76 #guard76{flex:none;padding-inline:5px;font-size:12px}
-#faces76 #guard76[hidden]{display:none}
+#face4 button[hidden],#faces76 #guard76[hidden]{display:none!important}
 #faces76 button{padding-inline:3px;min-width:0}
 @media(max-width:359px){#faces76 button{font-size:12px}#faces76 #guard76{padding-inline:2px}#faces76:not([hidden]){gap:2px}}
 #faces76 #restore76{flex:none;border-color:transparent;background:none;color:#afc6d6}

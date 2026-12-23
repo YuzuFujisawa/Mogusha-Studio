@@ -8,14 +8,13 @@ function eye76(i){
  return {p,v:eyeSet76[i].slice()};
 }
 function reference76(id=1){
- const s={...empty(),model76:1,guard76:1,index:5,styles:eyeSet76.map((_,i)=>eye76(i)),
+ const s={...empty(),model76:1,guard76:1,fair77:1,index:5,styles:eyeSet76.map((_,i)=>eye76(i)),
          port:[65,31.4,25.76,2.85,22],mouth:[51,100,68,100,86,14,30],oral:3};
  // Only public editor values, never meshes or images.
  if(id===2||id===3){
   s.family77=id;
   if(id===2){
    s.face=[-11,-7,0,-17];
-   s.contour=[-13,-4,-17,-5];
    s.nose4=[9,5,-53];
    s.port=[65,34,25,2.85,17];
    s.mouth=[-49,0,-8,75,0,14,30];
@@ -25,7 +24,6 @@ function reference76(id=1){
   }
   if(id===3){
    s.face=[12,14,0,25];
-   s.contour=[14,8,21,8];
    s.nose4=[-12,-10,44];
    s.port=[66,25.9,24,2.85,14];
    s.mouth=[-21,100,14,80,94,14,30];

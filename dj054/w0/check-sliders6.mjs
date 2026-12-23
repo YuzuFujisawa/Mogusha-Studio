@@ -134,6 +134,11 @@ console.log('Slider frames, commit, cancellation, undo, redo and mouth snapping 
 // at either end and reset with the button, including the active eye style.
 for(const family of [1,2,3])for(const bank of [-1,0,1,2]){
  const ui=setup(element,bank<0?0:2,0,bank,0,family);
+ if(bank===1){
+  assert.match(ui.$('measure').textContent,/扣座固定/);
+  assert(ui.$('guard76').hidden);
+  continue;
+ }
  const values=()=>bank<0?ui.get().styles[ui.get().index].v:ui.get()[['face','contour','nose4'][bank]];
  const start=values().slice();
  for(const [j,base] of start.entries()){

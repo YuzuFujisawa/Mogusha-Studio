@@ -7,7 +7,7 @@ function face76(v,s){
   // Sculpt a different jaw line for each family. Fade before the ear,
   // latch footprint and neck. Never remap the mouth or eye contours.
   if(s.family77&&y<0&&h>=0&&h<131){
-   const band=E(-y/(56+36*E((h-14)/46)))*E((131-h)/64);
+   const band=s.fair77?E((-y-10)/82)*E((125-h)/60):E(-y/(56+36*E((h-14)/46)))*E((131-h)/64);
    const scale=s.family77===2?-.072-.025*G(h-13,21):.072+.116*G(h-6,21);
    v[i]+=x*band*scale;
   }

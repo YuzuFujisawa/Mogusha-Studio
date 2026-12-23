@@ -42,21 +42,24 @@ assert.equal(editor.current().index,2);
 assert.deepEqual(model.clean(editor.saved()),editor.current());
 buttons.restore76.onclick();
 assert.deepEqual(editor.current(),start);
-// A numbered reference draft from 76C must retain the old surface until
-// the user explicitly enables the guard. Both toggles are undoable.
+// Only an explicit, reversible upgrade resets the retired contour bank.
 assert.equal(start.guard76,1);
+assert.equal(start.fair77,1);
 assert.throws(()=>model.clean({...start,guard76:2}));
+assert.throws(()=>model.clean({...start,guard76:0}));
+assert.throws(()=>model.clean({...start,fair77:2}));
 const previous=structuredClone(start);
-delete previous.guard76;
+delete previous.guard76;delete previous.fair77;
+previous.contour[0]=-20;
 assert.deepEqual(model.clean(previous),previous);
-buttons.guard76.onclick();
-assert.deepEqual(editor.current(),previous);
+delete editor.current().guard76;delete editor.current().fair77;
+editor.current().contour[0]=-20;editor.commit();
 assert.deepEqual(editor.saved(),previous);
-buttons.undo.onclick();
-assert.deepEqual(editor.current(),start);
-buttons.redo.onclick();
-assert.deepEqual(editor.current(),previous);
 buttons.guard76.onclick();
+assert.deepEqual(editor.current(),start);
+buttons.undo.onclick();
+assert.deepEqual(editor.current(),previous);
+buttons.redo.onclick();
 assert.deepEqual(editor.current(),start);
 const sculpt=s=>{
  const a=model.base.slice(),b=a.slice();
@@ -87,8 +90,18 @@ for(const sign of [-1,1]){
  assert(motion(home,edited,profile)>1);
  s.face[1]=sign*100;s.contour[0]=sign*100;
  assert.equal(motion(home,sculpt(s),seat),0);
- delete s.guard76;
+ delete s.guard76;delete s.fair77;
  assert(motion(legacy,sculpt(s),seat)>4);
+}
+for(const id of [1,2,3]){
+ const s=model.reference76(id),rest=sculpt(s);
+ assert.equal(motion(home,rest,seat),0);
+ s.contour.fill(70);
+ assert.deepEqual(sculpt(s),rest);
+ for(const sign of [-1,1]){
+  s.face.fill(sign*100);
+  assert.equal(motion(rest,sculpt(s),seat),0);
+ }
 }
 console.log('Seat guard, saved drafts and profile response passed.',seat.length);
 for(let i=0;i<6;i++){

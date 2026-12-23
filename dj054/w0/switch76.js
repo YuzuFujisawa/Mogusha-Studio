@@ -24,6 +24,13 @@ $('old76').onclick=()=>switch76(0);
 $('restore76').onclick=()=>switch76(family77(state),true);
 
 $('guard76').onclick=()=>{
+ if(state.fair77)return;
+ if(state.model76){
+  state.guard76=1;state.fair77=1;state.contour.fill(0);
+  fit=null;setTab(2);commit();
+  flash('已升级侧脸，旧轮廓已重置 · 可撤销 · 请成套导出');
+  return;
+ }
  if(state.guard76)delete state.guard76;
  else state.guard76=1;
  fit=null;commit();
