@@ -14,9 +14,9 @@ const editor=new Function('self',[get('studio-compress'),get('studio-model-data'
  const paperSnapshot=()=>state,restorePaper=()=>{},refresh=()=>{},flash=()=>{},setTab=()=>{};`,
  span(app,'function persist(){','function refresh(){'),
  span(app,'const variants76=', 'presets.forEach((r,i)=>'),
- 'return {eyeProfile7,empty,reference76,clean,shape,sculpt104,valid,changePoint,portGap,commit,nodes,current:()=>state,saved:()=>JSON.parse(storage.get(autosave))};'].join('\n;\n'))(globalThis);
+ 'return {eyeProfile7,empty,reference76,stock77,clean,shape,sculpt104,valid,changePoint,portGap,commit,nodes,current:()=>state,saved:()=>JSON.parse(storage.get(autosave))};'].join('\n;\n'))(globalThis);
 const model=new Function('self',[...['studio-three','studio-compress','studio-model-data','print105-model'].map(get),
- 'return {eyeProfile7,clean,shape,reference76,sculpt104,base,nv};'].join('\n;\n'))(globalThis);
+ 'return {eyeProfile7,clean,shape,reference76,sculpt104,base,nv,adhesiveSet,pos};'].join('\n;\n'))(globalThis);
 const start=editor.reference76(),buttons=editor.nodes;
 assert.deepEqual(start,model.reference76());
 assert.deepEqual(start,editor.clean(start));
@@ -101,6 +101,10 @@ for(const id of [1,2,3]){
  for(const sign of [-1,1]){
   s.face.fill(sign*100);
   assert.equal(motion(rest,sculpt(s),seat),0);
+  model.sculpt104(model.pos,s,0);
+  assert(!model.adhesiveSet(s,false,false,true,false).unsafe);
+  s.face[0]=-100;s.face[1]=100;
+  assert.equal(motion(rest,sculpt(s),seat),0);
  }
 }
 console.log('Seat guard, saved drafts and profile response passed.',seat.length);
@@ -141,9 +145,16 @@ for(const [id,button,other] of [[2,buttons.mature77,buttons.round77],[3,buttons.
  assert.deepEqual(model.reference76(id),preset);
  assert.deepEqual(editor.clean(preset),preset);
  assert.equal(preset.guard76,1);
+ const old=structuredClone(preset);
+ delete old.fair77;
+ old.contour=id===2?[-13,-4,-17,-5]:[14,8,21,8];
+ assert.deepEqual(editor.stock77(old),old);
+ assert.deepEqual(editor.stock77(preset),preset);
+ assert.deepEqual(model.clean(old),old);
+ assert.notDeepEqual(sculpt(old),sculpt(preset));
  button.onclick();
  assert.deepEqual(editor.current(),preset);
- editor.current().contour[2]+=3;
+ editor.current().face[2]+=3;
  editor.commit();
  const edit=structuredClone(editor.current());
  other.onclick();button.onclick();
@@ -230,6 +241,11 @@ const eye=Number(process.env.P74_EYE||editor.reference76(family).index+1);
 assert(Number.isInteger(eye)&&eye>=1&&eye<=6);
 if(flags.has('--print'))for(const index of flags.has('--all')?[0,1,2,3,4,5]:[eye-1]){
  const s={...editor.reference76(family),index};
+ if(process.env.P77_FACE){
+  const values=process.env.P77_FACE.split(',').map(Number);
+  assert(values.length===4&&values.every(x=>Number.isInteger(x)&&Math.abs(x)<=100));
+  s.face=values;
+ }
  if(flags.has('--zero'))s.finish7.fill(0);
  await inspect(s,flags.has('--fdm'));
 }

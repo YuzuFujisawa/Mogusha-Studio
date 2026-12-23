@@ -46,7 +46,10 @@ const setup=new Function('element','group','lip','bank','index','family',[
   section('function flow4(', 'function widen104('),
   section('const smooth53=', 'function archMesh('),
   `if(family)state=reference76(family);lipBank4=lip;
-   if(family&&group===2)faceBank4=bank;
+   if(family&&group===2){
+    faceBank4=bank;
+    $('face4').children=Array.from({length:4},element);
+   }
    if(group<3)tab(group);
    else {if(group===4)bank53=bank; rows53();refresh()}
    frames.shift()();
@@ -134,6 +137,7 @@ console.log('Slider frames, commit, cancellation, undo, redo and mouth snapping 
 // at either end and reset with the button, including the active eye style.
 for(const family of [1,2,3])for(const bank of [-1,0,1,2]){
  const ui=setup(element,bank<0?0:2,0,bank,0,family);
+ if(bank>=0)assert.equal(ui.$('face4').children[1].hidden,true);
  if(bank===1){
   assert.match(ui.$('measure').textContent,/扣座固定/);
   assert(ui.$('guard76').hidden);

@@ -663,7 +663,18 @@ function reference76(id=1){
  return s;
 }
 function family77(s){return s.family77||s.model76||0}
-function stock77(s){return s.model76?reference76(family77(s)):empty()}
+function stock77(s){
+ if(!s.model76)return empty();
+ const neutral=reference76(family77(s));
+ // Legacy contour zero points must also survive compare and bank reset.
+ if(!s.fair77){
+  delete neutral.fair77;
+  if(!s.guard76)delete neutral.guard76;
+  if(s.family77===2)neutral.contour=[-13,-4,-17,-5];
+  if(s.family77===3)neutral.contour=[14,8,21,8];
+ }
+ return neutral;
+}
 const emptyPoints=()=>Array.from({length:8},()=>[0,0]),fresh=()=>({v:[0,0,0,0,0],p:emptyPoints()});
 // eye width, height, spacing, vertical position, outer tilt
 const eyeDefaults6=[[16,15,-43,0,0],[32,19,0,0,0],[17,-17,-14,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,-21,0]];
@@ -1415,13 +1426,24 @@ function carrier77(v,s){
 function controls77(v,s){
  const E=form4Ease,r=restShape75(),keys=faceKeys();
  const [width,cheek,length,chin]=s.face;
+ // A narrow cheek and high fullness otherwise pull the temple in opposite
+ // directions. Ease out the narrowing above the cheek, clear of the rim.
+ const temple=E((-width-15)/85)*(.34+.17*cheek/100);
+ const brow=.25*E((width-15)/85);
+ // Prevent an overfilled narrow cheek from pulling the lower eye wall.
+ const lowerLid=.30*E((-width-25)/75)*E((cheek-20)/80);
  for(let i=0;i<Math.min(v.length,nv*3);i+=3){
   const x=r[i],a=Math.abs(x),y=r[i+1],t=-r[i+2];
   if(y>=-12||t<2)continue;
   const front=E((-y-12)/84),band=front*E((t-6)/64)*E((.678030851*t-.735033445*y-18)/19);
-  const fullness=cheek*.01*band*Math.exp(-(((a-54)/41)**2+((t-87)/31)**2));
-  v[i]+=width*.00057*x*band+1.35*fullness*x/55;
+  const fullness=cheek*.01*(1-lowerLid*E((98-t)/33))*band*Math.exp(-(((a-54)/41)**2+((t-87)/31)**2));
+  const spread=width*.00057*(1-brow*E((58-t)/17)*E((57-a)/23));
+  v[i]+=spread*x*band+1.35*fullness*x/55;
   v[i+1]-=3.6*fullness;
+  if(temple&&a>65&&y< -27&&t>12&&t<97){
+   const fade=E((a-65)/17)*E((-y-27)/15)*E((t-12)/24)*E((97-t)/20);
+   v[i]+=Math.sign(x)*temple*fade*Math.exp(-(((t-47)/15)**2+((y+63)/22)**2));
+  }
   const low=E((t-52)/50)*E((-y-12)/49);
   v[i+2]+=keys[2*L+i+2]*length*.000006*low;
   v[i]+=keys[3*L+i]*chin*.000008*low;
@@ -1657,7 +1679,7 @@ function closedLips6(grid,m,positions,colors){
 }
 
 function spec(s){const [width,op,smile,rise,round,depth,play]=s.mouth;
- const a=16+width*.102,h=op*.102,cy=117.2+.042*s.face[2]-.048*rise,bend=smile*.046*Math.min(1,a/12),r=(100-round)/200;
+ const a=16+width*.102,h=op*.102,cy=117.2+(s.fair77&&s.face[2]<0?Math.tanh(.042*s.face[2]):.042*s.face[2])-.048*rise,bend=smile*.046*Math.min(1,a/12),r=(100-round)/200;
  const profile=flow4(a,h,op,s.lip4);
  const line=x=>cy-bend*Math.min(1,(x/a)**2)+profile.flow(x);
  const span=x=>{let u=Math.min(1,(x/a)**2);return h*Math.sqrt(Math.max(0,1-u))*(1-.6*r*u)};
@@ -2239,7 +2261,7 @@ function fastNormal4(g,f,v){
 function updateMesh(s){if(split)ensureSplit();let sig=signature4(s)+'/'+s.side104+'/'+split;if(sig===lastMesh)return;lastMesh=sig;sculpt104(pos,s);attr.needsUpdate=true;
  if(!ears.geometry.attributes.normal||earFrame4!==s.face.join(',')){ears.geometry.computeVertexNormals();earFrame4=s.face.join(',')}
  if(split){face.geometry.computeVertexNormals();rear.geometry.computeVertexNormals()}else fastNormal4(head.geometry,body,pos);orbitView71.update(s)}
-function draw(){pending=false;const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;let s=state;if(compare&&!(group===0&&eyeMode===3)){s=stock77(state);s.guard76=state.guard76;s.fair77=state.fair77;if(group===0&&eyeMode===2)s.styles=state.styles;else {s.port=state.port;s.portStyle=state.portStyle;}s.index=state.index;s.show=state.show;
+function draw(){pending=false;const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;let s=state;if(compare&&!(group===0&&eyeMode===3)){s=stock77(state);if(group===0&&eyeMode===2)s.styles=state.styles;else {s.port=state.port;s.portStyle=state.portStyle;}s.index=state.index;s.show=state.show;
  if(group!==3)s.lip4=state.lip4;if(group!==2||faceBank4!==3)s.finish7=state.finish7;else s.finish7=p7Neutral();
  if(group===3&&lipBank4){s.mouth=state.mouth.slice();s.oral=state.oral;s.dent=state.dent;s.toothGauge=state.toothGauge}
  if(group===2){if(faceBank4!==0)s.face=state.face;if(faceBank4!==1)s.contour=state.contour;if(faceBank4!==2)s.nose4=state.nose4}
@@ -7019,7 +7041,18 @@ function reference76(id=1){
  return s;
 }
 function family77(s){return s.family77||s.model76||0}
-function stock77(s){return s.model76?reference76(family77(s)):empty()}
+function stock77(s){
+ if(!s.model76)return empty();
+ const neutral=reference76(family77(s));
+ // Legacy contour zero points must also survive compare and bank reset.
+ if(!s.fair77){
+  delete neutral.fair77;
+  if(!s.guard76)delete neutral.guard76;
+  if(s.family77===2)neutral.contour=[-13,-4,-17,-5];
+  if(s.family77===3)neutral.contour=[14,8,21,8];
+ }
+ return neutral;
+}
 const emptyPoints=()=>Array.from({length:8},()=>[0,0]),fresh=()=>({v:[0,0,0,0,0],p:emptyPoints()});
 const portDefault=()=>[60,23.5,25.76,2.85,16.56];
 const empty=()=>({version:'DJ05',side104:0,oral:0,toothGauge:0,dent:[0,0,0,0,0,0],dentalRev:54,portStyle:'AS1',port:portDefault(),mouth:mouthDefault(),basis5:23,face:[0,0,0,0],formRev:4,finish7:p7Default(),contour:[0,0,0,0],nose4:[0,0,0],lip4:[0,0,0],index:0,styles:presets.map(fresh),show:true});
@@ -7768,13 +7801,24 @@ function carrier77(v,s){
 function controls77(v,s){
  const E=form4Ease,r=restShape75(),keys=faceKeys();
  const [width,cheek,length,chin]=s.face;
+ // A narrow cheek and high fullness otherwise pull the temple in opposite
+ // directions. Ease out the narrowing above the cheek, clear of the rim.
+ const temple=E((-width-15)/85)*(.34+.17*cheek/100);
+ const brow=.25*E((width-15)/85);
+ // Prevent an overfilled narrow cheek from pulling the lower eye wall.
+ const lowerLid=.30*E((-width-25)/75)*E((cheek-20)/80);
  for(let i=0;i<Math.min(v.length,nv*3);i+=3){
   const x=r[i],a=Math.abs(x),y=r[i+1],t=-r[i+2];
   if(y>=-12||t<2)continue;
   const front=E((-y-12)/84),band=front*E((t-6)/64)*E((.678030851*t-.735033445*y-18)/19);
-  const fullness=cheek*.01*band*Math.exp(-(((a-54)/41)**2+((t-87)/31)**2));
-  v[i]+=width*.00057*x*band+1.35*fullness*x/55;
+  const fullness=cheek*.01*(1-lowerLid*E((98-t)/33))*band*Math.exp(-(((a-54)/41)**2+((t-87)/31)**2));
+  const spread=width*.00057*(1-brow*E((58-t)/17)*E((57-a)/23));
+  v[i]+=spread*x*band+1.35*fullness*x/55;
   v[i+1]-=3.6*fullness;
+  if(temple&&a>65&&y< -27&&t>12&&t<97){
+   const fade=E((a-65)/17)*E((-y-27)/15)*E((t-12)/24)*E((97-t)/20);
+   v[i]+=Math.sign(x)*temple*fade*Math.exp(-(((t-47)/15)**2+((y+63)/22)**2));
+  }
   const low=E((t-52)/50)*E((-y-12)/49);
   v[i+2]+=keys[2*L+i+2]*length*.000006*low;
   v[i]+=keys[3*L+i]*chin*.000008*low;
@@ -8010,7 +8054,7 @@ function closedLips6(grid,m,positions,colors){
 }
 
 function spec(s){const [width,op,smile,rise,round,depth,play]=s.mouth;
- const a=16+width*.102,h=op*.102,cy=117.2+.042*s.face[2]-.048*rise,bend=smile*.046*Math.min(1,a/12),r=(100-round)/200;
+ const a=16+width*.102,h=op*.102,cy=117.2+(s.fair77&&s.face[2]<0?Math.tanh(.042*s.face[2]):.042*s.face[2])-.048*rise,bend=smile*.046*Math.min(1,a/12),r=(100-round)/200;
  const profile=flow4(a,h,op,s.lip4);
  const line=x=>cy-bend*Math.min(1,(x/a)**2)+profile.flow(x);
  const span=x=>{let u=Math.min(1,(x/a)**2);return h*Math.sqrt(Math.max(0,1-u))*(1-.6*r*u)};
@@ -10251,6 +10295,8 @@ function buildAshe3018(K,state,progress,o,master){
   if(s.finish7[0])retry7.push([false,true]);
   if(s.finish7[0]&&s.mouth[1])retry7.push([true,true]);
  }
+
+ if(!o.recrop71&&s.fair77&&s.mouth[1]&&!s.finish7.some(Boolean))retry7.push([true,false]);
  for(const [i,[retryLip7,retryRim7]] of retry7.entries()){
   if(i)progress('重采样开口曲面 · '+i);
   try{

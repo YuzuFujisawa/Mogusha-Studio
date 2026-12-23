@@ -35,4 +35,15 @@ function reference76(id=1){
  return s;
 }
 function family77(s){return s.family77||s.model76||0}
-function stock77(s){return s.model76?reference76(family77(s)):empty()}
+function stock77(s){
+ if(!s.model76)return empty();
+ const neutral=reference76(family77(s));
+ // Legacy contour zero points must also survive compare and bank reset.
+ if(!s.fair77){
+  delete neutral.fair77;
+  if(!s.guard76)delete neutral.guard76;
+  if(s.family77===2)neutral.contour=[-13,-4,-17,-5];
+  if(s.family77===3)neutral.contour=[14,8,21,8];
+ }
+ return neutral;
+}

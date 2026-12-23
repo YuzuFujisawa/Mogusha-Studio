@@ -70,7 +70,7 @@ def integrate(s,d):
         e(prefix,'[family77(s),s.guard76||0,s.fair77||0,'+prefix[1:])
     e('const emptyPoints=',(d/'preset76.js').read_text()+'const emptyPoints=',2)
     e('let state=empty(),group=0,compare=', 'let state=reference76(),group=0,compare=')
-    e('s=empty();if(group===0&&eyeMode===2)','s=stock77(state);s.guard76=state.guard76;s.fair77=state.fair77;if(group===0&&eyeMode===2)')
+    e('s=empty();if(group===0&&eyeMode===2)','s=stock77(state);if(group===0&&eyeMode===2)')
     e('group===0?eyeDefaults6[state.index][j]:0','group===0?stock77(state).styles[state.index].v[j]:group===2&&state.family77&&faceBank4!==3?stock77(state)[faceGroups4[faceBank4][0]][j]:0')
     e('current().p=emptyPoints();else state.styles[state.index]=freshEye6(state.index);',
       'current().p=stock77(state).styles[state.index].p;else state.styles[state.index]=stock77(state).styles[state.index];')
@@ -130,4 +130,13 @@ def integrate(s,d):
     e(step,step+'\n  if(s.model76&&s.index===0&&s.finish7[0])retry7.unshift([false,14]);')
     e('eyeSteps:retryRim7===10?10:retryRim7?8:6','eyeSteps:retryRim7===14?14:retryRim7===10?10:retryRim7?8:6')
     e('[6,8].includes(previous71.eyeSteps)','[6,8,14].includes(previous71.eyeSteps)')
+    # Limit automatic mouth travel towards the nose on a short chin.
+    # Keep manual lip controls, socket clearance and raster bounds intact.
+    e('117.2+.042*s.face[2]-.048*rise',
+      '117.2+(s.fair77&&s.face[2]<0?Math.tanh(.042*s.face[2]):.042*s.face[2])-.048*rise',2)
+    # Re-tessellate the same rolled lip if a straight-eye export
+    # hits a coincident triangle. All topology and print gates still run.
+    e(' for(const [i,[retryLip7,retryRim7]] of retry7.entries()){', '''
+ if(!o.recrop71&&s.fair77&&s.mouth[1]&&!s.finish7.some(Boolean))retry7.push([true,false]);
+ for(const [i,[retryLip7,retryRim7]] of retry7.entries()){''')
     return s

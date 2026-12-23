@@ -59,13 +59,24 @@ function carrier77(v,s){
 function controls77(v,s){
  const E=form4Ease,r=restShape75(),keys=faceKeys();
  const [width,cheek,length,chin]=s.face;
+ // A narrow cheek and high fullness otherwise pull the temple in opposite
+ // directions. Ease out the narrowing above the cheek, clear of the rim.
+ const temple=E((-width-15)/85)*(.34+.17*cheek/100);
+ const brow=.25*E((width-15)/85);
+ // Prevent an overfilled narrow cheek from pulling the lower eye wall.
+ const lowerLid=.30*E((-width-25)/75)*E((cheek-20)/80);
  for(let i=0;i<Math.min(v.length,nv*3);i+=3){
   const x=r[i],a=Math.abs(x),y=r[i+1],t=-r[i+2];
   if(y>=-12||t<2)continue;
   const front=E((-y-12)/84),band=front*E((t-6)/64)*E((.678030851*t-.735033445*y-18)/19);
-  const fullness=cheek*.01*band*Math.exp(-(((a-54)/41)**2+((t-87)/31)**2));
-  v[i]+=width*.00057*x*band+1.35*fullness*x/55;
+  const fullness=cheek*.01*(1-lowerLid*E((98-t)/33))*band*Math.exp(-(((a-54)/41)**2+((t-87)/31)**2));
+  const spread=width*.00057*(1-brow*E((58-t)/17)*E((57-a)/23));
+  v[i]+=spread*x*band+1.35*fullness*x/55;
   v[i+1]-=3.6*fullness;
+  if(temple&&a>65&&y< -27&&t>12&&t<97){
+   const fade=E((a-65)/17)*E((-y-27)/15)*E((t-12)/24)*E((97-t)/20);
+   v[i]+=Math.sign(x)*temple*fade*Math.exp(-(((t-47)/15)**2+((y+63)/22)**2));
+  }
   const low=E((t-52)/50)*E((-y-12)/49);
   v[i+2]+=keys[2*L+i+2]*length*.000006*low;
   v[i]+=keys[3*L+i]*chin*.000008*low;
